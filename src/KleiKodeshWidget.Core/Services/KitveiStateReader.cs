@@ -245,7 +245,7 @@ public static class KitveiStateReader
             ? (lineIndex is > 0 ? $"kitveihakodeshapp://book/{bid}?index={lineIndex.Value}" : $"kitveihakodeshapp://book/{bid}")
             : !string.IsNullOrWhiteSpace(localFilePath)
                 ? localFilePath
-                : "kitveihakodeshapp://open";
+                : $"kitveihakodeshapp://book/{Uri.EscapeDataString(title.Trim())}";
 
         return new SyncedBookEntry
         {
@@ -300,7 +300,7 @@ public static class KitveiStateReader
                     BookId = bookId,
                     Route = route,
                     Source = source,
-                    DeepLink = bookId is int bid2 ? $"kitveihakodeshapp://book/{bid2}" : "kitveihakodeshapp://open",
+                    DeepLink = bookId is int bid2 ? $"kitveihakodeshapp://book/{bid2}" : $"kitveihakodeshapp://book/{Uri.EscapeDataString(title.Trim())}",
                 });
             }
         }
