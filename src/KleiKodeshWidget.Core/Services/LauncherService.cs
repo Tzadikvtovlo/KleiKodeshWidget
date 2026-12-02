@@ -15,6 +15,17 @@ public static class LauncherService
 
         try
         {
+            if (target.Equals("kitveihakodeshapp://open", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!string.IsNullOrWhiteSpace(desktopExePath) && File.Exists(desktopExePath))
+                {
+                    Process.Start(new ProcessStartInfo(desktopExePath) { UseShellExecute = true });
+                    return true;
+                }
+                Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+                return true;
+            }
+
             if (target.StartsWith("kitveihakodeshapp://", StringComparison.OrdinalIgnoreCase) ||
                 target.StartsWith("otzaria://", StringComparison.OrdinalIgnoreCase))
             {
