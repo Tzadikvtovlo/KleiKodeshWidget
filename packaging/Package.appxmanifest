@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 com rescap">
+
+  <Identity Name="@IDENTITYNAME@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>כלי קודש · כתבי הקודש</DisplayName>
+    <PublisherDisplayName>@PUBLISHERDISPLAYNAME@</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26200.0" />
+    <PackageDependency Name="Microsoft.WindowsAppRuntime.1.8" MinVersion="8000.806.2252.0"
+                       Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="he-IL" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="KleiKodeshWidget.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="כלי קודש · כתבי הקודש"
+                          Description="לוח ווידג׳טים וכרטיסייה ייעודית לכלי קודש, כתבי הקודש ותוסף Word"
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!-- Unified out-of-proc COM Server hosting BOTH FeedProvider and WidgetProvider -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="KleiKodeshWidget.exe"
+                           Arguments="-RegisterProcessAsComServer"
+                           DisplayName="KleiKodesh Widgets &amp; Feed Provider">
+              <com:Class Id="A4E8D120-9F53-4B7A-8E11-7D20C45F1001" DisplayName="KleiKodesh Feed Provider" />
+              <com:Class Id="A4E8D120-9F53-4B7A-8E11-7D20C45F1002" DisplayName="KleiKodesh Widget Provider" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+
+        <!-- 1) Dedicated Windows 11 Widgets Board Tab (FeedProvider) -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets.feeds"
+                             DisplayName="כלי קודש"
+                             Id="KleiKodeshFeedExt"
+                             PublicFolder="Public">
+            <uap3:Properties>
+              <FeedProvider SettingsUri="kleikodesh-widget://settings"
+                            Icon="ProviderAssets\Icon_KleiKodesh.png"
+                            Description="לוח כלי קודש וכתבי הקודש · סנכרון תוכנה, תוסף וורד, לימוד יומי וזמני היום">
+                <Activation>
+                  <CreateInstance ClassId="A4E8D120-9F53-4B7A-8E11-7D20C45F1001" />
+                </Activation>
+                <Definitions>
+                  <Definition Id="kleikodesh"
+                              DisplayName="כלי קודש"
+                              Description="דשבורד כלי קודש וכתבי הקודש בלוח הווידג׳טים"
+                              ContentUri="https://kleikodesh.widget/board/?board=1"
+                              WebRequestFilter="https://kleikodesh.widget/*"
+                              Icon="ProviderAssets\Icon_KleiKodesh.png" />
+                </Definitions>
+              </FeedProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+
+        <!-- 2) Individual Adaptive Card Widgets (WidgetProvider) -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets"
+                             DisplayName="כלי קודש · כתבי הקודש"
+                             Id="KleiKodeshWidgetsExt"
+                             PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons>
+                  <Icon Path="ProviderAssets\Icon_KleiKodesh.png" />
+                </ProviderIcons>
+                <Activation>
+                  <CreateInstance ClassId="A4E8D120-9F53-4B7A-8E11-7D20C45F1002" />
+                </Activation>
+                <Definitions>
+                  <Definition Id="Dashboard"
+                              DisplayName="כלי קודש · לוח אישי"
+                              Description="לוח משולב: תאריך עברי, זמן הבא, ספרים אחרונים (תוכנה + וורד) וקיצורים"
+                              AllowMultiple="true"
+                              IsCustomizable="true">
+                    <Capabilities>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_KleiKodesh.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_Dashboard.png" DisplayAltText="לוח אישי כלי קודש" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Dashboard_dark.png" DisplayAltText="לוח אישי כלי קודש" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Dashboard.png" DisplayAltText="לוח אישי כלי קודש" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="RecentBooks"
+                              DisplayName="ספרים אחרונים (תוכנה + וורד)"
+                              Description="מסונכרן בזמן אמת בין תוכנת כתבי הקודש לבין חלונית כלי קודש ב־Word"
+                              AllowMultiple="true"
+                              IsCustomizable="true">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_Kitvei.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_RecentBooks.png" DisplayAltText="ספרים אחרונים" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_RecentBooks_dark.png" DisplayAltText="ספרים אחרונים" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_RecentBooks.png" DisplayAltText="ספרים אחרונים" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="WordAddin"
+                              DisplayName="וורד וכלי קודש (VSTO)"
+                              Description="מסמכי Word אחרונים (MRU) וכלי התוסף הפעילים"
+                              AllowMultiple="true"
+                              IsCustomizable="false">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_KleiKodesh.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_WordAddin.png" DisplayAltText="וורד וכלי קודש" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_WordAddin_dark.png" DisplayAltText="וורד וכלי קודש" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_WordAddin.png" DisplayAltText="וורד וכלי קודש" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="DailyLearning"
+                              DisplayName="לימוד יומי · כתבי הקודש"
+                              Description="דף יומי, רמב״ם, משנה יומית, עמוד יומי, נ״ך ותהילים עם פתיחה ישירה"
+                              AllowMultiple="true"
+                              IsCustomizable="false">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_Kitvei.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_DailyLearning.png" DisplayAltText="לימוד יומי" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_DailyLearning_dark.png" DisplayAltText="לימוד יומי" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_DailyLearning.png" DisplayAltText="לימוד יומי" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="Zmanim"
+                              DisplayName="זמני היום"
+                              Description="זמני היום לפי העיר שנבחרה בכתבי הקודש או בהגדרות"
+                              AllowMultiple="true"
+                              IsCustomizable="true">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_Kitvei.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_Zmanim.png" DisplayAltText="זמני היום" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Zmanim_dark.png" DisplayAltText="זמני היום" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Zmanim.png" DisplayAltText="זמני היום" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="HebrewCalendar"
+                              DisplayName="לוח עברי · כתבי הקודש"
+                              Description="תאריך עברי ולועזי, פרשת השבוע, חגים, דף יומי, ספירת העומר ושבת"
+                              AllowMultiple="true"
+                              IsCustomizable="true">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_Kitvei.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_HebrewCalendar.png" DisplayAltText="לוח עברי" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_HebrewCalendar_dark.png" DisplayAltText="לוח עברי" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_HebrewCalendar.png" DisplayAltText="לוח עברי" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+
+                  <Definition Id="Annotations"
+                              DisplayName="סימניות והערות"
+                              Description="סימניות והערות אישיות מתוך המאגר המשותף"
+                              AllowMultiple="true"
+                              IsCustomizable="false">
+                    <Capabilities>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="ProviderAssets\Icon_Kitvei.png" /></Icons>
+                      <Screenshots><Screenshot Path="ProviderAssets\Preview_Annotations.png" DisplayAltText="סימניות והערות" /></Screenshots>
+                      <DarkMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Annotations_dark.png" DisplayAltText="סימניות והערות" /></Screenshots></DarkMode>
+                      <LightMode><Screenshots><Screenshot Path="ProviderAssets\Preview_Annotations.png" DisplayAltText="סימניות והערות" /></Screenshots></LightMode>
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+
+        <uap:Extension Category="windows.protocol" Executable="KleiKodeshWidget.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap:Protocol Name="kleikodesh-widget">
+            <uap:DisplayName>כלי קודש · הגדרות ווידג׳טים</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

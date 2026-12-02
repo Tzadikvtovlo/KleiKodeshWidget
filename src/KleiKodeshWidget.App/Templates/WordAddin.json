@@ -1,0 +1,60 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "וורד וכלי קודש", "weight": "Bolder", "size": "Medium" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            { "type": "TextBlock", "text": "${hasVsto}", "size": "Small", "color": "Accent", "weight": "Bolder" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${hasWordDocs}",
+      "spacing": "Small",
+      "items": [
+        {
+          "type": "Container",
+          "$data": "${wordDocs}",
+          "style": "emphasis",
+          "spacing": "Small",
+          "selectAction": {
+            "type": "Action.Execute",
+            "verb": "open",
+            "data": { "target": "${path}" }
+          },
+          "items": [
+            { "type": "TextBlock", "text": "${title}", "weight": "Bolder", "wrap": false },
+            { "type": "TextBlock", "text": "${meta}", "size": "Small", "isSubtle": true, "spacing": "None", "wrap": false }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "$when": "${!hasWordDocs}",
+      "text": "לא נמצאו מסמכי Word אחרונים.",
+      "isSubtle": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "פתח Word", "verb": "open", "data": { "target": "word" } },
+    { "type": "Action.Execute", "title": "כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } }
+  ]
+}

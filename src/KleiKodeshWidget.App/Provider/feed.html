@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>כלי קודש · כתבי הקודש</title>
+<style>
+  :root {
+    --accent: #7333ff;
+    --accent-soft: rgba(115, 51, 255, 0.12);
+    --accent-border: rgba(115, 51, 255, 0.32);
+    --bg: #f3f5f9;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #ffffff;
+    --surface-hover: rgba(115, 51, 255, 0.06);
+    --border: rgba(15, 23, 42, 0.09);
+    --fg: #14171f;
+    --fg-muted: #5a6475;
+    --ok: #15803d;
+    --ok-bg: rgba(21, 128, 61, 0.12);
+    --word: #1d4ed8;
+    --word-bg: rgba(29, 78, 216, 0.11);
+    --app: #6d28d9;
+    --app-bg: rgba(109, 40, 217, 0.11);
+    --both: #0f766e;
+    --both-bg: rgba(15, 118, 110, 0.12);
+    --warn: #b45309;
+    --warn-bg: rgba(180, 83, 9, 0.12);
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --radius: 14px;
+  }
+  html.dark {
+    --bg: #171920;
+    --surface: rgba(34, 37, 46, 0.86);
+    --surface-solid: #232630;
+    --surface-hover: rgba(147, 102, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.09);
+    --fg: #f3f4f6;
+    --fg-muted: #9ca3af;
+    --accent: #9b6dff;
+    --accent-soft: rgba(155, 109, 255, 0.16);
+    --accent-border: rgba(155, 109, 255, 0.36);
+    --word: #93c5fd;
+    --word-bg: rgba(59, 130, 246, 0.2);
+    --app: #c4b5fd;
+    --app-bg: rgba(139, 92, 246, 0.22);
+    --both: #5eead4;
+    --both-bg: rgba(20, 184, 166, 0.2);
+    --ok: #86efac;
+    --ok-bg: rgba(34, 197, 94, 0.18);
+    --warn: #fcd34d;
+    --warn-bg: rgba(245, 158, 11, 0.2);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 20px 28px;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Heebo", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.45;
+  }
+  button, input, select { font-family: inherit; color: inherit; }
+  .shell { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Header Bar */
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--surface); backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 16px; box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #4c1d95);
+    color: #fff; display: grid; place-items: center;
+    font-weight: 700; font-size: 16px; letter-spacing: -0.5px;
+    box-shadow: 0 3px 10px rgba(115, 51, 255, 0.32);
+  }
+  .brand-title { font-size: 15.5px; font-weight: 700; }
+  .brand-sub { font-size: 12px; color: var(--fg-muted); }
+
+  .search-wrap { position: relative; flex: 1 1 280px; min-width: 220px; }
+  .search-input {
+    width: 100%; padding: 9px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-solid);
+    font-size: 13.5px; outline: none; transition: border-color .15s;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-results {
+    position: absolute; top: calc(100% + 6px); right: 0; left: 0; z-index: 40;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    max-height: 360px; overflow-y: auto; display: none;
+  }
+  .search-results.open { display: block; }
+  .search-item {
+    padding: 9px 14px; border-bottom: 1px solid var(--border);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .search-item:last-child { border-bottom: 0; }
+  .search-item:hover { background: var(--surface-hover); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-solid);
+    padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all .14s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+  .btn-primary {
+    background: var(--accent); color: #fff; border-color: transparent;
+  }
+  .btn-primary:hover { filter: brightness(1.07); background: var(--accent); }
+
+  /* Hero Summary Strip */
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .hero-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 13px 15px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .hero-tile.accent-tile {
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border-color: var(--accent-border);
+  }
+  .tile-kicker { font-size: 11.5px; font-weight: 600; color: var(--fg-muted); display: flex; justify-content: space-between; align-items: center; }
+  .tile-main { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+  .tile-sub { font-size: 12.5px; color: var(--fg-muted); }
+
+  /* Bento Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .col-7 { grid-column: span 7; }
+  .col-5 { grid-column: span 5; }
+  .col-6 { grid-column: span 6; }
+  .col-12 { grid-column: span 12; }
+  @media (max-width: 960px) {
+    .col-7, .col-5, .col-6 { grid-column: span 12; }
+  }
+
+  .card {
+    background: var(--surface); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 11px; min-height: 220px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 7px;
+    border: 1px solid var(--border); background: transparent; cursor: pointer;
+    color: var(--fg-muted); transition: all .12s;
+  }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+  .list { display: flex; flex-direction: column; gap: 6px; max-height: 330px; overflow-y: auto; padding-left: 2px; }
+  .row-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-solid); cursor: pointer; transition: all .12s;
+  }
+  .row-item:hover { background: var(--surface-hover); border-color: var(--accent-border); transform: translateY(-1px); }
+  .row-main { min-width: 0; flex: 1; }
+  .row-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-meta { font-size: 11.5px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .badge-app { background: var(--app-bg); color: var(--app); }
+  .badge-word { background: var(--word-bg); color: var(--word); }
+  .badge-both { background: var(--both-bg); color: var(--both); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+
+  /* Learning Grid */
+  .learn-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px;
+  }
+  .learn-card {
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-solid); cursor: pointer; transition: all .12s;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .learn-card:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+  .learn-label { font-size: 11.5px; color: var(--fg-muted); display: flex; justify-content: space-between; }
+  .learn-loc { font-size: 13.5px; font-weight: 700; }
+
+  /* Zmanim Table */
+  .zman-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 6px; }
+  .zman-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface-solid); font-size: 12.5px;
+  }
+  .zman-row.passed { opacity: 0.56; }
+  .zman-row.next {
+    background: var(--accent-soft); border-color: var(--accent-border); font-weight: 700;
+  }
+  .zman-time { font-variant-numeric: tabular-nums; direction: ltr; font-weight: 700; }
+
+  /* Ribbon Chips */
+  .ribbon-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ribbon-chip {
+    font-size: 11.5px; padding: 4px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface-solid);
+  }
+  .ribbon-chip.off { opacity: 0.45; text-decoration: line-through; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+    display: none; place-items: center; z-index: 60; padding: 16px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal {
+    width: min(500px, 100%); background: var(--surface-solid);
+    border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 12px;
+  }
+  .form-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+  .select-box {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-solid); font-size: 12.5px;
+  }
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #111827; color: #fff; padding: 8px 16px; border-radius: 10px;
+    font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 80;
+  }
+  .toast.show { opacity: 0.95; }
+  .empty { font-size: 12.5px; color: var(--fg-muted); padding: 14px 4px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">כ״ק</div>
+      <div>
+        <div class="brand-title">כלי קודש · כתבי הקודש</div>
+        <div class="brand-sub" id="subtitleInfo">טוען נתונים מהמחשב...</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="bookSearch" class="search-input" type="search" placeholder="חיפוש מהיר בספריית כתבי הקודש (למשל: משנה ברורה, רמב״ם, שבת)..." autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="appCmd('kitvei')">פתח כתבי הקודש</button>
+      <button class="btn" onclick="appCmd('word')">פתח Word</button>
+      <button class="btn" id="btnTyping" style="display:none" onclick="appCmd('typing')">לומד הקלדה</button>
+      <button class="btn" onclick="openSettings()">הגדרות</button>
+      <button class="btn" onclick="loadDashboard()">רענן</button>
+    </div>
+  </header>
+
+  <section class="hero-strip">
+    <div class="hero-tile accent-tile">
+      <div class="tile-kicker">
+        <span id="heroDow">לוח עברי</span>
+        <span class="badge badge-app" id="heroParashaBadge"></span>
+      </div>
+      <div class="tile-main" id="heroHebDate">—</div>
+      <div class="tile-sub" id="heroSubDate">—</div>
+    </div>
+
+    <div class="hero-tile">
+      <div class="tile-kicker">
+        <span>הזמן הבא</span>
+        <span id="heroCityChip" style="cursor:pointer;color:var(--accent)" onclick="openSettings()">ירושלים</span>
+      </div>
+      <div class="tile-main" id="heroNextZman">—</div>
+      <div class="tile-sub" id="heroNextCountdown">—</div>
+    </div>
+
+    <div class="hero-tile" style="cursor:pointer" id="heroDafTile">
+      <div class="tile-kicker">
+        <span>הלימוד היומי</span>
+        <span class="badge badge-ok" id="heroRambamShort"></span>
+      </div>
+      <div class="tile-main" id="heroDafBavli">—</div>
+      <div class="tile-sub" id="heroDafYerushalmi">—</div>
+    </div>
+
+    <div class="hero-tile">
+      <div class="tile-kicker">
+        <span>סנכרון תוכנה + וורד</span>
+        <span class="badge badge-both" id="heroSyncBadge">פעיל</span>
+      </div>
+      <div class="tile-main" id="heroSyncMain">—</div>
+      <div class="tile-sub" id="heroSyncSub">—</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <!-- Recent Books synced between Standalone & Word Add-in -->
+    <article class="card col-7">
+      <div class="card-head">
+        <div class="card-title">ספרים אחרונים · תוכנה ותוסף וורד</div>
+        <div class="pill-row" id="bookFilters">
+          <button class="pill active" data-filter="all">הכל</button>
+          <button class="pill" data-filter="both">משותף</button>
+          <button class="pill" data-filter="app">כתבי הקודש</button>
+          <button class="pill" data-filter="word">תוסף וורד</button>
+          <button class="pill" data-filter="pinned">נעוצים</button>
+        </div>
+      </div>
+      <div class="list" id="recentBooksList"></div>
+    </article>
+
+    <!-- Microsoft Word & Klei Kodesh VSTO Add-in -->
+    <article class="card col-5">
+      <div class="card-head">
+        <div class="card-title">וורד וכלי קודש (תוסף VSTO)</div>
+        <span class="badge badge-word" id="vstoStatusBadge">בודק...</span>
+      </div>
+      <div class="ribbon-grid" id="ribbonTools"></div>
+      <div class="list" id="wordDocsList" style="max-height:240px"></div>
+    </article>
+
+    <!-- Daily Learning -->
+    <article class="card col-7">
+      <div class="card-head">
+        <div class="card-title">שיעורים יומיים · פתיחה ישירה בכתבי הקודש</div>
+        <span class="tile-sub" id="dlLogHint"></span>
+      </div>
+      <div class="learn-grid" id="dailyLearningGrid"></div>
+    </article>
+
+    <!-- Zmanim & Calendar -->
+    <article class="card col-5">
+      <div class="card-head">
+        <div class="card-title">זמני היום · <span id="zmanCityTitle">ירושלים</span></div>
+        <div class="pill-row">
+          <button class="pill" onclick="shiftDate(-1)">אתמול</button>
+          <button class="pill active" id="btnTodayDate" onclick="resetDate()">היום</button>
+          <button class="pill" onclick="shiftDate(1)">מחר</button>
+        </div>
+      </div>
+      <div id="shabbatBanner" style="display:none" class="row-item"></div>
+      <div class="zman-list" id="zmanimList"></div>
+    </article>
+
+    <!-- Bottom Tabbed Panel -->
+    <article class="card col-12" style="min-height:170px">
+      <div class="card-head">
+        <div class="card-title" id="bottomTitle">נתונים מסונכרנים מהמאגר המשותף</div>
+        <div class="pill-row" id="bottomTabs">
+          <button class="pill active" data-tab="bookmarks">סימניות והערות</button>
+          <button class="pill" data-tab="tabs">טאבים פתוחים</button>
+          <button class="pill" data-tab="hb">היברו בוקס</button>
+          <button class="pill" data-tab="searches">חיפושים אחרונים</button>
+          <button class="pill" data-tab="diag">אבחון סנכרון</button>
+        </div>
+      </div>
+      <div id="bottomContent" class="list" style="max-height:220px"></div>
+    </article>
+  </section>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal">
+    <div class="card-head">
+      <div class="card-title">הגדרות לוח כלי קודש</div>
+      <button class="btn" onclick="closeSettings()">סגור</button>
+    </div>
+    <div class="form-row">
+      <label for="selCity">עיר לזמני היום:</label>
+      <select id="selCity" class="select-box" style="max-width:240px"></select>
+    </div>
+    <div class="form-row">
+      <label for="selTheme">ערכת נושא:</label>
+      <select id="selTheme" class="select-box">
+        <option value="FollowBoard">לפי המערכת / כתבי הקודש</option>
+        <option value="Light">בהיר</option>
+        <option value="Dark">כהה</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label><input type="checkbox" id="chk12h" /> תצוגת שעות 12h (AM/PM)</label>
+    </div>
+    <div class="form-row">
+      <label><input type="checkbox" id="chkSyncApp" /> סנכרון ספרים מהתוכנה העצמאית (כתבי הקודש)</label>
+    </div>
+    <div class="form-row">
+      <label><input type="checkbox" id="chkSyncWordBooks" /> סנכרון ספרים מחלונית התוסף ב־Word</label>
+    </div>
+    <div class="form-row">
+      <label><input type="checkbox" id="chkSyncWordDocs" /> סנכרון מסמכי Word אחרונים (MRU)</label>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px">
+      <button class="btn" onclick="appCmd('settings')">הגדרות מתקדמות...</button>
+      <button class="btn btn-primary" onclick="saveSettings()">שמור שינויים</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let state = null;
+let bookFilter = 'all';
+let bottomTab = 'bookmarks';
+let currentDateIso = null;
+let searchTimer = null;
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+async function openTarget(target, label) {
+  if (!target) return;
+  try {
+    await fetch('/api/open?target=' + encodeURIComponent(target));
+    toast('פותח: ' + (label || target));
+  } catch { toast('לא ניתן לפתוח פריט זה'); }
+}
+
+async function appCmd(cmd) {
+  try {
+    await fetch('/api/app?cmd=' + encodeURIComponent(cmd));
+  } catch {}
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+async function loadDashboard() {
+  const qs = currentDateIso ? ('?date=' + encodeURIComponent(currentDateIso)) : '';
+  const res = await fetch('/api/dashboard' + qs);
+  state = await res.json();
+  renderAll();
+}
+
+function renderAll() {
+  if (!state) return;
+  const s = state.settings;
+  document.documentElement.classList.toggle('dark', !!s.darkMode);
+  if (s.accentColor) document.documentElement.style.setProperty('--accent', s.accentColor);
+
+  document.getElementById('btnTyping').style.display = state.stats.hasTypingTutor ? '' : 'none';
+  document.getElementById('subtitleInfo').textContent =
+    `${(state.stats.totalBooksInCatalog || 0).toLocaleString()} ספרים במאגר · ${state.city.name}`;
+
+  // Hero tiles
+  const t = state.today;
+  document.getElementById('heroDow').textContent = t.hebrewDayOfWeek || 'לוח עברי';
+  document.getElementById('heroHebDate').textContent = t.hebrewDate || '—';
+  const subParts = [t.gregorianDate, t.omer, ...(t.holidays || [])].filter(Boolean);
+  document.getElementById('heroSubDate').textContent = subParts.join(' · ');
+  const pb = document.getElementById('heroParashaBadge');
+  pb.textContent = t.parasha || '';
+  pb.style.display = t.parasha ? '' : 'none';
+
+  document.getElementById('heroCityChip').textContent = state.city.name;
+  document.getElementById('zmanCityTitle').textContent = state.city.name;
+  if (state.nextZman) {
+    document.getElementById('heroNextZman').textContent = `${state.nextZman.title} · ${state.nextZman.timeText}`;
+    const m = state.nextZman.countdownMinutes;
+    document.getElementById('heroNextCountdown').textContent = m != null
+      ? (m >= 60 ? `בעוד ${Math.floor(m/60)} שעות ו-${m%60} דק׳` : `בעוד ${m} דקות`)
+      : '';
+  } else {
+    document.getElementById('heroNextZman').textContent = 'כל הזמנים להיום עברו';
+    document.getElementById('heroNextCountdown').textContent = t.isToday ? 'עבור למחר לצפייה בזמנים' : t.dateIso;
+  }
+
+  document.getElementById('heroDafBavli').textContent = t.dafYomiBavli ? `דף יומי: ${t.dafYomiBavli}` : 'לוח לימוד יומי';
+  document.getElementById('heroDafYerushalmi').textContent = t.dafYomiYerushalmi ? `ירושלמי: ${t.dafYomiYerushalmi}` : 'לחץ לפתיחה בכתבי הקודש';
+  document.getElementById('heroDafTile').onclick = () => openTarget(`kitveihakodeshapp://daily-learning/daf-yomi?date=${t.dateIso}`, t.dafYomiBavli);
+  const rambamItem = (state.dailyLearning || []).find(x => x.cycleKey === 'rambam-1');
+  document.getElementById('heroRambamShort').textContent = rambamItem ? rambamItem.location : '';
+
+  document.getElementById('heroSyncMain').textContent =
+    `${state.stats.standaloneBooks} תוכנה · ${state.stats.wordBooks} וורד`;
+  document.getElementById('heroSyncSub').textContent =
+    `${state.stats.sharedBooks} משותפים · ${state.stats.wordDocs} מסמכי Word`;
+
+  renderRecentBooks();
+  renderWordPanel();
+  renderDailyLearning();
+  renderZmanim();
+  renderBottomPanel();
+}
+
+function renderRecentBooks() {
+  const list = document.getElementById('recentBooksList');
+  let items = state.recentBooks || [];
+  if (bookFilter === 'both') items = items.filter(x => x.hasApp && x.hasWord);
+  else if (bookFilter === 'app') items = items.filter(x => x.hasApp);
+  else if (bookFilter === 'word') items = items.filter(x => x.hasWord);
+  else if (bookFilter === 'pinned') items = items.filter(x => x.pinned);
+
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">לא נמצאו ספרים אחרונים בסינון זה.</div>';
+    return;
+  }
+
+  list.innerHTML = items.map(b => {
+    const cls = b.hasApp && b.hasWord ? 'badge-both' : (b.hasWord ? 'badge-word' : 'badge-app');
+    const pin = b.pinned ? '📌 ' : '';
+    const lineMeta = b.lineIndex > 0 ? `שורה ${b.lineIndex}` : (b.categoryPath || b.localFileName || b.route);
+    return `
+      <div class="row-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)})'>
+        <div class="row-main">
+          <div class="row-title">${pin}${escapeHtml(b.title)}</div>
+          <div class="row-meta">${escapeHtml(lineMeta || 'כתבי הקודש')}</div>
+        </div>
+        <span class="badge ${cls}">${escapeHtml(b.sourceBadge)}</span>
+      </div>`;
+  }).join('');
+}
+
+function renderWordPanel() {
+  const w = state.word;
+  const badge = document.getElementById('vstoStatusBadge');
+  badge.textContent = w.hasVstoAddin ? 'תוסף VSTO מחובר' : (w.installed ? 'Word מותקן' : 'לא זוהה Word');
+
+  document.getElementById('ribbonTools').innerHTML = (w.ribbonTools || []).map(t =>
+    `<span class="ribbon-chip ${t.visible ? '' : 'off'}" title="${escapeHtml(t.description)}">${escapeHtml(t.hebrewTitle)}</span>`
+  ).join('');
+
+  const docs = w.recentDocs || [];
+  const list = document.getElementById('wordDocsList');
+  if (!docs.length) {
+    list.innerHTML = '<div class="empty">אין מסמכי Word אחרונים ב־MRU.</div>';
+    return;
+  }
+  list.innerHTML = docs.map(d => `
+    <div class="row-item" onclick='openTarget(${JSON.stringify(d.filePath)}, ${JSON.stringify(d.fileName)})'>
+      <div class="row-main">
+        <div class="row-title">${d.pinned ? '📌 ' : ''}${escapeHtml(d.fileName)}</div>
+        <div class="row-meta">${escapeHtml(d.directoryName)}${d.lastAccessedText ? ' · ' + escapeHtml(d.lastAccessedText) : ''}</div>
+      </div>
+      <span class="badge ${d.existsOnDisk ? 'badge-word' : 'badge-warn'}">${d.existsOnDisk ? 'Word' : 'לא בדיסק'}</span>
+    </div>`).join('');
+}
+
+function renderDailyLearning() {
+  const items = state.dailyLearning || [];
+  const hasAnyLog = items.some(x => x.timesLearned > 0);
+  document.getElementById('dlLogHint').textContent = hasAnyLog ? 'מסונכרן עם יומן לימוד יומי' : '';
+  document.getElementById('dailyLearningGrid').innerHTML = items.map(item => `
+    <div class="learn-card" onclick='openTarget(${JSON.stringify(item.deepLink)}, ${JSON.stringify(item.label + ": " + item.location)})'>
+      <div class="learn-label">
+        <span>${escapeHtml(item.label)}</span>
+        ${item.timesLearned > 0 ? `<span class="badge badge-ok">✓ ×${item.timesLearned}</span>` : ''}
+      </div>
+      <div class="learn-loc">${escapeHtml(item.location)}</div>
+    </div>`).join('');
+}
+
+function renderZmanim() {
+  const t = state.today;
+  const sb = document.getElementById('shabbatBanner');
+  if (t.candleLighting || t.havdalah) {
+    sb.style.display = 'flex';
+    const parts = [];
+    if (t.candleLighting) parts.push(`🕯️ הדלקת נרות: <b>${t.candleLighting}</b>`);
+    if (t.havdalah) parts.push(`✨ צאת שבת / חג: <b>${t.havdalah}</b>`);
+    sb.innerHTML = `<div class="row-main" style="font-size:13px">${parts.join(' &nbsp;·&nbsp; ')}</div>`;
+  } else {
+    sb.style.display = 'none';
+  }
+
+  document.getElementById('zmanimList').innerHTML = (state.zmanim || []).map(z => `
+    <div class="zman-row ${z.isNext ? 'next' : (z.passed ? 'passed' : '')}">
+      <span>${escapeHtml(z.title)}</span>
+      <span class="zman-time">${escapeHtml(z.timeText)}</span>
+    </div>`).join('');
+}
+
+function renderBottomPanel() {
+  const box = document.getElementById('bottomContent');
+  if (bottomTab === 'bookmarks') {
+    const bms = state.annotations?.bookmarks || [];
+    const notes = state.annotations?.notes || [];
+    const all = [
+      ...bms.map(b => ({ ...b, kindLabel: 'סימניה' })),
+      ...notes.map(n => ({ ...n, kindLabel: 'הערה' })),
+    ];
+    if (!all.length) {
+      box.innerHTML = '<div class="empty">אין עדיין סימניות או הערות שמורות ב־user_settings.db.</div>';
+      return;
+    }
+    box.innerHTML = all.map(a => `
+      <div class="row-item" onclick='openTarget(${JSON.stringify(a.deepLink)}, ${JSON.stringify(a.bookTitle)})'>
+        <div class="row-main">
+          <div class="row-title">${escapeHtml(a.bookTitle)} · ${escapeHtml(a.titleOrQuote)}</div>
+          ${a.noteText ? `<div class="row-meta">${escapeHtml(a.noteText)}</div>` : ''}
+        </div>
+        <span class="badge badge-app">${a.kindLabel}</span>
+      </div>`).join('');
+  } else if (bottomTab === 'tabs') {
+    const tabs = state.openTabs || [];
+    box.innerHTML = tabs.length ? tabs.map(t => `
+      <div class="row-item" onclick='openTarget(${JSON.stringify(t.deepLink)}, ${JSON.stringify(t.title)})'>
+        <div class="row-main"><div class="row-title">${escapeHtml(t.title)}</div></div>
+        <span class="badge badge-app">${escapeHtml(t.sourceBadge)}</span>
+      </div>`).join('') : '<div class="empty">אין טאבים פתוחים שמורים כרגע.</div>';
+  } else if (bottomTab === 'hb') {
+    const hb = state.hbHistory || [];
+    box.innerHTML = hb.length ? hb.map(h => `
+      <div class="row-item" onclick='openTarget(${JSON.stringify(h.filePath || "")}, ${JSON.stringify(h.title)})'>
+        <div class="row-main">
+          <div class="row-title">${escapeHtml(h.title)}</div>
+          <div class="row-meta">${escapeHtml(h.author || '')} ${escapeHtml(h.id ? '#' + h.id : '')}</div>
+        </div>
+        <span class="badge badge-app">${escapeHtml(h.sourceBadge)}</span>
+      </div>`).join('') : '<div class="empty">אין היסטוריית HebrewBooks עדיין.</div>';
+  } else if (bottomTab === 'searches') {
+    const sr = state.recentSearches || [];
+    box.innerHTML = sr.length ? sr.map(s => `
+      <div class="row-item" onclick='document.getElementById("bookSearch").value=${JSON.stringify(s.query)};triggerSearch(${JSON.stringify(s.query)})'>
+        <div class="row-main">
+          <div class="row-title">${escapeHtml(s.query)}</div>
+          <div class="row-meta">${s.kind === 'fts' ? 'חיפוש טקסט מלא' : 'חיפוש בתוך ספר'}</div>
+        </div>
+        <span class="badge badge-app">${escapeHtml(s.sourceBadge)}</span>
+      </div>`).join('') : '<div class="empty">אין חיפושים אחרונים.</div>';
+  } else if (bottomTab === 'diag') {
+    box.innerHTML = (state.diagnostics || []).map(d => `
+      <div class="row-item">
+        <div class="row-main">
+          <div class="row-title">${escapeHtml(d.hebrewLabel)}</div>
+          <div class="row-meta">${escapeHtml(d.details || '')}${d.path ? ' · ' + escapeHtml(d.path) : ''}</div>
+        </div>
+        <span class="badge ${d.health === 'Ok' ? 'badge-ok' : 'badge-warn'}">${d.health === 'Ok' ? 'מחובר' : 'לא נמצא'}</span>
+      </div>`).join('');
+  }
+}
+
+function shiftDate(delta) {
+  const base = currentDateIso ? new Date(currentDateIso + 'T12:00:00') : new Date(state.today.dateIso + 'T12:00:00');
+  base.setDate(base.getDate() + delta);
+  currentDateIso = base.toISOString().slice(0, 10);
+  document.getElementById('btnTodayDate').classList.remove('active');
+  loadDashboard();
+}
+
+function resetDate() {
+  currentDateIso = null;
+  document.getElementById('btnTodayDate').classList.add('active');
+  loadDashboard();
+}
+
+function openSettings() {
+  if (!state) return;
+  const sel = document.getElementById('selCity');
+  sel.innerHTML = '<option value="__auto__">אוטומטי (לפי כתבי הקודש)</option>' +
+    (state.cities || []).map(g =>
+      `<optgroup label="${escapeHtml(g.country)}">` +
+      g.names.map(n => `<option value="${escapeHtml(n)}" ${n === state.settings.cityName ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') +
+      '</optgroup>'
+    ).join('');
+  document.getElementById('selTheme').value = state.settings.theme || 'FollowBoard';
+  document.getElementById('chk12h').checked = !!state.settings.twelveHourClock;
+  document.getElementById('chkSyncApp').checked = !!state.settings.syncStandaloneBooks;
+  document.getElementById('chkSyncWordBooks').checked = !!state.settings.syncWordKitveiBooks;
+  document.getElementById('chkSyncWordDocs').checked = !!state.settings.syncWordRecentDocs;
+  document.getElementById('settingsModal').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('open');
+}
+
+async function saveSettings() {
+  const qs = new URLSearchParams({
+    city: document.getElementById('selCity').value,
+    theme: document.getElementById('selTheme').value,
+    twelveHour: String(document.getElementById('chk12h').checked),
+    syncStandalone: String(document.getElementById('chkSyncApp').checked),
+    syncWordBooks: String(document.getElementById('chkSyncWordBooks').checked),
+    syncWordDocs: String(document.getElementById('chkSyncWordDocs').checked),
+  });
+  await fetch('/api/settings?' + qs.toString());
+  closeSettings();
+  await loadDashboard();
+  toast('ההגדרות נשמרו וסונכרנו');
+}
+
+async function triggerSearch(q) {
+  const box = document.getElementById('searchResults');
+  if (!q || q.trim().length < 2) {
+    box.classList.remove('open');
+    return;
+  }
+  const res = await fetch('/api/search?q=' + encodeURIComponent(q.trim()));
+  const data = await res.json();
+  const items = data.items || [];
+  box.innerHTML = items.length ? items.map(b => `
+    <div class="search-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)});document.getElementById("searchResults").classList.remove("open")'>
+      <div style="min-width:0">
+        <div style="font-weight:700;font-size:13.5px">${escapeHtml(b.title)}</div>
+        <div style="font-size:11.5px;color:var(--fg-muted)">${escapeHtml(b.categoryPath || '')}</div>
+      </div>
+      <span class="badge badge-app">${escapeHtml(b.sourceTag)}</span>
+    </div>`).join('') : '<div class="empty">לא נמצאו ספרים מתאימים.</div>';
+  box.classList.add('open');
+}
+
+document.getElementById('bookSearch').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  const val = e.target.value;
+  searchTimer = setTimeout(() => triggerSearch(val), 180);
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap'))
+    document.getElementById('searchResults').classList.remove('open');
+});
+document.getElementById('bookFilters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-filter]');
+  if (!btn) return;
+  bookFilter = btn.dataset.filter;
+  document.querySelectorAll('#bookFilters .pill').forEach(p => p.classList.toggle('active', p === btn));
+  renderRecentBooks();
+});
+document.getElementById('bottomTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-tab]');
+  if (!btn) return;
+  bottomTab = btn.dataset.tab;
+  document.querySelectorAll('#bottomTabs .pill').forEach(p => p.classList.toggle('active', p === btn));
+  renderBottomPanel();
+});
+
+loadDashboard();
+setInterval(loadDashboard, 60000);
+</script>
+</body>
+</html>

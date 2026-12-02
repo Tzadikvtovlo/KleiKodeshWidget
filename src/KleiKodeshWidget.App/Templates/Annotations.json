@@ -1,0 +1,38 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    { "type": "TextBlock", "text": "סימניות והערות · כתבי הקודש", "weight": "Bolder", "size": "Medium" },
+    {
+      "type": "Container",
+      "$when": "${hasAnnotations}",
+      "spacing": "Small",
+      "items": [
+        {
+          "type": "Container",
+          "$data": "${annotations}",
+          "style": "emphasis",
+          "spacing": "Small",
+          "selectAction": { "type": "Action.Execute", "verb": "open", "data": { "target": "${deepLink}" } },
+          "items": [
+            { "type": "TextBlock", "text": "${title}", "weight": "Bolder", "wrap": false },
+            { "type": "TextBlock", "text": "${meta}", "size": "Small", "isSubtle": true, "spacing": "None", "wrap": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "$when": "${!hasAnnotations}",
+      "text": "הוסף סימניות והערות בכתבי הקודש או בתוסף וורד והן יופיעו כאן.",
+      "isSubtle": true,
+      "wrap": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "פתח כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } }
+  ]
+}

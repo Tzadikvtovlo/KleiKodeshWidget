@@ -1,0 +1,93 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "ספרים אחרונים · כלי קודש", "weight": "Bolder", "size": "Medium", "wrap": false }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            { "type": "TextBlock", "text": "${syncedStats}", "size": "Small", "isSubtle": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${!isSmall}",
+      "spacing": "Small",
+      "items": [
+        {
+          "type": "ActionSet",
+          "actions": [
+            { "type": "Action.Execute", "title": "הכל", "verb": "filter", "data": { "filter": "all" } },
+            { "type": "Action.Execute", "title": "תוכנה", "verb": "filter", "data": { "filter": "app" } },
+            { "type": "Action.Execute", "title": "תוסף וורד", "verb": "filter", "data": { "filter": "word" } },
+            { "type": "Action.Execute", "title": "משותף", "verb": "filter", "data": { "filter": "both" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${hasBooks}",
+      "spacing": "Small",
+      "items": [
+        {
+          "type": "Container",
+          "$data": "${books}",
+          "style": "emphasis",
+          "spacing": "Small",
+          "selectAction": {
+            "type": "Action.Execute",
+            "verb": "open",
+            "data": { "target": "${deepLink}" }
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    { "type": "TextBlock", "text": "${pinned}${title}", "weight": "Bolder", "size": "Default", "wrap": false }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [
+                    { "type": "TextBlock", "text": "${meta}", "size": "Small", "isSubtle": true }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "$when": "${!hasBooks}",
+      "text": "לא נמצאו ספרים אחרונים בסינון זה.",
+      "isSubtle": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "פתח כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } },
+    { "type": "Action.Execute", "title": "רענן", "verb": "refresh" }
+  ]
+}

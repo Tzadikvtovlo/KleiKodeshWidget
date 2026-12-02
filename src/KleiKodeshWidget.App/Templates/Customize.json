@@ -1,0 +1,32 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    { "type": "TextBlock", "text": "התאמה אישית · כלי קודש", "weight": "Bolder", "size": "Medium" },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "city",
+      "label": "עיר לזמני היום",
+      "value": "${city}",
+      "choices": "${cities}"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "filter",
+      "label": "סינון ספרים אחרונים",
+      "value": "${filter}",
+      "choices": [
+        { "title": "הכל (כתבי הקודש + תוסף וורד)", "value": "all" },
+        { "title": "כתבי הקודש (תוכנה) בלבד", "value": "app" },
+        { "title": "תוסף כלי קודש ב־Word בלבד", "value": "word" },
+        { "title": "משותפים לשניהם בלבד", "value": "both" }
+      ]
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "שמור", "verb": "saveCustom", "style": "positive" },
+    { "type": "Action.Execute", "title": "ביטול", "verb": "cancelCustom" }
+  ]
+}

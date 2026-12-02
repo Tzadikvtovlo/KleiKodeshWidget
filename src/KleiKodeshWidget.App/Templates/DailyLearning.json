@@ -1,0 +1,63 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "לימוד יומי", "weight": "Bolder", "size": "Medium" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            { "type": "TextBlock", "text": "${hebrewDate}", "size": "Small", "isSubtle": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$data": "${learning}",
+      "style": "emphasis",
+      "spacing": "Small",
+      "selectAction": {
+        "type": "Action.Execute",
+        "verb": "open",
+        "data": { "target": "${deepLink}" }
+      },
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                { "type": "TextBlock", "text": "${done}${label}", "size": "Small", "isSubtle": true }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                { "type": "TextBlock", "text": "${location}", "weight": "Bolder", "size": "Default" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "לוח שנה בכתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://calendar" } },
+    { "type": "Action.Execute", "title": "רענן", "verb": "refresh" }
+  ]
+}

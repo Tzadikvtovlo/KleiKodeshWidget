@@ -1,0 +1,58 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": true,
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "${hebrewDate}", "weight": "Bolder", "size": "Medium" },
+            { "type": "TextBlock", "text": "${parasha} · דף יומי: ${dafBavli}", "size": "Small", "isSubtle": true, "spacing": "None" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            { "type": "TextBlock", "text": "${nextZmanTitle}", "size": "Small", "isSubtle": true, "horizontalAlignment": "Right" },
+            { "type": "TextBlock", "text": "${nextZmanTime}", "weight": "Bolder", "color": "Accent", "spacing": "None", "horizontalAlignment": "Right" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${hasBooks}",
+      "spacing": "Small",
+      "items": [
+        { "type": "TextBlock", "text": "לימוד אחרון (תוכנה + וורד)", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        {
+          "type": "Container",
+          "$data": "${books}",
+          "style": "emphasis",
+          "spacing": "Small",
+          "selectAction": { "type": "Action.Execute", "verb": "open", "data": { "target": "${deepLink}" } },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "${pinned}${title}", "weight": "Bolder", "wrap": false }] },
+                { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "${sourceBadge}", "size": "Small", "isSubtle": true }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } },
+    { "type": "Action.Execute", "title": "Word", "verb": "open", "data": { "target": "word" } },
+    { "type": "Action.Execute", "title": "הגדרות", "verb": "settings" }
+  ]
+}
