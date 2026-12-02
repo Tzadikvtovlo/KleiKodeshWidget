@@ -620,7 +620,7 @@ function renderBottomPanel() {
   } else if (bottomTab === 'hb') {
     const hb = state.hbHistory || [];
     box.innerHTML = hb.length ? hb.map(h => `
-      <div class="row-item" onclick='openTarget(${JSON.stringify(h.filePath || "")}, ${JSON.stringify(h.title)})'>
+      <div class="row-item" onclick='openTarget(${JSON.stringify(h.filePath || (h.id ? "https://www.hebrewbooks.org/" + h.id : "kitveihakodeshapp://book/" + encodeURIComponent(h.title || "")))}, ${JSON.stringify(h.title)})'>
         <div class="row-main">
           <div class="row-title">${escapeHtml(h.title)}</div>
           <div class="row-meta">${escapeHtml(h.author || '')} ${escapeHtml(h.id ? '#' + h.id : '')}</div>
