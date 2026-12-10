@@ -403,10 +403,11 @@
     <div class="form-row">
       <label><input type="checkbox" id="chkSyncWordDocs" /> סנכרון מסמכי Word אחרונים (MRU)</label>
     </div>
-    <div style="display:flex;justify-content:space-between;margin-top:6px">
-      <button class="btn" onclick="appCmd('settings')">הגדרות מתקדמות...</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+      <div style="font-size:12px;color:var(--fg-muted)">מקורות מידע מסונכרנים:</div>
       <button class="btn btn-primary" onclick="saveSettings()">שמור שינויים</button>
     </div>
+    <div id="diagList" style="margin-top:6px;max-height:140px;overflow-y:auto;font-size:11.5px;display:flex;flex-direction:column;gap:4px"></div>
   </div>
 </div>
 
@@ -677,6 +678,13 @@ function openSettings() {
   document.getElementById('chkSyncApp').checked = !!state.settings.syncStandaloneBooks;
   document.getElementById('chkSyncWordBooks').checked = !!state.settings.syncWordKitveiBooks;
   document.getElementById('chkSyncWordDocs').checked = !!state.settings.syncWordRecentDocs;
+  const diagEl = document.getElementById('diagList');
+  if (diagEl) {
+    diagEl.innerHTML = (state.diagnostics || []).map(d => {
+      const ok = d.health === "Ok";
+      return `<div style="padding:5px 8px;border-radius:8px;background:var(--chip-bg);display:flex;justify-content:space-between;gap:8px"><span>${ok ? "✓" : "✕"} <b>${escapeHtml(d.hebrewLabel)}</b></span><span style="color:var(--fg-muted)">${escapeHtml(d.details || "")}</span></div>`;
+    }).join("");
+  }
   document.getElementById('settingsModal').classList.add('open');
 }
 
@@ -743,7 +751,9 @@ document.getElementById('bottomTabs').addEventListener('click', e => {
   renderBottomPanel();
 });
 
-loadDashboard();
+loadDashboard().then(() => {
+  if (new URLSearchParams(location.search).has('settings')) openSettings();
+});
 setInterval(loadDashboard, 60000);
 </script>
 </body>
