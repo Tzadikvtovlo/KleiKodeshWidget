@@ -9,16 +9,42 @@
       "columns": [
         {
           "type": "Column",
-          "width": "stretch",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "לימוד יומי", "weight": "Bolder", "size": "Medium" }
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "לימוד יומי",
+              "weight": "Bolder",
+              "size": "Medium"
+            }
           ]
         },
         {
           "type": "Column",
           "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${hebrewDate}", "size": "Small", "isSubtle": true }
+            {
+              "type": "TextBlock",
+              "text": "${hebrewDate}",
+              "size": "Small",
+              "isSubtle": true
+            }
           ]
         }
       ]
@@ -31,7 +57,9 @@
       "selectAction": {
         "type": "Action.Execute",
         "verb": "open",
-        "data": { "target": "${deepLink}" }
+        "data": {
+          "target": "${deepLink}"
+        }
       },
       "items": [
         {
@@ -41,14 +69,24 @@
               "type": "Column",
               "width": "stretch",
               "items": [
-                { "type": "TextBlock", "text": "${done}${label}", "size": "Small", "isSubtle": true }
+                {
+                  "type": "TextBlock",
+                  "text": "${done}${label}",
+                  "size": "Small",
+                  "isSubtle": true
+                }
               ]
             },
             {
               "type": "Column",
               "width": "auto",
               "items": [
-                { "type": "TextBlock", "text": "${location}", "weight": "Bolder", "size": "Default" }
+                {
+                  "type": "TextBlock",
+                  "text": "${location}",
+                  "weight": "Bolder",
+                  "size": "Default"
+                }
               ]
             }
           ]
@@ -57,7 +95,18 @@
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "לוח שנה בכתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://calendar" } },
-    { "type": "Action.Execute", "title": "רענן", "verb": "refresh" }
+    {
+      "type": "Action.Execute",
+      "title": "לוח שנה בכתבי הקודש",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://calendar"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "רענן",
+      "verb": "refresh"
+    }
   ]
 }

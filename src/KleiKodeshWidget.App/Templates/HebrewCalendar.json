@@ -4,24 +4,106 @@
   "version": "1.5",
   "rtl": true,
   "body": [
-    { "type": "TextBlock", "text": "${dow}", "size": "Small", "color": "Accent", "weight": "Bolder" },
-    { "type": "TextBlock", "text": "${hebrewDate}", "size": "ExtraLarge", "weight": "Bolder", "spacing": "None", "wrap": true },
-    { "type": "TextBlock", "text": "${gregorianDate}", "size": "Small", "isSubtle": true, "spacing": "None" },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${dow}",
+              "size": "Small",
+              "color": "Accent",
+              "weight": "Bolder"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${hebrewDate}",
+              "size": "Large",
+              "weight": "Bolder",
+              "spacing": "None",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${gregorianDate}",
+      "size": "Small",
+      "isSubtle": true,
+      "spacing": "None"
+    },
     {
       "type": "FactSet",
       "spacing": "Medium",
       "facts": [
-        { "title": "פרשה:", "value": "${parasha}", "$when": "${parasha != ''}" },
-        { "title": "מועד:", "value": "${holiday}", "$when": "${holiday != ''}" },
-        { "title": "עומר:", "value": "${omer}", "$when": "${omer != ''}" },
-        { "title": "דף יומי:", "value": "${dafBavli}" },
-        { "title": "הדלקת נרות:", "value": "${candleLighting}", "$when": "${candleLighting != ''}" },
-        { "title": "צאת שבת:", "value": "${havdalah}", "$when": "${havdalah != ''}" }
+        {
+          "title": "פרשה:",
+          "value": "${parasha}",
+          "$when": "${parasha != ''}"
+        },
+        {
+          "title": "מועד:",
+          "value": "${holiday}",
+          "$when": "${holiday != ''}"
+        },
+        {
+          "title": "עומר:",
+          "value": "${omer}",
+          "$when": "${omer != ''}"
+        },
+        {
+          "title": "דף יומי:",
+          "value": "${dafBavli}"
+        },
+        {
+          "title": "הדלקת נרות:",
+          "value": "${candleLighting}",
+          "$when": "${candleLighting != ''}"
+        },
+        {
+          "title": "צאת שבת:",
+          "value": "${havdalah}",
+          "$when": "${havdalah != ''}"
+        }
       ]
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "דף יומי בכתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://daily-learning/daf-yomi" } },
-    { "type": "Action.Execute", "title": "לוח השנה", "verb": "open", "data": { "target": "kitveihakodeshapp://calendar" } }
+    {
+      "type": "Action.Execute",
+      "title": "דף יומי בכתבי הקודש",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://daily-learning/daf-yomi"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "לוח השנה",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://calendar"
+      }
+    }
   ]
 }

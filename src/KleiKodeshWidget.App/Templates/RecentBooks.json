@@ -9,16 +9,43 @@
       "columns": [
         {
           "type": "Column",
-          "width": "stretch",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "ספרים אחרונים · כלי קודש", "weight": "Bolder", "size": "Medium", "wrap": false }
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "ספרים אחרונים · כלי קודש",
+              "weight": "Bolder",
+              "size": "Medium",
+              "wrap": false
+            }
           ]
         },
         {
           "type": "Column",
           "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${syncedStats}", "size": "Small", "isSubtle": true }
+            {
+              "type": "TextBlock",
+              "text": "${syncedStats}",
+              "size": "Small",
+              "isSubtle": true
+            }
           ]
         }
       ]
@@ -31,10 +58,38 @@
         {
           "type": "ActionSet",
           "actions": [
-            { "type": "Action.Execute", "title": "הכל", "verb": "filter", "data": { "filter": "all" } },
-            { "type": "Action.Execute", "title": "תוכנה", "verb": "filter", "data": { "filter": "app" } },
-            { "type": "Action.Execute", "title": "תוסף וורד", "verb": "filter", "data": { "filter": "word" } },
-            { "type": "Action.Execute", "title": "משותף", "verb": "filter", "data": { "filter": "both" } }
+            {
+              "type": "Action.Execute",
+              "title": "הכל",
+              "verb": "filter",
+              "data": {
+                "filter": "all"
+              }
+            },
+            {
+              "type": "Action.Execute",
+              "title": "תוכנה",
+              "verb": "filter",
+              "data": {
+                "filter": "app"
+              }
+            },
+            {
+              "type": "Action.Execute",
+              "title": "תוסף וורד",
+              "verb": "filter",
+              "data": {
+                "filter": "word"
+              }
+            },
+            {
+              "type": "Action.Execute",
+              "title": "משותף",
+              "verb": "filter",
+              "data": {
+                "filter": "both"
+              }
+            }
           ]
         }
       ]
@@ -52,7 +107,9 @@
           "selectAction": {
             "type": "Action.Execute",
             "verb": "open",
-            "data": { "target": "${deepLink}" }
+            "data": {
+              "target": "${deepLink}"
+            }
           },
           "items": [
             {
@@ -62,14 +119,25 @@
                   "type": "Column",
                   "width": "stretch",
                   "items": [
-                    { "type": "TextBlock", "text": "${pinned}${title}", "weight": "Bolder", "size": "Default", "wrap": false }
+                    {
+                      "type": "TextBlock",
+                      "text": "${pinned}${title}",
+                      "weight": "Bolder",
+                      "size": "Default",
+                      "wrap": false
+                    }
                   ]
                 },
                 {
                   "type": "Column",
                   "width": "auto",
                   "items": [
-                    { "type": "TextBlock", "text": "${meta}", "size": "Small", "isSubtle": true }
+                    {
+                      "type": "TextBlock",
+                      "text": "${meta}",
+                      "size": "Small",
+                      "isSubtle": true
+                    }
                   ]
                 }
               ]
@@ -87,7 +155,18 @@
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "פתח כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } },
-    { "type": "Action.Execute", "title": "רענן", "verb": "refresh" }
+    {
+      "type": "Action.Execute",
+      "title": "פתח כתבי הקודש",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://open"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "רענן",
+      "verb": "refresh"
+    }
   ]
 }

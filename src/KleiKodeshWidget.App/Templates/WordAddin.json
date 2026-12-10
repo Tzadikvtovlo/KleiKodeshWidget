@@ -9,16 +9,43 @@
       "columns": [
         {
           "type": "Column",
-          "width": "stretch",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "וורד וכלי קודש", "weight": "Bolder", "size": "Medium" }
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "וורד וכלי קודש",
+              "weight": "Bolder",
+              "size": "Medium"
+            }
           ]
         },
         {
           "type": "Column",
           "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${hasVsto}", "size": "Small", "color": "Accent", "weight": "Bolder" }
+            {
+              "type": "TextBlock",
+              "text": "${hasVsto}",
+              "size": "Small",
+              "color": "Accent",
+              "weight": "Bolder"
+            }
           ]
         }
       ]
@@ -36,11 +63,25 @@
           "selectAction": {
             "type": "Action.Execute",
             "verb": "open",
-            "data": { "target": "${path}" }
+            "data": {
+              "target": "${path}"
+            }
           },
           "items": [
-            { "type": "TextBlock", "text": "${title}", "weight": "Bolder", "wrap": false },
-            { "type": "TextBlock", "text": "${meta}", "size": "Small", "isSubtle": true, "spacing": "None", "wrap": false }
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "weight": "Bolder",
+              "wrap": false
+            },
+            {
+              "type": "TextBlock",
+              "text": "${meta}",
+              "size": "Small",
+              "isSubtle": true,
+              "spacing": "None",
+              "wrap": false
+            }
           ]
         }
       ]
@@ -54,7 +95,21 @@
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "פתח Word", "verb": "open", "data": { "target": "word" } },
-    { "type": "Action.Execute", "title": "כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } }
+    {
+      "type": "Action.Execute",
+      "title": "פתח Word",
+      "verb": "open",
+      "data": {
+        "target": "word"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "כתבי הקודש",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://open"
+      }
+    }
   ]
 }
