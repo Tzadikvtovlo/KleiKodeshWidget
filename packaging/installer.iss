@@ -25,12 +25,12 @@ Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
 Source: "{#MsixPath}"; DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall
 Source: "{#CerPath}";  DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall
 Source: "{#PolicyScript}"; DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall
-Source: "{#DepsPath}\*.msix"; DestDir: "{tmp}\deps"; Flags: ignoreversion deleteafterinstall skipifsourcedoesntexist
+Source: "{#RuntimeScript}"; DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall
 
 [Run]
-; 1. Trust signing certificate
+; 1. Trust signing certificate cleanly (remove stale KleiKodeshDev certs)
 Filename: "powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Import-Certificate -FilePath '{tmp}\KleiKodeshDev.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null"""; \
+  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""try {{ $c = Import-Certificate -FilePath '{tmp}\KleiKodeshDev.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople -ErrorAction Stop; Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object {{ $_.Subject -eq $c.Subject -and $_.Thumbprint -ne $c.Thumbprint }} | Remove-Item -Force -ErrorAction SilentlyContinue }} catch {{ Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('ייבוא תעודת החתימה נכשל:' + [Environment]::NewLine + $_.Exception.Message, 'כלי קודש', 'OK', 'Error') | Out-Null; exit 1 }}"""; \
   StatusMsg: "מייבא תעודת חתימה..."; \
   Flags: runhidden
 
@@ -40,20 +40,20 @@ Filename: "powershell.exe"; \
   StatusMsg: "פותח תמיכה בכרטיסיות ווידג׳טים באזור..."; \
   Flags: runhidden
 
-; 3. Install Windows App Runtime 1.8 dependencies
+; 3. Ensure Windows App Runtime 1.8 is installed (download only if missing)
 Filename: "powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""$d = '{tmp}\deps'; if (Test-Path $d) {{ Get-ChildItem $d -Filter *.msix | ForEach-Object {{ try {{ Add-AppxPackage -Path $_.FullName -ErrorAction Stop }} catch {{ }} }} }}"""; \
-  StatusMsg: "מתקין סביבת Windows App Runtime..."; \
+  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""try {{ & '{tmp}\install-runtime.ps1' }} catch {{ Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('התקנת סביבת Windows App Runtime נכשלה:' + [Environment]::NewLine + $_.Exception.Message, 'כלי קודש', 'OK', 'Error') | Out-Null; exit 1 }}"""; \
+  StatusMsg: "בודק סביבת Windows App Runtime..."; \
   Flags: runhidden
 
-; 4. Install MSIX & refresh Widgets Board
+; 4. Install MSIX for the active user & refresh Widgets Board + WidgetService
 Filename: "powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Get-Process KleiKodeshWidget -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 400; Add-AppxPackage -Path '{tmp}\{#MsixName}' -ForceApplicationShutdown; Get-Process Widgets, WidgetBoard -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue"""; \
+  Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""try {{ Get-Process KleiKodeshWidget -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 400; Add-AppxPackage -Path '{tmp}\{#MsixName}' -ForceApplicationShutdown -ForceUpdateFromAnyVersion -ErrorAction Stop; Get-Process Widgets, WidgetBoard, WidgetService -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; exit 0 }} catch {{ Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('התקנת החבילה נכשלה:' + [Environment]::NewLine + $_.Exception.Message, 'כלי קודש', 'OK', 'Error') | Out-Null; exit 1 }}"""; \
   StatusMsg: "מתקין את כלי קודש ללוח הווידג׳טים..."; \
-  Flags: runhidden
+  Flags: runhidden runasoriginaluser
 
 [Messages]
 hebrew.SetupWindowTitle=התקנת כלי קודש · ווידג׳טים וכרטיסייה
 hebrew.WelcomeLabel1=ברוכים הבאים להתקנת לוח כלי קודש וכתבי הקודש
-hebrew.WelcomeLabel2=אשף זה יתקין:%n• כרטיסייה ייעודית ("כלי קודש") בלוח הווידג׳טים של Windows 11%n• חבילת ווידג׳טים אישיים (ספרים אחרונים מתוכנה ומוורד, לימוד יומי, זמני היום, לוח עברי ומסמכי Word)%n• סנכרון אוטומטי עם כתבי הקודש ותוסף Word%n%nלאחר ההתקנה, פתח את לוח הווידג׳טים (Win+W). אם הכרטיסייה החדשה עדיין לא מופיעה, מומלץ לבצע הפעלה מחדש פעם אחת.
+hebrew.WelcomeLabel2=אשף זה יתקין:%n• כרטיסייה ייעודית ("כלי קודש") בלוח הווידג׳טים של Windows 11%n• חבילת ווידג׳טים אישיים (ספרים אחרונים מתוכנה ומוורד, לימוד יומי, זמני היום, לוח עברי ומסמכי Word)%n• סנכרון אוטומטי עם כתבי הקודש ותוסף Word%n%nלאחר ההתקנה, פתח את לוח הווידג׳טים (Win+W).
 hebrew.FinishedLabel=ההתקנה הושלמה בהצלחה!%n%nפתח את לוח הווידג׳טים (Win+W) ולחץ על הכרטיסייה "כלי קודש" בסרגל הצד, או לחץ "+" כדי להוסיף ווידג׳טים בודדים.
