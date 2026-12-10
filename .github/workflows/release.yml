@@ -125,6 +125,7 @@ jobs:
       - name: Build installer EXE (Inno Setup)
         shell: pwsh
         run: |
+          Get-ChildItem packaging -Filter *.ps1 | ForEach-Object { [IO.File]::WriteAllText($_.FullName, [IO.File]::ReadAllText($_.FullName), [Text.UTF8Encoding]::new($true)) }
           $version = '${{ steps.version.outputs.version }}'
           $msixName = "KleiKodesh.Widget_${version}_x64.msix"
           $iscc = 'C:/Program Files (x86)/Inno Setup 6/ISCC.exe'
