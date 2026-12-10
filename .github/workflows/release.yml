@@ -41,7 +41,7 @@ jobs:
       - name: Publish app
         run: >
           dotnet publish src/KleiKodeshWidget.App/KleiKodeshWidget.App.csproj
-          -c Release -r win-x64 -o artifacts/layout --nologo
+          -c Release -r win-x64 -o artifacts/layout --nologo -p:Version=${{ steps.version.outputs.version }}
 
       - name: Copy packaging assets into layout
         shell: pwsh
@@ -95,15 +95,28 @@ jobs:
               -not (Get-ChildItem $_.FullName -Recurse -File | Where-Object { $_.Name -notlike '*.resources.dll' }) } |
             Remove-Item -Recurse -Force
 
-      - name: Create self-signed certificate
+      - name: Prepare code-signing certificate
         id: cert
         shell: pwsh
+        env:
+          SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
         run: |
-          $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=KleiKodeshDev' `
-            -KeyUsage DigitalSignature -FriendlyName 'KleiKodesh CI signing' `
-            -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable `
-            -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}') `
-            -NotAfter (Get-Date).AddYears(3)
+          if (-not [string]::IsNullOrWhiteSpace($env:SIGNING_PFX_BASE64)) {
+            Write-Host "Importing fixed signing certificate from repository secrets"
+            $pfxPath = Join-Path $env:RUNNER_TEMP "kleikodesh-signing.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGNING_PFX_BASE64))
+            $sec = ConvertTo-SecureString $env:SIGNING_PFX_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation "Cert:\CurrentUser\My" -Password $sec
+            Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
+          } else {
+            Write-Host "Creating ephemeral self-signed certificate (SIGNING_PFX_BASE64 not set)"
+            $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=KleiKodeshDev" `
+              -KeyUsage DigitalSignature -FriendlyName "KleiKodesh CI signing" `
+              -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable `
+              -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}") `
+              -NotAfter (Get-Date).AddYears(3)
+          }
           "thumbprint=$($cert.Thumbprint)" >> $env:GITHUB_OUTPUT
           Export-Certificate -Cert $cert -FilePath artifacts/KleiKodeshDev.cer -Force | Out-Null
 
