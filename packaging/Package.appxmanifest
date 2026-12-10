@@ -56,7 +56,7 @@
                              Id="KleiKodeshFeedExt"
                              PublicFolder="Public">
             <uap3:Properties>
-              <FeedProvider SettingsUri="kleikodesh-widget://settings"
+              <FeedProvider SettingsUri="https://kleikodesh.github.io/board/?settings=1"
                             Icon="ProviderAssets\Icon_KleiKodesh.png"
                             Description="לוח כלי קודש וכתבי הקודש · סנכרון תוכנה, תוסף וורד, לימוד יומי וזמני היום">
                 <Activation>
@@ -66,8 +66,8 @@
                   <Definition Id="kleikodesh"
                               DisplayName="כלי קודש"
                               Description="דשבורד כלי קודש וכתבי הקודש בלוח הווידג׳טים"
-                              ContentUri="https://kleikodesh.widget/board/?board=1"
-                              WebRequestFilter="https://kleikodesh.widget/*"
+                              ContentUri="https://kleikodesh.github.io/board/?board=1"
+                              WebRequestFilter="https://kleikodesh.github.io/*"
                               Icon="ProviderAssets\Icon_KleiKodesh.png" />
                 </Definitions>
               </FeedProvider>
@@ -229,6 +229,7 @@
   </Applications>
 
   <Capabilities>
+    <Capability Name="internetClient" />
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>
