@@ -18,7 +18,8 @@ public static class KitveiStateReader
         List<HebrewBooksHistoryItem> HbHistory,
         string? CityName,
         int? CityId,
-        bool Found);
+        bool Found,
+        string? ThemePreset = null);
 
     public static ProfileResult ReadProfile(string installRoot, string profileFolderName, SyncSourceKind sourceKind)
     {
@@ -37,6 +38,7 @@ public static class KitveiStateReader
         var hbHistory = new List<HebrewBooksHistoryItem>();
         string? cityName = null;
         int? cityId = null;
+        string? themePreset = null;
 
         if (idbExists)
         {
@@ -164,6 +166,16 @@ public static class KitveiStateReader
                 {
                     ParseOpenTabsJson(val, sourceKind, openTabs);
                 }
+                else if (fullKey.EndsWith("app.theme", StringComparison.Ordinal))
+                {
+                    try
+                    {
+                        using var doc = JsonDocument.Parse(val);
+                        if (doc.RootElement.TryGetProperty("themePreset", out var tpEl))
+                            themePreset = tpEl.GetString();
+                    }
+                    catch { }
+                }
             }
         }
 
@@ -174,7 +186,8 @@ public static class KitveiStateReader
             hbHistory.OrderByDescending(x => x.TimestampMs).ToList(),
             cityName,
             cityId,
-            true);
+            true,
+            themePreset);
     }
 
     public static List<SyncedBookEntry> MergeRecentBooks(

@@ -127,6 +127,7 @@ public sealed class KleiKodeshDataService
                 KitveiCityId = standaloneProf.CityId ?? wordProf.CityId,
                 DarkMode = darkMode,
                 AccentColor = settings.AccentColor ?? accentColor ?? "#7333FF",
+                ThemePreset = standaloneProf.ThemePreset ?? wordProf.ThemePreset,
                 HebrewBooksFolder = hbFolder,
                 MainDbPath = mainDb,
                 AdditionalDbPaths = extraDbs,
