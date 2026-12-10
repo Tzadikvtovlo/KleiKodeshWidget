@@ -22,11 +22,6 @@ public static class Program
             return SettingsApplication.RunPreviewServer(port);
         }
 
-        int exitCode = 0;
-        var ui = new Thread(() => exitCode = SettingsApplication.Run(args));
-        ui.SetApartmentState(ApartmentState.STA);
-        ui.Start();
-        ui.Join();
-        return exitCode;
+        return SettingsApplication.Run(args);
     }
 }
