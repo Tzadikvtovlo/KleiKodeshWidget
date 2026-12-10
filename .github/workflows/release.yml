@@ -52,6 +52,9 @@ jobs:
             if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
             Copy-Item "packaging/$d" $dst -Recurse
           }
+          $pubDst = Join-Path $layout 'Public'
+          New-Item -ItemType Directory -Force $pubDst | Out-Null
+          Set-Content (Join-Path $pubDst 'readme.txt') 'KleiKodeshWidget' -Encoding ascii
           $tplDst = Join-Path $layout 'Templates'
           New-Item -ItemType Directory -Force $tplDst | Out-Null
           Copy-Item 'src/KleiKodeshWidget.App/Templates/*.json' $tplDst -Force
@@ -119,19 +122,6 @@ jobs:
           & "$kits/signtool.exe" sign /fd SHA256 /sha1 ${{ steps.cert.outputs.thumbprint }} $msix | Out-Null
           if ($LASTEXITCODE) { throw 'signtool failed' }
 
-      - name: Collect Windows App Runtime dependencies
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force artifacts/dependencies | Out-Null
-          $src = Get-ChildItem "$env:USERPROFILE/.nuget/packages/microsoft.windowsappsdk.runtime" -Directory -ErrorAction SilentlyContinue |
-            Sort-Object Name -Descending |
-            ForEach-Object { Join-Path $_.FullName 'tools/MSIX/win10-x64' } |
-            Where-Object { Test-Path $_ } | Select-Object -First 1
-          if ($src) {
-            Copy-Item "$src/*.msix" artifacts/dependencies/ -Force
-            Write-Host "Copied runtime packages from $src"
-          }
-
       - name: Build installer EXE (Inno Setup)
         shell: pwsh
         run: |
@@ -144,7 +134,7 @@ jobs:
             "/DMsixName=$msixName" `
             "/DCerPath=$((Resolve-Path 'artifacts/KleiKodeshDev.cer').Path)" `
             "/DPolicyScript=$((Resolve-Path 'packaging/patch-policy.ps1').Path)" `
-            "/DDepsPath=$((Resolve-Path 'artifacts/dependencies').Path)" `
+            "/DRuntimeScript=$((Resolve-Path 'packaging/install-runtime.ps1').Path)" `
             "/DIconPath=$((Resolve-Path 'src/KleiKodeshWidget.App/Assets/app.ico').Path)" `
             "/DOutputDir=$((Resolve-Path 'artifacts').Path)"
           if ($LASTEXITCODE) { throw 'Inno Setup compilation failed' }
@@ -157,9 +147,12 @@ jobs:
           body: |
             בנייה אוטומטית מקומיט ${{ github.sha }}.
 
-            **התקנה:** הורד והרץ את קובץ ההתקנה `KleiKodeshWidget-${{ steps.version.outputs.version }}-x64-setup.exe` (דורש הרשאת מנהל לצורך ייבוא תעודת החתימה, התקנת ה־MSIX ופתיחת תמיכה בכרטיסיית הווידג׳טים בלוח).
+            **התקנה מומלצת (קליק אחד):** הורד והרץ את קובץ ההתקנה `KleiKodeshWidget-${{ steps.version.outputs.version }}-x64-setup.exe` (מתקין אוטומטית את תעודת החתימה, פותח תמיכה בכרטיסיות בלוח הווידג׳טים, מוודא ש־Windows App Runtime 1.8 קיים ומרענן את הלוח).
+            **התקנה ידנית של MSIX:** אם ברצונך להתקין ישירות את קובץ ה־`.msix`, התקן תחילה את קובץ התעודה `KleiKodeshDev.cer` אל **מחשב מקומי ← אנשים מהימנים** (`LocalMachine\TrustedPeople`), ורק לאחר מכן הרץ את ה־MSIX.
+
             לאחר ההתקנה, פתח את לוח הווידג׳טים (`Win+W`) כדי לראות את הכרטיסייה **"כלי קודש"** ולהוסיף ווידג׳טים בודדים (`+`).
           files: |
             artifacts/KleiKodeshWidget-${{ steps.version.outputs.version }}-x64-setup.exe
             artifacts/KleiKodesh.Widget_${{ steps.version.outputs.version }}_x64.msix
+            artifacts/KleiKodeshDev.cer
           generate_release_notes: true
