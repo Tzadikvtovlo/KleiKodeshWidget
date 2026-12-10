@@ -318,8 +318,18 @@ public static class KitveiStateReader
         };
     }
 
-    private static string? Str(Dictionary<string, object?> d, string key) =>
-        d.TryGetValue(key, out var v) ? v?.ToString() : null;
+    private static string? Str(Dictionary<string, object?> d, string key)
+    {
+        if (!d.TryGetValue(key, out var v) || v is null) return null;
+        if (v is string s) return s;
+        if (v is IEnumerable<object?> list)
+        {
+            var parts = list.Select(x => x?.ToString()?.Trim()).Where(x => !string.IsNullOrEmpty(x));
+            var joined = string.Join(" / ", parts);
+            return string.IsNullOrEmpty(joined) ? null : joined;
+        }
+        return v.ToString();
+    }
 
     private static int? Int(Dictionary<string, object?> d, string key)
     {
