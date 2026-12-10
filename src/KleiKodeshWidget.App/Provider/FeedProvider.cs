@@ -1,4 +1,3 @@
-using System.IO;
 using System.Runtime.InteropServices;
 using Microsoft.Windows.Widgets.Feeds.Providers;
 using Windows.Storage.Streams;
@@ -56,20 +55,35 @@ public sealed class FeedProvider : IFeedProvider, IFeedResourceProvider
     {
         ProviderHost.RecordActivity();
         var uri = args.Request?.Uri ?? "";
-        var (body, mime, status) = _backend.HandleRequest(uri);
-
-        var ms = new MemoryStream(body, writable: false);
-        var ras = ms.AsRandomAccessStream();
-        var streamRef = RandomAccessStreamReference.CreateFromStream(ras);
-        var response = new FeedResourceResponse(streamRef, status < 400 ? "OK" : "Error", status)
+        ProviderLog.Info($"OnResourceRequested: {args.Request?.Method ?? "GET"} {uri}");
+        try
         {
-            Headers = new Dictionary<string, string>
+            var (body, mime, status) = _backend.HandleRequest(uri);
+
+            var ras = new InMemoryRandomAccessStream();
+            using (var writer = new DataWriter(ras))
             {
-                ["Content-Type"] = mime,
-                ["Cache-Control"] = "no-store",
+                writer.WriteBytes(body);
+                writer.StoreAsync().AsTask().GetAwaiter().GetResult();
+                writer.DetachStream();
             }
-        };
-        args.Response = response;
+            ras.Seek(0);
+
+            var streamRef = RandomAccessStreamReference.CreateFromStream(ras);
+            var response = new FeedResourceResponse(streamRef, status < 400 ? "OK" : "Error", status)
+            {
+                Headers = new Dictionary<string, string>
+                {
+                    ["Content-Type"] = mime,
+                    ["Cache-Control"] = "no-store",
+                }
+            };
+            args.Response = response;
+        }
+        catch (Exception ex)
+        {
+            ProviderLog.Error($"OnResourceRequested({uri})", ex);
+        }
     }
 
     private static void SetEmptyQueryParameters(string providerDefinitionId)
