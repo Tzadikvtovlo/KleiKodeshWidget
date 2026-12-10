@@ -1,3 +1,4 @@
+using KleiKodeshWidget.App.Services;
 using System.IO;
 using System.Collections.Concurrent;
 using System.Globalization;
@@ -52,6 +53,8 @@ public sealed class CardDataBuilder
     {
         var settings = _settingsStore.Load();
         var snap = _dataService.ReadSnapshot(settings);
+        UpdateService.EnsureBackgroundCheck();
+        var upd = UpdateService.GetStatus();
         var cityName = widgetState.CityOverride ?? snap.Preferences.CityName;
         var city = _calendar.FindCity(cityName) ?? _calendar.FindCity("ירושלים") ?? _calendar.Cities[0];
         var now = DateTimeOffset.Now;
@@ -160,6 +163,9 @@ public sealed class CardDataBuilder
             annotations,
             hasAnnotations = annotations.Count > 0,
             totalBooks = snap.TotalBooksInCatalog,
+            hasUpdate = upd.HasUpdate,
+            latestVersion = upd.LatestVersion ?? "",
+            currentVersion = upd.CurrentVersion,
             syncedStats = $"{snap.RecentBooks.Count} ספרים · {snap.WordRecentDocs.Count} מסמכי Word",
         };
 
@@ -215,6 +221,11 @@ public sealed class CardDataBuilder
                 }
                 catch { }
                 return false;
+            }
+            case "update":
+            {
+                UpdateService.StartInstall();
+                return true;
             }
             case "refresh":
                 return true;

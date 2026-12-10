@@ -111,6 +111,7 @@ public sealed record SyncedPreferences
     public int? KitveiCityId { get; init; }
     public bool DarkMode { get; init; }
     public string AccentColor { get; init; } = "#7333FF";
+    public string? ThemePreset { get; init; }
     public string? HebrewBooksFolder { get; init; }
     public string? MainDbPath { get; init; }
     public IReadOnlyList<string> AdditionalDbPaths { get; init; } = [];

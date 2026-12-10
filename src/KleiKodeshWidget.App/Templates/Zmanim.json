@@ -9,16 +9,42 @@
       "columns": [
         {
           "type": "Column",
-          "width": "stretch",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "זמני היום · ${city}", "weight": "Bolder", "size": "Medium" }
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "זמני היום · ${city}",
+              "weight": "Bolder",
+              "size": "Medium"
+            }
           ]
         },
         {
           "type": "Column",
           "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${hebrewDate}", "size": "Small", "isSubtle": true }
+            {
+              "type": "TextBlock",
+              "text": "${hebrewDate}",
+              "size": "Small",
+              "isSubtle": true
+            }
           ]
         }
       ]
@@ -31,8 +57,29 @@
         {
           "type": "ColumnSet",
           "columns": [
-            { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "הזמן הבא: ${nextZmanTitle}", "weight": "Bolder" }] },
-            { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "${nextZmanTime}", "weight": "Bolder", "color": "Accent" }] }
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "הזמן הבא: ${nextZmanTitle}",
+                  "weight": "Bolder"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${nextZmanTime}",
+                  "weight": "Bolder",
+                  "color": "Accent"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -45,15 +92,47 @@
         {
           "type": "ColumnSet",
           "columns": [
-            { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "${isNext}${title}", "size": "Small" }] },
-            { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "${time}", "weight": "Bolder", "size": "Small" }] }
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${isNext}${title}",
+                  "size": "Small"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${time}",
+                  "weight": "Bolder",
+                  "size": "Small"
+                }
+              ]
+            }
           ]
         }
       ]
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "פתח לוח מלא", "verb": "open", "data": { "target": "kitveihakodeshapp://calendar" } },
-    { "type": "Action.Execute", "title": "הגדרות", "verb": "settings" }
+    {
+      "type": "Action.Execute",
+      "title": "פתח לוח מלא",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://calendar"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "הגדרות",
+      "verb": "settings"
+    }
   ]
 }

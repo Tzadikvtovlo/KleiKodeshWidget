@@ -4,313 +4,327 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>כלי קודש · כתבי הקודש</title>
+<link rel="icon" type="image/svg+xml" href="/assets/kleikodesh.svg" />
+<link rel="alternate icon" href="/favicon.ico" />
 <style>
   :root {
-    --accent: #7333ff;
-    --accent-soft: rgba(115, 51, 255, 0.12);
-    --accent-border: rgba(115, 51, 255, 0.32);
-    --bg: #f3f5f9;
-    --surface: rgba(255, 255, 255, 0.86);
-    --surface-solid: #ffffff;
-    --surface-hover: rgba(115, 51, 255, 0.06);
-    --border: rgba(15, 23, 42, 0.09);
-    --fg: #14171f;
-    --fg-muted: #5a6475;
-    --ok: #15803d;
-    --ok-bg: rgba(21, 128, 61, 0.12);
-    --word: #1d4ed8;
-    --word-bg: rgba(29, 78, 216, 0.11);
-    --app: #6d28d9;
-    --app-bg: rgba(109, 40, 217, 0.11);
-    --both: #0f766e;
+    color-scheme: light;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f8f8;
+    --bg-tertiary: #f0f0f0;
+    --border-color: #e5e5e5;
+    --text-primary: #1f1f1f;
+    --text-secondary: #5a5a5a;
+    --hover-bg: rgba(0, 0, 0, 0.06);
+    --active-bg: rgba(0, 0, 0, 0.09);
+    --accent-color: #7333ff;
+    --accent-bg: rgba(115, 51, 255, 0.11);
+    --accent-border: rgba(115, 51, 255, 0.34);
+    --control-bg: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    --control-bg-hover: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    --item-bg: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+    --status-success: #10b981;
+    --status-warning: #d98200;
+    --status-danger: #e53e3e;
+    --word-color: #185ABD;
+    --word-bg: rgba(24, 90, 189, 0.11);
+    --both-color: #0f766e;
     --both-bg: rgba(15, 118, 110, 0.12);
-    --warn: #b45309;
-    --warn-bg: rgba(180, 83, 9, 0.12);
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    --radius: 14px;
+    --header-font: 'Heebo', 'Segoe UI Variable', 'Segoe UI', Tahoma, sans-serif;
+    --radius: 10px;
   }
-  html.dark {
-    --bg: #171920;
-    --surface: rgba(34, 37, 46, 0.86);
-    --surface-solid: #232630;
-    --surface-hover: rgba(147, 102, 255, 0.14);
-    --border: rgba(255, 255, 255, 0.09);
-    --fg: #f3f4f6;
-    --fg-muted: #9ca3af;
-    --accent: #9b6dff;
-    --accent-soft: rgba(155, 109, 255, 0.16);
-    --accent-border: rgba(155, 109, 255, 0.36);
-    --word: #93c5fd;
-    --word-bg: rgba(59, 130, 246, 0.2);
-    --app: #c4b5fd;
-    --app-bg: rgba(139, 92, 246, 0.22);
-    --both: #5eead4;
-    --both-bg: rgba(20, 184, 166, 0.2);
-    --ok: #86efac;
-    --ok-bg: rgba(34, 197, 94, 0.18);
-    --warn: #fcd34d;
-    --warn-bg: rgba(245, 158, 11, 0.2);
-    --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  :root.dark {
+    color-scheme: dark;
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #252525;
+    --border-color: #3b3b3b;
+    --text-primary: #d4d4d4;
+    --text-secondary: #a6a6a6;
+    --hover-bg: rgba(255, 255, 255, 0.08);
+    --active-bg: rgba(255, 255, 255, 0.12);
+    --accent-color: #a57bff;
+    --accent-bg: rgba(165, 123, 255, 0.15);
+    --accent-border: rgba(165, 123, 255, 0.38);
+    --control-bg: color-mix(in srgb, var(--text-primary) 8%, transparent);
+    --control-bg-hover: color-mix(in srgb, var(--text-primary) 14%, transparent);
+    --item-bg: color-mix(in srgb, var(--text-primary) 5.5%, transparent);
+    --status-success: #34d399;
+    --status-warning: #f0a500;
+    --status-danger: #f26d6d;
+    --word-color: #60cdff;
+    --word-bg: rgba(96, 205, 255, 0.14);
+    --both-color: #5eead4;
+    --both-bg: rgba(94, 234, 212, 0.14);
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; scrollbar-color: color-mix(in srgb, var(--text-secondary) 30%, transparent) transparent; scrollbar-width: thin; }
   body {
-    margin: 0;
-    padding: 16px 20px 28px;
-    font-family: "Segoe UI Variable Text", "Segoe UI", "Heebo", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--fg);
+    margin: 0; padding: 14px 18px 24px;
+    font-family: var(--header-font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
     line-height: 1.45;
   }
   button, input, select { font-family: inherit; color: inherit; }
-  .shell { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .shell { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 
-  /* Header Bar */
+  /* Kitvei-aligned Header Bar */
   .topbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    background: var(--surface); backdrop-filter: blur(18px);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 16px; box-shadow: var(--shadow);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color); border-radius: var(--radius);
+    padding: 10px 14px;
   }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 190px; }
-  .brand-mark {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), #4c1d95);
-    color: #fff; display: grid; place-items: center;
-    font-weight: 700; font-size: 16px; letter-spacing: -0.5px;
-    box-shadow: 0 3px 10px rgba(115, 51, 255, 0.32);
-  }
-  .brand-title { font-size: 15.5px; font-weight: 700; }
-  .brand-sub { font-size: 12px; color: var(--fg-muted); }
+  .brand-icon { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-svg { width: 34px; height: 34px; display: block; }
+  .ico-svg { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+  .brand-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .brand-sub { font-size: 11.5px; color: var(--text-secondary); }
 
+  /* Kitvei TopSearchBar Pill + Merged Dropdown */
   .search-wrap { position: relative; flex: 1 1 280px; min-width: 220px; }
   .search-input {
-    width: 100%; padding: 9px 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface-solid);
-    font-size: 13.5px; outline: none; transition: border-color .15s;
+    width: 100%; height: 32px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid transparent; background: var(--hover-bg);
+    font-size: 13px; color: var(--text-primary); outline: none;
+    transition: background 120ms, border-color 120ms;
   }
-  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-input::placeholder { color: var(--text-secondary); opacity: 0.78; }
+  .search-input:focus { background: var(--bg-primary); border-color: var(--accent-color); }
+  .search-wrap.open .search-input {
+    background: var(--bg-primary); border-color: var(--border-color); border-bottom-color: transparent;
+    border-radius: 8px 8px 0 0;
+  }
   .search-results {
-    position: absolute; top: calc(100% + 6px); right: 0; left: 0; z-index: 40;
-    background: var(--surface-solid); border: 1px solid var(--border);
-    border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    position: absolute; top: 100%; right: 0; left: 0; z-index: 40;
+    background: var(--bg-primary); border: 1px solid var(--border-color); border-top: 0;
+    border-radius: 0 0 8px 8px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
     max-height: 360px; overflow-y: auto; display: none;
   }
-  .search-results.open { display: block; }
+  .search-wrap.open .search-results { display: block; }
   .search-item {
-    padding: 9px 14px; border-bottom: 1px solid var(--border);
+    padding: 8px 13px; border-top: 1px solid var(--border-color);
     cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
-  .search-item:last-child { border-bottom: 0; }
-  .search-item:hover { background: var(--surface-hover); }
+  .search-item:hover { background: var(--hover-bg); }
 
-  .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .btn {
-    border: 1px solid var(--border); background: var(--surface-solid);
-    padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
-    cursor: pointer; transition: all .14s; display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border-color); background: var(--control-bg);
+    padding: 6px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: background 120ms, border-color 120ms;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   }
-  .btn:hover { background: var(--surface-hover); border-color: var(--accent-border); }
-  .btn-primary {
-    background: var(--accent); color: #fff; border-color: transparent;
-  }
-  .btn-primary:hover { filter: brightness(1.07); background: var(--accent); }
+  .btn:hover { background: var(--hover-bg); border-color: var(--accent-border); }
+  .btn:active { background: var(--active-bg); }
+  .btn-primary { background: var(--accent-color); color: #ffffff; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent-color); border-color: transparent; }
+  .btn-update { background: var(--accent-bg); color: var(--accent-color); border-color: var(--accent-border); }
+  .btn-update:hover { background: var(--accent-color); color: #ffffff; }
 
-  /* Hero Summary Strip */
-  .hero-strip {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
-  }
+  /* Hero Strip */
+  .hero-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
   .hero-tile {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 13px 15px; box-shadow: var(--shadow);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    background: var(--bg-secondary); border: 1px solid var(--border-color);
+    border-radius: var(--radius); padding: 12px 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
   }
-  .hero-tile.accent-tile {
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
-    border-color: var(--accent-border);
-  }
-  .tile-kicker { font-size: 11.5px; font-weight: 600; color: var(--fg-muted); display: flex; justify-content: space-between; align-items: center; }
-  .tile-main { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
-  .tile-sub { font-size: 12.5px; color: var(--fg-muted); }
+  .hero-tile.accent-tile { background: var(--accent-bg); border-color: var(--accent-border); }
+  .tile-kicker { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .tile-main { font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.2px; }
+  .tile-sub { font-size: 12px; color: var(--text-secondary); }
 
-  /* Bento Grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 14px;
-  }
+  /* Grid Layout */
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
   .col-7 { grid-column: span 7; }
   .col-5 { grid-column: span 5; }
   .col-6 { grid-column: span 6; }
   .col-12 { grid-column: span 12; }
-  @media (max-width: 960px) {
-    .col-7, .col-5, .col-6 { grid-column: span 12; }
-  }
+  @media (max-width: 960px) { .col-7, .col-5, .col-6 { grid-column: span 12; } }
 
   .card {
-    background: var(--surface); backdrop-filter: blur(14px);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 15px 16px; box-shadow: var(--shadow);
-    display: flex; flex-direction: column; gap: 11px; min-height: 220px;
+    background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius);
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; min-height: 215px;
   }
-  .card-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-title-wrap { display: inline-flex; align-items: center; gap: 7px; }
+  .card-title { font-size: 14.5px; font-weight: 700; color: var(--text-primary); }
+
   .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
   .pill {
-    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 7px;
-    border: 1px solid var(--border); background: transparent; cursor: pointer;
-    color: var(--fg-muted); transition: all .12s;
+    font-size: 11.5px; padding: 3px 9px; border-radius: 6px; border: 1px solid transparent;
+    background: var(--control-bg); color: var(--text-secondary); cursor: pointer; font-weight: 600;
+    transition: background 120ms, color 120ms;
   }
-  .pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  .pill:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .pill.active { background: var(--accent-bg); color: var(--accent-color); border-color: var(--accent-border); }
 
-  .list { display: flex; flex-direction: column; gap: 6px; max-height: 330px; overflow-y: auto; padding-left: 2px; }
+  /* Kitvei HomeSuggestionCard List Rows */
+  .list { display: flex; flex-direction: column; gap: 5px; max-height: 326px; overflow-y: auto; padding-left: 2px; }
   .row-item {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--surface-solid); cursor: pointer; transition: all .12s;
+    padding: 8px 11px; border-radius: 8px; border: 1px solid transparent;
+    background: var(--item-bg); cursor: pointer; transition: background 140ms, transform 140ms;
   }
-  .row-item:hover { background: var(--surface-hover); border-color: var(--accent-border); transform: translateY(-1px); }
+  .row-item:hover { background: var(--hover-bg); }
+  .row-item:active { background: var(--active-bg); transform: scale(0.99); }
   .row-main { min-width: 0; flex: 1; }
-  .row-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-meta { font-size: 11.5px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .row-title { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-meta { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 
-  .badge {
-    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; white-space: nowrap;
-  }
-  .badge-app { background: var(--app-bg); color: var(--app); }
-  .badge-word { background: var(--word-bg); color: var(--word); }
-  .badge-both { background: var(--both-bg); color: var(--both); }
-  .badge-ok { background: var(--ok-bg); color: var(--ok); }
-  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
+  .badge-app { background: var(--accent-bg); color: var(--accent-color); }
+  .badge-word { background: var(--word-bg); color: var(--word-color); }
+  .badge-both { background: var(--both-bg); color: var(--both-color); }
+  .badge-ok { background: color-mix(in srgb, var(--status-success) 14%, transparent); color: var(--status-success); }
+  .badge-warn { background: color-mix(in srgb, var(--status-warning) 16%, transparent); color: var(--status-warning); }
+  .badge-danger { background: color-mix(in srgb, var(--status-danger) 16%, transparent); color: var(--status-danger); }
 
-  /* Learning Grid */
-  .learn-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px;
-  }
+  .learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 7px; }
   .learn-card {
-    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--surface-solid); cursor: pointer; transition: all .12s;
-    display: flex; flex-direction: column; gap: 3px;
+    padding: 8px 11px; border-radius: 8px; border: 1px solid transparent;
+    background: var(--item-bg); cursor: pointer; transition: background 140ms, transform 140ms;
+    display: flex; flex-direction: column; gap: 2px;
   }
-  .learn-card:hover { background: var(--surface-hover); border-color: var(--accent-border); }
-  .learn-label { font-size: 11.5px; color: var(--fg-muted); display: flex; justify-content: space-between; }
-  .learn-loc { font-size: 13.5px; font-weight: 700; }
+  .learn-card:hover { background: var(--hover-bg); }
+  .learn-card:active { transform: scale(0.99); }
+  .learn-label { font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+  .learn-loc { font-size: 13px; font-weight: 700; color: var(--text-primary); }
 
-  /* Zmanim Table */
-  .zman-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 6px; }
+  .zman-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
   .zman-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--surface-solid); font-size: 12.5px;
+    padding: 7px 10px; border-radius: 8px; border: 1px solid transparent;
+    background: var(--item-bg); font-size: 12.5px;
   }
-  .zman-row.passed { opacity: 0.56; }
-  .zman-row.next {
-    background: var(--accent-soft); border-color: var(--accent-border); font-weight: 700;
-  }
+  .zman-row.passed { opacity: 0.54; }
+  .zman-row.next { background: var(--accent-bg); border-color: var(--accent-border); font-weight: 700; color: var(--accent-color); }
   .zman-time { font-variant-numeric: tabular-nums; direction: ltr; font-weight: 700; }
 
-  /* Ribbon Chips */
-  .ribbon-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ribbon-grid { display: flex; flex-wrap: wrap; gap: 5px; }
   .ribbon-chip {
-    font-size: 11.5px; padding: 4px 9px; border-radius: 7px;
-    border: 1px solid var(--border); background: var(--surface-solid);
+    font-size: 11px; padding: 3px 8px; border-radius: 5px;
+    border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary);
   }
   .ribbon-chip.off { opacity: 0.45; text-decoration: line-through; }
 
-  /* Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-    display: none; place-items: center; z-index: 60; padding: 16px;
-  }
+  /* Kitvei Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48); display: none; place-items: center; z-index: 60; padding: 16px; }
   .modal-backdrop.open { display: grid; }
   .modal {
-    width: min(500px, 100%); background: var(--surface-solid);
-    border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 12px;
+    width: min(540px, 100%); max-height: 92vh; overflow-y: auto;
+    background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px;
+    padding: 18px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    display: flex; flex-direction: column; gap: 11px;
   }
   .form-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
-  .select-box {
-    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface-solid); font-size: 12.5px;
+  .select-box { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-color); background: var(--bg-secondary); font-size: 12.5px; color: var(--text-primary); }
+  .update-box {
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color);
+    background: var(--bg-secondary); display: flex; flex-direction: column; gap: 8px;
   }
   .toast {
     position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: #111827; color: #fff; padding: 8px 16px; border-radius: 10px;
+    background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22); padding: 8px 16px; border-radius: 8px;
     font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 80;
   }
-  .toast.show { opacity: 0.95; }
-  .empty { font-size: 12.5px; color: var(--fg-muted); padding: 14px 4px; text-align: center; }
+  .toast.show { opacity: 0.98; }
+  .empty { font-size: 12.5px; color: var(--text-secondary); padding: 14px 4px; text-align: center; }
 </style>
 </head>
 <body>
 <div class="shell">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">כ״ק</div>
+      <div class="brand-icon"><svg class="brand-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="256" height="256">
+  <!-- Klei Kodesh logo: toolbox with a wrench and a quill, redrawn from the old 500px
+       KleiKodesh_Main.png. Box and wrench are exact shapes; the quill is smooth fitted curves
+       (slim feathered side, fuller plain side). -->
+  <defs>
+    <!-- Same gradient as the app sidebar icons: lighter top-left, darker bottom-right,
+         one gradient across box, handle and quill outline -->
+    <linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="433" y1="415" x2="67" y2="61">
+      <stop offset="0" stop-color="#6E31F2"/>
+      <stop offset="1" stop-color="#947EFF"/>
+    </linearGradient>
+    <mask id="slots"><rect width="500" height="500" fill="#fff"/><path fill="#000" d="M60 231H91.5A6.5 6.5 0 0 1 91.5 244H60ZM440 231H394.5A6.5 6.5 0 0 0 394.5 244H440Z"/></mask>
+    <mask id="jaws"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/><g fill="#000"><g transform="translate(0 0) rotate(-2.2)"><rect x="-55.2" y="-19.4" width="46.3" height="38.9"/><circle cx="-8.9" r="19.5"/></g><g transform="translate(239.8 0) rotate(-2.1)"><rect x="8.9" y="-19.4" width="46.3" height="38.9"/><circle cx="8.9" r="19.5"/></g></g></mask>
+    <clipPath id="inBox"><rect x="75" y="123" width="350" height="284" rx="22"/></clipPath>
+    <clipPath id="edge"><path d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM100 380H215V470H100Z"/></clipPath>
+    <path id="quill" d="M157.8,426.9c24.7,-11.7 46.2,-55.2 60.5,-79c24.6,-41.2 52.1,-80 85,-115c12.7,-13.6 25.7,-28.7 41,-39.4c-8.7,16.6 -24.2,31 -35.8,45.6c-20.8,25.5 -40.1,52.1 -58.6,79l-20.6,30.5c-2.4,3.7 -7,9.7 -7.5,13.5c10,-9.7 18.1,-23.4 26,-34.7c23.8,-12.1 65.9,-31.6 78.8,-57.2l-26.9,2.7c29.8,-11.3 60.8,-37.4 74.6,-65.9l-26.5,1.5c10,-3.2 37.3,-30.9 45.1,-52.1c2.3,-6.3 5.6,-14.7 5,-20.6c-13.7,3.7 -35.4,14.3 -48.8,23.1c-42.8,27.7 -79.2,69 -102.8,114.1c-9.6,18.4 -13.1,39.4 -24.5,56.9l-43.4,61.3c-7.4,10.6 -15.9,24.2 -20.4,35.9z"/>
+  </defs>
+  <path fill="url(#kk)" mask="url(#slots)" d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM189 61H312A25 25 0 0 1 337 86V118H311V92A6 6 0 0 0 305 86H195A6 6 0 0 0 189 92V118H164V86A25 25 0 0 1 189 61Z"/>
+  <g clip-path="url(#inBox)"><g fill="#FFFFFF" transform="translate(141.2 192.9) rotate(44.5)" mask="url(#jaws)">
+    <circle r="45.2"/><circle cx="239.8" r="45.2"/><rect y="-21.9" width="239.8" height="43.9"/>
+  </g></g>
+  <use href="#quill" fill="none" stroke="url(#kk)" stroke-width="18" stroke-linejoin="round" clip-path="url(#edge)"/>
+  <use href="#quill" fill="#FFFFFF"/>
+</svg>
+</div>
       <div>
         <div class="brand-title">כלי קודש · כתבי הקודש</div>
         <div class="brand-sub" id="subtitleInfo">טוען נתונים מהמחשב...</div>
       </div>
     </div>
 
-    <div class="search-wrap">
-      <input id="bookSearch" class="search-input" type="search" placeholder="חיפוש מהיר בספריית כתבי הקודש (למשל: משנה ברורה, רמב״ם, שבת)..." autocomplete="off" />
+    <div class="search-wrap" id="searchWrap">
+      <input id="bookSearch" class="search-input" type="search" placeholder="חיפוש מהיר בספריית כתבי הקודש (משנה ברורה, רמב״ם, שבת)..." autocomplete="off" />
       <div id="searchResults" class="search-results"></div>
     </div>
 
     <div class="actions">
-      <button class="btn btn-primary" onclick="appCmd('kitvei')">פתח כתבי הקודש</button>
-      <button class="btn" onclick="appCmd('word')">פתח Word</button>
-      <button class="btn" id="btnTyping" style="display:none" onclick="appCmd('typing')">לומד הקלדה</button>
-      <button class="btn" onclick="openSettings()">הגדרות</button>
-      <button class="btn" onclick="loadDashboard()">רענן</button>
+      <button class="btn btn-primary" onclick="appCmd('kitvei')"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="48" height="48">
+  <!-- Kitvei Hakodesh logo as vectors (same shapes and colours as kitvei-logo.png),
+       so it stays sharp at icon sizes. -->
+  <path d="M400 165 C340 135 250 100 165 95 C125 95 100 125 100 160 L100 615 C185 625 270 655 350 692 C368 698 385 700 400 700 Z" fill="#DDD6FB"/>
+  <path d="M400 165 C460 135 550 100 635 95 C675 95 700 125 700 160 L700 615 C615 625 530 655 450 692 C432 698 415 700 400 700 Z" fill="#7B3BEB"/>
+  <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
+</svg>
+<span>פתח כתבי הקודש</span></button>
+      <button class="btn" onclick="appCmd('word')"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#185ABD"/><path d="M6.8 8h2l1.3 5.2L11.5 8h1.8l1.4 5.2L16 8h2l-2.3 8h-1.8l-1.4-5.1L11.1 16H9.3L6.8 8Z" fill="#fff"/></svg><span>Word</span></button>
+      <button class="btn" id="btnTyping" style="display:none" onclick="appCmd('typing')"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h2m2 0h2m2 0h4M6 13.5h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>הקלדה עיוורת</span></button>
+      <button class="btn btn-update" id="btnUpdateTop" style="display:none" onclick="installUpdateFromTop()"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="btnUpdateTopText">עדכון זמין</span></button>
+      <button class="btn" onclick="openSettings()" title="הגדרות ועדכונים"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6"/></svg><span>הגדרות</span></button>
+      <button class="btn" onclick="loadDashboard()" title="רענן"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 1 0-2.3 5.65M20 4v7h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>רענן</span></button>
     </div>
   </header>
 
   <section class="hero-strip">
     <div class="hero-tile accent-tile">
-      <div class="tile-kicker">
-        <span id="heroDow">לוח עברי</span>
-        <span class="badge badge-app" id="heroParashaBadge"></span>
-      </div>
+      <div class="tile-kicker"><span id="heroDow">לוח עברי</span><span class="badge badge-app" id="heroParashaBadge"></span></div>
       <div class="tile-main" id="heroHebDate">—</div>
       <div class="tile-sub" id="heroSubDate">—</div>
     </div>
-
     <div class="hero-tile">
-      <div class="tile-kicker">
-        <span>הזמן הבא</span>
-        <span id="heroCityChip" style="cursor:pointer;color:var(--accent)" onclick="openSettings()">ירושלים</span>
-      </div>
+      <div class="tile-kicker"><span>הזמן הבא</span><span id="heroCityChip" style="cursor:pointer;color:var(--accent-color)" onclick="openSettings()">ירושלים</span></div>
       <div class="tile-main" id="heroNextZman">—</div>
       <div class="tile-sub" id="heroNextCountdown">—</div>
     </div>
-
     <div class="hero-tile" style="cursor:pointer" id="heroDafTile">
-      <div class="tile-kicker">
-        <span>הלימוד היומי</span>
-        <span class="badge badge-ok" id="heroRambamShort"></span>
-      </div>
+      <div class="tile-kicker"><span>הלימוד היומי</span><span class="badge badge-ok" id="heroRambamShort"></span></div>
       <div class="tile-main" id="heroDafBavli">—</div>
       <div class="tile-sub" id="heroDafYerushalmi">—</div>
     </div>
-
     <div class="hero-tile">
-      <div class="tile-kicker">
-        <span>סנכרון תוכנה + וורד</span>
-        <span class="badge badge-both" id="heroSyncBadge">פעיל</span>
-      </div>
+      <div class="tile-kicker"><span>סנכרון תוכנה + וורד</span><span class="badge badge-both" id="heroSyncBadge">פעיל</span></div>
       <div class="tile-main" id="heroSyncMain">—</div>
       <div class="tile-sub" id="heroSyncSub">—</div>
     </div>
   </section>
 
   <section class="grid">
-    <!-- Recent Books synced between Standalone & Word Add-in -->
     <article class="card col-7">
       <div class="card-head">
-        <div class="card-title">ספרים אחרונים · תוכנה ותוסף וורד</div>
+        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="48" height="48">
+  <!-- Kitvei Hakodesh logo as vectors (same shapes and colours as kitvei-logo.png),
+       so it stays sharp at icon sizes. -->
+  <path d="M400 165 C340 135 250 100 165 95 C125 95 100 125 100 160 L100 615 C185 625 270 655 350 692 C368 698 385 700 400 700 Z" fill="#DDD6FB"/>
+  <path d="M400 165 C460 135 550 100 635 95 C675 95 700 125 700 160 L700 615 C615 625 530 655 450 692 C432 698 415 700 400 700 Z" fill="#7B3BEB"/>
+  <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
+</svg>
+<div class="card-title">ספרים אחרונים · תוכנה ותוסף וורד</div></div>
         <div class="pill-row" id="bookFilters">
           <button class="pill active" data-filter="all">הכל</button>
           <button class="pill" data-filter="both">משותף</button>
@@ -322,26 +336,54 @@
       <div class="list" id="recentBooksList"></div>
     </article>
 
-    <!-- Microsoft Word & Klei Kodesh VSTO Add-in -->
     <article class="card col-5">
       <div class="card-head">
-        <div class="card-title">וורד וכלי קודש (תוסף VSTO)</div>
+        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="256" height="256">
+  <!-- Klei Kodesh logo: toolbox with a wrench and a quill, redrawn from the old 500px
+       KleiKodesh_Main.png. Box and wrench are exact shapes; the quill is smooth fitted curves
+       (slim feathered side, fuller plain side). -->
+  <defs>
+    <!-- Same gradient as the app sidebar icons: lighter top-left, darker bottom-right,
+         one gradient across box, handle and quill outline -->
+    <linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="433" y1="415" x2="67" y2="61">
+      <stop offset="0" stop-color="#6E31F2"/>
+      <stop offset="1" stop-color="#947EFF"/>
+    </linearGradient>
+    <mask id="slots"><rect width="500" height="500" fill="#fff"/><path fill="#000" d="M60 231H91.5A6.5 6.5 0 0 1 91.5 244H60ZM440 231H394.5A6.5 6.5 0 0 0 394.5 244H440Z"/></mask>
+    <mask id="jaws"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/><g fill="#000"><g transform="translate(0 0) rotate(-2.2)"><rect x="-55.2" y="-19.4" width="46.3" height="38.9"/><circle cx="-8.9" r="19.5"/></g><g transform="translate(239.8 0) rotate(-2.1)"><rect x="8.9" y="-19.4" width="46.3" height="38.9"/><circle cx="8.9" r="19.5"/></g></g></mask>
+    <clipPath id="inBox"><rect x="75" y="123" width="350" height="284" rx="22"/></clipPath>
+    <clipPath id="edge"><path d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM100 380H215V470H100Z"/></clipPath>
+    <path id="quill" d="M157.8,426.9c24.7,-11.7 46.2,-55.2 60.5,-79c24.6,-41.2 52.1,-80 85,-115c12.7,-13.6 25.7,-28.7 41,-39.4c-8.7,16.6 -24.2,31 -35.8,45.6c-20.8,25.5 -40.1,52.1 -58.6,79l-20.6,30.5c-2.4,3.7 -7,9.7 -7.5,13.5c10,-9.7 18.1,-23.4 26,-34.7c23.8,-12.1 65.9,-31.6 78.8,-57.2l-26.9,2.7c29.8,-11.3 60.8,-37.4 74.6,-65.9l-26.5,1.5c10,-3.2 37.3,-30.9 45.1,-52.1c2.3,-6.3 5.6,-14.7 5,-20.6c-13.7,3.7 -35.4,14.3 -48.8,23.1c-42.8,27.7 -79.2,69 -102.8,114.1c-9.6,18.4 -13.1,39.4 -24.5,56.9l-43.4,61.3c-7.4,10.6 -15.9,24.2 -20.4,35.9z"/>
+  </defs>
+  <path fill="url(#kk)" mask="url(#slots)" d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM189 61H312A25 25 0 0 1 337 86V118H311V92A6 6 0 0 0 305 86H195A6 6 0 0 0 189 92V118H164V86A25 25 0 0 1 189 61Z"/>
+  <g clip-path="url(#inBox)"><g fill="#FFFFFF" transform="translate(141.2 192.9) rotate(44.5)" mask="url(#jaws)">
+    <circle r="45.2"/><circle cx="239.8" r="45.2"/><rect y="-21.9" width="239.8" height="43.9"/>
+  </g></g>
+  <use href="#quill" fill="none" stroke="url(#kk)" stroke-width="18" stroke-linejoin="round" clip-path="url(#edge)"/>
+  <use href="#quill" fill="#FFFFFF"/>
+</svg>
+<div class="card-title">וורד וכלי קודש (תוסף VSTO)</div></div>
         <span class="badge badge-word" id="vstoStatusBadge">בודק...</span>
       </div>
       <div class="ribbon-grid" id="ribbonTools"></div>
       <div class="list" id="wordDocsList" style="max-height:240px"></div>
     </article>
 
-    <!-- Daily Learning -->
     <article class="card col-7">
       <div class="card-head">
-        <div class="card-title">שיעורים יומיים · פתיחה ישירה בכתבי הקודש</div>
+        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="48" height="48">
+  <!-- Kitvei Hakodesh logo as vectors (same shapes and colours as kitvei-logo.png),
+       so it stays sharp at icon sizes. -->
+  <path d="M400 165 C340 135 250 100 165 95 C125 95 100 125 100 160 L100 615 C185 625 270 655 350 692 C368 698 385 700 400 700 Z" fill="#DDD6FB"/>
+  <path d="M400 165 C460 135 550 100 635 95 C675 95 700 125 700 160 L700 615 C615 625 530 655 450 692 C432 698 415 700 400 700 Z" fill="#7B3BEB"/>
+  <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
+</svg>
+<div class="card-title">שיעורים יומיים · פתיחה ישירה בכתבי הקודש</div></div>
         <span class="tile-sub" id="dlLogHint"></span>
       </div>
       <div class="learn-grid" id="dailyLearningGrid"></div>
     </article>
 
-    <!-- Zmanim & Calendar -->
     <article class="card col-5">
       <div class="card-head">
         <div class="card-title">זמני היום · <span id="zmanCityTitle">ירושלים</span></div>
@@ -351,80 +393,155 @@
           <button class="pill" onclick="shiftDate(1)">מחר</button>
         </div>
       </div>
-      <div id="shabbatBanner" style="display:none" class="row-item"></div>
       <div class="zman-list" id="zmanimList"></div>
     </article>
 
-    <!-- Bottom Tabbed Panel -->
-    <article class="card col-12" style="min-height:170px">
+    <article class="card col-12">
       <div class="card-head">
-        <div class="card-title" id="bottomTitle">נתונים מסונכרנים מהמאגר המשותף</div>
+        <div class="card-title">סימניות, הערות, HebrewBooks וחיפושים מסונכרנים</div>
         <div class="pill-row" id="bottomTabs">
           <button class="pill active" data-tab="bookmarks">סימניות והערות</button>
-          <button class="pill" data-tab="tabs">טאבים פתוחים</button>
-          <button class="pill" data-tab="hb">היברו בוקס</button>
+          <button class="pill" data-tab="tabs">לשוניות פתוחות</button>
+          <button class="pill" data-tab="hb">HebrewBooks</button>
           <button class="pill" data-tab="searches">חיפושים אחרונים</button>
-          <button class="pill" data-tab="diag">אבחון סנכרון</button>
+          <button class="pill" data-tab="diag">סטטוס סנכרון</button>
         </div>
       </div>
-      <div id="bottomContent" class="list" style="max-height:220px"></div>
+      <div class="list" id="bottomPanelList" style="max-height:230px"></div>
     </article>
   </section>
 </div>
 
-<!-- Settings Modal -->
-<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeSettings()">
   <div class="modal">
     <div class="card-head">
-      <div class="card-title">הגדרות לוח כלי קודש</div>
+      <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="256" height="256">
+  <!-- Klei Kodesh logo: toolbox with a wrench and a quill, redrawn from the old 500px
+       KleiKodesh_Main.png. Box and wrench are exact shapes; the quill is smooth fitted curves
+       (slim feathered side, fuller plain side). -->
+  <defs>
+    <!-- Same gradient as the app sidebar icons: lighter top-left, darker bottom-right,
+         one gradient across box, handle and quill outline -->
+    <linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="433" y1="415" x2="67" y2="61">
+      <stop offset="0" stop-color="#6E31F2"/>
+      <stop offset="1" stop-color="#947EFF"/>
+    </linearGradient>
+    <mask id="slots"><rect width="500" height="500" fill="#fff"/><path fill="#000" d="M60 231H91.5A6.5 6.5 0 0 1 91.5 244H60ZM440 231H394.5A6.5 6.5 0 0 0 394.5 244H440Z"/></mask>
+    <mask id="jaws"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/><g fill="#000"><g transform="translate(0 0) rotate(-2.2)"><rect x="-55.2" y="-19.4" width="46.3" height="38.9"/><circle cx="-8.9" r="19.5"/></g><g transform="translate(239.8 0) rotate(-2.1)"><rect x="8.9" y="-19.4" width="46.3" height="38.9"/><circle cx="8.9" r="19.5"/></g></g></mask>
+    <clipPath id="inBox"><rect x="75" y="123" width="350" height="284" rx="22"/></clipPath>
+    <clipPath id="edge"><path d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM100 380H215V470H100Z"/></clipPath>
+    <path id="quill" d="M157.8,426.9c24.7,-11.7 46.2,-55.2 60.5,-79c24.6,-41.2 52.1,-80 85,-115c12.7,-13.6 25.7,-28.7 41,-39.4c-8.7,16.6 -24.2,31 -35.8,45.6c-20.8,25.5 -40.1,52.1 -58.6,79l-20.6,30.5c-2.4,3.7 -7,9.7 -7.5,13.5c10,-9.7 18.1,-23.4 26,-34.7c23.8,-12.1 65.9,-31.6 78.8,-57.2l-26.9,2.7c29.8,-11.3 60.8,-37.4 74.6,-65.9l-26.5,1.5c10,-3.2 37.3,-30.9 45.1,-52.1c2.3,-6.3 5.6,-14.7 5,-20.6c-13.7,3.7 -35.4,14.3 -48.8,23.1c-42.8,27.7 -79.2,69 -102.8,114.1c-9.6,18.4 -13.1,39.4 -24.5,56.9l-43.4,61.3c-7.4,10.6 -15.9,24.2 -20.4,35.9z"/>
+  </defs>
+  <path fill="url(#kk)" mask="url(#slots)" d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM189 61H312A25 25 0 0 1 337 86V118H311V92A6 6 0 0 0 305 86H195A6 6 0 0 0 189 92V118H164V86A25 25 0 0 1 189 61Z"/>
+  <g clip-path="url(#inBox)"><g fill="#FFFFFF" transform="translate(141.2 192.9) rotate(44.5)" mask="url(#jaws)">
+    <circle r="45.2"/><circle cx="239.8" r="45.2"/><rect y="-21.9" width="239.8" height="43.9"/>
+  </g></g>
+  <use href="#quill" fill="none" stroke="url(#kk)" stroke-width="18" stroke-linejoin="round" clip-path="url(#edge)"/>
+  <use href="#quill" fill="#FFFFFF"/>
+</svg>
+<div class="card-title">הגדרות · כלי קודש ווידג׳טים</div></div>
       <button class="btn" onclick="closeSettings()">סגור</button>
     </div>
+    <div class="form-row"><span>עיר לזמני היום</span><select id="selCity" class="select-box"></select></div>
     <div class="form-row">
-      <label for="selCity">עיר לזמני היום:</label>
-      <select id="selCity" class="select-box" style="max-width:240px"></select>
-    </div>
-    <div class="form-row">
-      <label for="selTheme">ערכת נושא:</label>
+      <span>מצב תצוגה</span>
       <select id="selTheme" class="select-box">
-        <option value="FollowBoard">לפי המערכת / כתבי הקודש</option>
+        <option value="FollowBoard">אוטומטי (לפי כתבי הקודש ולוח)</option>
         <option value="Light">בהיר</option>
         <option value="Dark">כהה</option>
       </select>
     </div>
     <div class="form-row">
-      <label><input type="checkbox" id="chk12h" /> תצוגת שעות 12h (AM/PM)</label>
+      <span>ערכת צבעים (תואם כתבי הקודש)</span>
+      <select id="selThemePreset" class="select-box">
+        <option value="__auto__">סנכרון אוטומטי מכתבי הקודש</option>
+        <option value="default">ברירת מחדל (סגול כתבי הקודש)</option>
+        <option value="violetbeige">בז'</option>
+        <option value="fluent">עיצוב זורם (Fluent)</option>
+        <option value="office-word">אופיס (Word)</option>
+        <option value="tallow">חלב</option>
+        <option value="meadow">אחו</option>
+        <option value="sepia">עתיק (Sepia)</option>
+        <option value="gruvbox">גרובוקס</option>
+        <option value="parchment">קלף</option>
+      </select>
     </div>
-    <div class="form-row">
-      <label><input type="checkbox" id="chkSyncApp" /> סנכרון ספרים מהתוכנה העצמאית (כתבי הקודש)</label>
+    <div class="form-row"><label><input type="checkbox" id="chk12h" /> שעון 12 שעות (AM/PM)</label></div>
+    <div class="form-row"><label><input type="checkbox" id="chkSyncApp" /> סנכרון ספרים מכתבי הקודש (תוכנה)</label></div>
+    <div class="form-row"><label><input type="checkbox" id="chkSyncWordBooks" /> סנכרון ספרים מתוסף כלי קודש ב־Word</label></div>
+    <div class="form-row"><label><input type="checkbox" id="chkSyncWordDocs" /> סנכרון מסמכי Word אחרונים (MRU)</label></div>
+
+    <div class="update-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:13px;font-weight:700">עדכוני גרסה (<span id="updCurVer">—</span>)</div>
+          <div style="font-size:11.5px;color:var(--text-secondary)" id="updStatusText">בודק מצב עדכונים...</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btnCheckUpd" onclick="forceCheckUpdate()">בדוק עדכונים</button>
+          <button class="btn btn-primary" id="btnDoUpd" style="display:none" onclick="installUpdateNow()">עדכן עכשיו</button>
+        </div>
+      </div>
     </div>
-    <div class="form-row">
-      <label><input type="checkbox" id="chkSyncWordBooks" /> סנכרון ספרים מחלונית התוסף ב־Word</label>
-    </div>
-    <div class="form-row">
-      <label><input type="checkbox" id="chkSyncWordDocs" /> סנכרון מסמכי Word אחרונים (MRU)</label>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-      <div style="font-size:12px;color:var(--fg-muted)">מקורות מידע מסונכרנים:</div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <div style="font-size:12px;color:var(--text-secondary)">מקורות מידע מסונכרנים:</div>
       <button class="btn btn-primary" onclick="saveSettings()">שמור שינויים</button>
     </div>
-    <div id="diagList" style="margin-top:6px;max-height:140px;overflow-y:auto;font-size:11.5px;display:flex;flex-direction:column;gap:4px"></div>
+    <div id="diagList" style="max-height:130px;overflow-y:auto;font-size:11.5px;display:flex;flex-direction:column;gap:4px"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
+const KITVEI_THEMES = {"default-light":{"name":"ברירת מחדל","family":"default","isDark":false,"ui":{"bgPrimary":"#ffffff","bgSecondary":"#f8f8f8","bgTertiary":"#f0f0f0","textPrimary":"#1f1f1f","textSecondary":"#5a5a5a","borderColor":"#e5e5e5","accentColor":"#7333ff","hoverBg":"rgba(0, 0, 0, 0.06)","activeBg":"rgba(0, 0, 0, 0.09)"}},"default-dark":{"name":"ברירת מחדל","family":"default","isDark":true,"ui":{"bgPrimary":"#1e1e1e","bgSecondary":"#2d2d2d","bgTertiary":"#252525","textPrimary":"#d4d4d4","textSecondary":"#a6a6a6","borderColor":"#3b3b3b","accentColor":"#a57bff","hoverBg":"rgba(255, 255, 255, 0.08)","activeBg":"rgba(255, 255, 255, 0.12)"}},"violetbeige-light":{"name":"בז'","family":"violetbeige","isDark":false,"ui":{"bgPrimary":"#fdfbf7","bgSecondary":"#f8f4ed","bgTertiary":"#f1ebe1","textPrimary":"#1f1f1f","textSecondary":"#5a5a5a","borderColor":"#e8e0d3","accentColor":"#7333ff","hoverBg":"rgba(0, 0, 0, 0.06)","activeBg":"rgba(0, 0, 0, 0.09)"}},"violetbeige-dark":{"name":"בז'","family":"violetbeige","isDark":true,"ui":{"bgPrimary":"#211e1b","bgSecondary":"#2e2a26","bgTertiary":"#38332e","textPrimary":"#d4d4d4","textSecondary":"#a6a6a6","borderColor":"#433d36","accentColor":"#a57bff","hoverBg":"rgba(255, 255, 255, 0.08)","activeBg":"rgba(255, 255, 255, 0.12)"}},"fluent-light":{"name":"עיצוב זורם","family":"fluent","isDark":false,"ui":{"bgPrimary":"#ffffff","bgSecondary":"#f8f8f8","textPrimary":"#1f1f1f","textSecondary":"#5a5a5a","borderColor":"#e5e5e5","accentColor":"#0078d4","hoverBg":"rgba(0, 0, 0, 0.06)","activeBg":"rgba(0, 0, 0, 0.09)"}},"fluent-dark":{"name":"עיצוב זורם","family":"fluent","isDark":true,"ui":{"bgPrimary":"#1e1e1e","bgSecondary":"#2d2d2d","textPrimary":"#d4d4d4","textSecondary":"#a6a6a6","borderColor":"#3b3b3b","accentColor":"#60cdff","hoverBg":"rgba(255, 255, 255, 0.08)","activeBg":"rgba(255, 255, 255, 0.12)"}},"office-word-light":{"name":"אופיס","family":"office","isDark":false,"ui":{"bgPrimary":"#ffffff","bgSecondary":"#f8f8f8","textPrimary":"#1f1f1f","textSecondary":"#5a5a5a","borderColor":"#e5e5e5","accentColor":"#185ABD","hoverBg":"rgba(24,90,189,0.06)","activeBg":"rgba(24,90,189,0.10)"}},"office-word-dark":{"name":"אופיס","family":"office","isDark":true,"ui":{"bgPrimary":"#1e1e1e","bgSecondary":"#2d2d2d","textPrimary":"#d4d4d4","textSecondary":"#a6a6a6","borderColor":"#3b3b3b","accentColor":"#5B9BD5","hoverBg":"rgba(255,255,255,0.08)","activeBg":"rgba(255,255,255,0.12)"}},"tallow-light":{"name":"חלב","family":"tallow","isDark":false,"ui":{"bgPrimary":"#f4eedc","bgSecondary":"#ece4cc","textPrimary":"#120c00","textSecondary":"#4c4030","borderColor":"#dcd4c0","accentColor":"#806040","hoverBg":"rgba(18, 12, 0, 0.08)","activeBg":"rgba(18, 12, 0, 0.12)"}},"tallow-dark":{"name":"חלב","family":"tallow","isDark":true,"ui":{"bgPrimary":"#2e2218","bgSecondary":"#3c2e20","textPrimary":"#ede8d8","textSecondary":"#b0a080","borderColor":"#4a3c28","accentColor":"#d4c090","hoverBg":"rgba(237, 232, 216, 0.10)","activeBg":"rgba(237, 232, 216, 0.15)"}},"warm-light":{"name":"גוונים חמים","family":"warm","isDark":false,"ui":{"bgPrimary":"#f0e8d8","bgSecondary":"#e5ddc8","textPrimary":"#2a2018","textSecondary":"#5a4a38","borderColor":"#d5c9b8","accentColor":"#c17817","hoverBg":"rgba(42, 32, 24, 0.08)","activeBg":"rgba(42, 32, 24, 0.12)"}},"warm-dark":{"name":"גוונים חמים","family":"warm","isDark":true,"ui":{"bgPrimary":"#3d3530","bgSecondary":"#4d4540","textPrimary":"#d8ccb8","textSecondary":"#a89878","borderColor":"#5d5550","accentColor":"#e8a857","hoverBg":"rgba(216, 204, 184, 0.10)","activeBg":"rgba(216, 204, 184, 0.15)"}},"monokai-light":{"name":"מונוקאי","family":"monokai","isDark":false,"ui":{"bgPrimary":"#ededdc","bgSecondary":"#e4e4cc","textPrimary":"#171812","textSecondary":"#605c4a","borderColor":"#d4d4c0","accentColor":"#a6e22e","hoverBg":"rgba(23, 24, 18, 0.08)","activeBg":"rgba(23, 24, 18, 0.12)"}},"monokai-dark":{"name":"מונוקאי","family":"monokai","isDark":true,"ui":{"bgPrimary":"#3e3d32","bgSecondary":"#49483e","textPrimary":"#e8e8dc","textSecondary":"#908070","borderColor":"#5a5950","accentColor":"#e6db74","hoverBg":"rgba(232, 232, 220, 0.10)","activeBg":"rgba(232, 232, 220, 0.15)"}},"wheat-light":{"name":"חיטה","family":"wheat","isDark":false,"ui":{"bgPrimary":"#f4efd8","bgSecondary":"#ece8c8","textPrimary":"#181008","textSecondary":"#504030","borderColor":"#dcd4b8","accentColor":"#907840","hoverBg":"rgba(24, 16, 8, 0.08)","activeBg":"rgba(24, 16, 8, 0.12)"}},"wheat-dark":{"name":"חיטה","family":"wheat","isDark":true,"ui":{"bgPrimary":"#2c2818","bgSecondary":"#38341e","textPrimary":"#e8e4cc","textSecondary":"#b0a060","borderColor":"#443e28","accentColor":"#d8c070","hoverBg":"rgba(232, 228, 204, 0.10)","activeBg":"rgba(232, 228, 204, 0.15)"}},"latte-light":{"name":"לאטה","family":"latte","isDark":false,"ui":{"bgPrimary":"#f4e8d8","bgSecondary":"#ecdcc8","textPrimary":"#140a04","textSecondary":"#4c3828","borderColor":"#dccab8","accentColor":"#8c5c38","hoverBg":"rgba(20, 10, 4, 0.08)","activeBg":"rgba(20, 10, 4, 0.12)"}},"latte-dark":{"name":"לאטה","family":"latte","isDark":true,"ui":{"bgPrimary":"#261c10","bgSecondary":"#342818","textPrimary":"#e8dcc0","textSecondary":"#b08858","borderColor":"#42341e","accentColor":"#d49a60","hoverBg":"rgba(232, 220, 192, 0.10)","activeBg":"rgba(232, 220, 192, 0.15)"}},"chocolate-light":{"name":"שוקולד","family":"chocolate","isDark":false,"ui":{"bgPrimary":"#eedccc","bgSecondary":"#e4d0c0","textPrimary":"#120800","textSecondary":"#442818","borderColor":"#d4bcac","accentColor":"#7a4828","hoverBg":"rgba(18, 8, 0, 0.08)","activeBg":"rgba(18, 8, 0, 0.12)"}},"chocolate-dark":{"name":"שוקולד","family":"chocolate","isDark":true,"ui":{"bgPrimary":"#302218","bgSecondary":"#3e2e20","textPrimary":"#e4d0b8","textSecondary":"#b08868","borderColor":"#4c3c2a","accentColor":"#d4986a","hoverBg":"rgba(228, 208, 184, 0.10)","activeBg":"rgba(228, 208, 184, 0.15)"}},"dusk-rose-light":{"name":"ורוד דמדומים","family":"dusk-rose","isDark":false,"ui":{"bgPrimary":"#f0e4e8","bgSecondary":"#e8d8dc","textPrimary":"#200810","textSecondary":"#583040","borderColor":"#d8c8cc","accentColor":"#a84060","hoverBg":"rgba(32, 8, 16, 0.08)","activeBg":"rgba(32, 8, 16, 0.12)"}},"dusk-rose-dark":{"name":"ורוד דמדומים","family":"dusk-rose","isDark":true,"ui":{"bgPrimary":"#2e1220","bgSecondary":"#3e1e2c","textPrimary":"#e4d4dc","textSecondary":"#b07888","borderColor":"#4e2a3a","accentColor":"#e07898","hoverBg":"rgba(228, 212, 220, 0.10)","activeBg":"rgba(228, 212, 220, 0.15)"}},"neutral-elegant-light":{"name":"ניטרלי אלגנטי","family":"neutral-elegant","isDark":false,"ui":{"bgPrimary":"#eeece8","bgSecondary":"#e4e2dc","textPrimary":"#181410","textSecondary":"#605850","borderColor":"#d4d0ca","accentColor":"#907860","hoverBg":"rgba(24, 20, 16, 0.08)","activeBg":"rgba(24, 20, 16, 0.12)"}},"neutral-elegant-dark":{"name":"ניטרלי אלגנטי","family":"neutral-elegant","isDark":true,"ui":{"bgPrimary":"#242018","bgSecondary":"#302c24","textPrimary":"#e0dcd4","textSecondary":"#a09888","borderColor":"#3c3830","accentColor":"#c8a888","hoverBg":"rgba(224, 220, 212, 0.10)","activeBg":"rgba(224, 220, 212, 0.15)"}},"candlelit-light":{"name":"אור נר","family":"candlelit","isDark":false,"ui":{"bgPrimary":"#edddd0","bgSecondary":"#e4d0c0","textPrimary":"#1a0a08","textSecondary":"#4c2c24","borderColor":"#d4bcac","accentColor":"#8c4a3a","hoverBg":"rgba(26, 10, 8, 0.08)","activeBg":"rgba(26, 10, 8, 0.12)"}},"candlelit-dark":{"name":"אור נר","family":"candlelit","isDark":true,"ui":{"bgPrimary":"#2c1a10","bgSecondary":"#3c2418","textPrimary":"#e8d0bc","textSecondary":"#b48060","borderColor":"#4c3020","accentColor":"#d87850","hoverBg":"rgba(232, 208, 188, 0.10)","activeBg":"rgba(232, 208, 188, 0.15)"}},"mist-light":{"name":"ערפל","family":"mist","isDark":false,"ui":{"bgPrimary":"#eeecea","bgSecondary":"#e6e4e0","textPrimary":"#18140e","textSecondary":"#5a5448","borderColor":"#d4d0cc","accentColor":"#7a6c58","hoverBg":"rgba(24, 20, 14, 0.08)","activeBg":"rgba(24, 20, 14, 0.12)"}},"mist-dark":{"name":"ערפל","family":"mist","isDark":true,"ui":{"bgPrimary":"#2a2824","bgSecondary":"#38342e","textPrimary":"#e4e0d8","textSecondary":"#a4a094","borderColor":"#44403a","accentColor":"#c8c0a8","hoverBg":"rgba(228, 224, 216, 0.10)","activeBg":"rgba(228, 224, 216, 0.15)"}},"autumn-light":{"name":"סתיו","family":"autumn","isDark":false,"ui":{"bgPrimary":"#f0e4cc","bgSecondary":"#e8d8bc","textPrimary":"#1e0c00","textSecondary":"#5a3010","borderColor":"#d8c8a8","accentColor":"#b84a10","hoverBg":"rgba(30, 12, 0, 0.08)","activeBg":"rgba(30, 12, 0, 0.12)"}},"autumn-dark":{"name":"סתיו","family":"autumn","isDark":true,"ui":{"bgPrimary":"#2c1c10","bgSecondary":"#3c2818","textPrimary":"#e0d0b8","textSecondary":"#b08050","borderColor":"#4c3828","accentColor":"#e07838","hoverBg":"rgba(224, 208, 184, 0.10)","activeBg":"rgba(224, 208, 184, 0.15)"}},"oat-light":{"name":"שיבולת שועל","family":"oat","isDark":false,"ui":{"bgPrimary":"#f0e8d4","bgSecondary":"#e8e0c8","textPrimary":"#181008","textSecondary":"#504030","borderColor":"#d4ccb4","accentColor":"#9a7a40","hoverBg":"rgba(24, 16, 8, 0.08)","activeBg":"rgba(24, 16, 8, 0.12)"}},"oat-dark":{"name":"שיבולת שועל","family":"oat","isDark":true,"ui":{"bgPrimary":"#2c2418","bgSecondary":"#383020","textPrimary":"#e4dcc0","textSecondary":"#a89060","borderColor":"#443c28","accentColor":"#d4b478","hoverBg":"rgba(228, 220, 192, 0.10)","activeBg":"rgba(228, 220, 192, 0.15)"}},"whispers-light":{"name":"לחישות עבר","family":"whispers","isDark":false,"ui":{"bgPrimary":"#edddd4","bgSecondary":"#e4d4c8","textPrimary":"#281810","textSecondary":"#5a3830","borderColor":"#d4c0b4","accentColor":"#8a5848","hoverBg":"rgba(40, 24, 16, 0.08)","activeBg":"rgba(40, 24, 16, 0.12)"}},"whispers-dark":{"name":"לחישות עבר","family":"whispers","isDark":true,"ui":{"bgPrimary":"#301e18","bgSecondary":"#402820","textPrimary":"#e4d0c0","textSecondary":"#b08070","borderColor":"#503028","accentColor":"#d88870","hoverBg":"rgba(228, 208, 192, 0.10)","activeBg":"rgba(228, 208, 192, 0.15)"}},"biscuit-light":{"name":"ביסקוויט","family":"biscuit","isDark":false,"ui":{"bgPrimary":"#f4ecca","bgSecondary":"#ece4bc","textPrimary":"#1a1000","textSecondary":"#504030","borderColor":"#dcd4b0","accentColor":"#906a20","hoverBg":"rgba(26, 16, 0, 0.08)","activeBg":"rgba(26, 16, 0, 0.12)"}},"biscuit-dark":{"name":"ביסקוויט","family":"biscuit","isDark":true,"ui":{"bgPrimary":"#2e2410","bgSecondary":"#3c3018","textPrimary":"#e8e0b8","textSecondary":"#b09850","borderColor":"#4a3c24","accentColor":"#e0c060","hoverBg":"rgba(232, 224, 184, 0.10)","activeBg":"rgba(232, 224, 184, 0.15)"}},"fawn-light":{"name":"צבי","family":"fawn","isDark":false,"ui":{"bgPrimary":"#ede4da","bgSecondary":"#e4dbd0","textPrimary":"#1c1008","textSecondary":"#5a4c40","borderColor":"#d4cac0","accentColor":"#8a7060","hoverBg":"rgba(28, 16, 8, 0.08)","activeBg":"rgba(28, 16, 8, 0.12)"}},"fawn-dark":{"name":"צבי","family":"fawn","isDark":true,"ui":{"bgPrimary":"#2e2418","bgSecondary":"#3c3020","textPrimary":"#e4dccc","textSecondary":"#a89880","borderColor":"#4a3c2a","accentColor":"#ceb898","hoverBg":"rgba(228, 220, 204, 0.10)","activeBg":"rgba(228, 220, 204, 0.15)"}},"terracotta-light":{"name":"טרקוטה","family":"terracotta","isDark":false,"ui":{"bgPrimary":"#f0e4d8","bgSecondary":"#e8d8cc","textPrimary":"#1a0a00","textSecondary":"#5a3a28","borderColor":"#d8c8bc","accentColor":"#c05a30","hoverBg":"rgba(26, 10, 0, 0.08)","activeBg":"rgba(26, 10, 0, 0.12)"}},"terracotta-dark":{"name":"טרקוטה","family":"terracotta","isDark":true,"ui":{"bgPrimary":"#2e1a10","bgSecondary":"#3e2418","textPrimary":"#e0d0c0","textSecondary":"#b08060","borderColor":"#4e2e20","accentColor":"#e87850","hoverBg":"rgba(224, 208, 192, 0.10)","activeBg":"rgba(224, 208, 192, 0.15)"}},"cognac-light":{"name":"קוניאק","family":"cognac","isDark":false,"ui":{"bgPrimary":"#edddd0","bgSecondary":"#e4d0c0","textPrimary":"#1e0e06","textSecondary":"#533424","borderColor":"#d4bcac","accentColor":"#9e8472","hoverBg":"rgba(30, 14, 6, 0.08)","activeBg":"rgba(30, 14, 6, 0.12)"}},"cognac-dark":{"name":"קוניאק","family":"cognac","isDark":true,"ui":{"bgPrimary":"#2c1c10","bgSecondary":"#3a2818","textPrimary":"#e4ccb0","textSecondary":"#b08868","borderColor":"#4a3420","accentColor":"#d5b195","hoverBg":"rgba(228, 204, 176, 0.10)","activeBg":"rgba(228, 204, 176, 0.15)"}},"mocha-light":{"name":"מוקה","family":"mocha","isDark":false,"ui":{"bgPrimary":"#ede4d4","bgSecondary":"#e4d8c4","textPrimary":"#181210","textSecondary":"#443028","borderColor":"#d4c4ac","accentColor":"#7a5c45","hoverBg":"rgba(24, 18, 16, 0.08)","activeBg":"rgba(24, 18, 16, 0.12)"}},"mocha-dark":{"name":"מוקה","family":"mocha","isDark":true,"ui":{"bgPrimary":"#281e18","bgSecondary":"#382a20","textPrimary":"#e4c498","textSecondary":"#b49060","borderColor":"#483828","accentColor":"#d4956a","hoverBg":"rgba(228, 196, 152, 0.10)","activeBg":"rgba(228, 196, 152, 0.15)"}},"hemp-light":{"name":"פשתן","family":"hemp","isDark":false,"ui":{"bgPrimary":"#edead8","bgSecondary":"#e4e0cc","textPrimary":"#1a1608","textSecondary":"#4e4838","borderColor":"#d4d0bc","accentColor":"#8a7a50","hoverBg":"rgba(26, 22, 8, 0.08)","activeBg":"rgba(26, 22, 8, 0.12)"}},"hemp-dark":{"name":"פשתן","family":"hemp","isDark":true,"ui":{"bgPrimary":"#2c2a1c","bgSecondary":"#3a3824","textPrimary":"#e2dece","textSecondary":"#a8a080","borderColor":"#484430","accentColor":"#d4c890","hoverBg":"rgba(226, 222, 206, 0.10)","activeBg":"rgba(226, 222, 206, 0.15)"}},"antique-light":{"name":"עתיק","family":"antique","isDark":false,"ui":{"bgPrimary":"#ede7dc","bgSecondary":"#e4ded4","textPrimary":"#1a1408","textSecondary":"#5a5040","borderColor":"#d4cec4","accentColor":"#7c6848","hoverBg":"rgba(26, 20, 8, 0.08)","activeBg":"rgba(26, 20, 8, 0.12)"}},"antique-dark":{"name":"עתיק","family":"antique","isDark":true,"ui":{"bgPrimary":"#2c2820","bgSecondary":"#3a3428","textPrimary":"#ddd7cc","textSecondary":"#a09880","borderColor":"#484030","accentColor":"#c8b890","hoverBg":"rgba(221, 215, 204, 0.10)","activeBg":"rgba(221, 215, 204, 0.15)"}},"amber-light":{"name":"ענבר","family":"amber","isDark":false,"ui":{"bgPrimary":"#f4e8b8","bgSecondary":"#ece0a8","textPrimary":"#1a0e00","textSecondary":"#543e00","borderColor":"#dcd0a0","accentColor":"#9c7800","hoverBg":"rgba(26, 14, 0, 0.08)","activeBg":"rgba(26, 14, 0, 0.12)"}},"amber-dark":{"name":"ענבר","family":"amber","isDark":true,"ui":{"bgPrimary":"#2c2210","bgSecondary":"#3a2e18","textPrimary":"#ece4c0","textSecondary":"#b89830","borderColor":"#483c20","accentColor":"#e0b830","hoverBg":"rgba(236, 228, 192, 0.10)","activeBg":"rgba(236, 228, 192, 0.15)"}},"sage-linen-light":{"name":"מרווה פשתן","family":"sage-linen","isDark":false,"ui":{"bgPrimary":"#e4e8dc","bgSecondary":"#d8ddd0","textPrimary":"#181e14","textSecondary":"#485040","borderColor":"#c4c9bc","accentColor":"#5a7850","hoverBg":"rgba(24, 30, 20, 0.08)","activeBg":"rgba(24, 30, 20, 0.12)"}},"sage-linen-dark":{"name":"מרווה פשתן","family":"sage-linen","isDark":true,"ui":{"bgPrimary":"#222820","bgSecondary":"#2c3428","textPrimary":"#d4dac8","textSecondary":"#889880","borderColor":"#384030","accentColor":"#88b878","hoverBg":"rgba(212, 218, 200, 0.10)","activeBg":"rgba(212, 218, 200, 0.15)"}},"flax-light":{"name":"פשתה","family":"flax","isDark":false,"ui":{"bgPrimary":"#eee4cc","bgSecondary":"#e4d8bc","textPrimary":"#1c1008","textSecondary":"#5a4020","borderColor":"#d8cbb4","accentColor":"#9a7040","hoverBg":"rgba(28, 16, 8, 0.08)","activeBg":"rgba(28, 16, 8, 0.12)"}},"flax-dark":{"name":"פשתה","family":"flax","isDark":true,"ui":{"bgPrimary":"#282010","bgSecondary":"#342e18","textPrimary":"#e4dcbc","textSecondary":"#b09850","borderColor":"#403820","accentColor":"#d8b860","hoverBg":"rgba(228, 220, 188, 0.10)","activeBg":"rgba(228, 220, 188, 0.15)"}},"dune-light":{"name":"דיונה","family":"dune","isDark":false,"ui":{"bgPrimary":"#eee8dc","bgSecondary":"#e4ddd0","textPrimary":"#1c1408","textSecondary":"#584838","borderColor":"#d4cdc0","accentColor":"#8a6840","hoverBg":"rgba(28, 20, 8, 0.08)","activeBg":"rgba(28, 20, 8, 0.12)"}},"dune-dark":{"name":"דיונה","family":"dune","isDark":true,"ui":{"bgPrimary":"#2c2418","bgSecondary":"#3a3020","textPrimary":"#e4dcc8","textSecondary":"#a89870","borderColor":"#483c28","accentColor":"#d4b070","hoverBg":"rgba(228, 220, 200, 0.10)","activeBg":"rgba(228, 220, 200, 0.15)"}},"everforest-light":{"name":"יער ירוק","family":"everforest","isDark":false,"ui":{"bgPrimary":"#f0e8d0","bgSecondary":"#e6dfc8","textPrimary":"#4c5a62","textSecondary":"#728171","borderColor":"#d6cfa8","accentColor":"#8da101","hoverBg":"rgba(76, 90, 98, 0.08)","activeBg":"rgba(76, 90, 98, 0.12)"}},"everforest-dark":{"name":"יער ירוק","family":"everforest","isDark":true,"ui":{"bgPrimary":"#343f44","bgSecondary":"#3d484d","textPrimary":"#c3b69a","textSecondary":"#758279","borderColor":"#4d5860","accentColor":"#a7c080","hoverBg":"rgba(195, 182, 154, 0.10)","activeBg":"rgba(195, 182, 154, 0.15)"}},"russet-light":{"name":"חלודה","family":"russet","isDark":false,"ui":{"bgPrimary":"#ecddd0","bgSecondary":"#e4d0c0","textPrimary":"#1a0800","textSecondary":"#4e2010","borderColor":"#d4bcaa","accentColor":"#9a4018","hoverBg":"rgba(26, 8, 0, 0.08)","activeBg":"rgba(26, 8, 0, 0.12)"}},"russet-dark":{"name":"חלודה","family":"russet","isDark":true,"ui":{"bgPrimary":"#281410","bgSecondary":"#361e16","textPrimary":"#e8d0b8","textSecondary":"#b06848","borderColor":"#44281e","accentColor":"#d07040","hoverBg":"rgba(232, 208, 184, 0.10)","activeBg":"rgba(232, 208, 184, 0.15)"}},"mushroom-light":{"name":"פטרייה","family":"mushroom","isDark":false,"ui":{"bgPrimary":"#e8e0d8","bgSecondary":"#dfd8d0","textPrimary":"#141008","textSecondary":"#504840","borderColor":"#ccc8c0","accentColor":"#80685a","hoverBg":"rgba(20, 16, 8, 0.08)","activeBg":"rgba(20, 16, 8, 0.12)"}},"mushroom-dark":{"name":"פטרייה","family":"mushroom","isDark":true,"ui":{"bgPrimary":"#282420","bgSecondary":"#34302c","textPrimary":"#ddd8d0","textSecondary":"#a09888","borderColor":"#403c38","accentColor":"#c8b8a0","hoverBg":"rgba(221, 216, 208, 0.10)","activeBg":"rgba(221, 216, 208, 0.15)"}},"mahogany-light":{"name":"מהגוני","family":"mahogany","isDark":false,"ui":{"bgPrimary":"#edd8cc","bgSecondary":"#e4ccbc","textPrimary":"#140400","textSecondary":"#48180a","borderColor":"#d4b8a8","accentColor":"#8c2c18","hoverBg":"rgba(20, 4, 0, 0.08)","activeBg":"rgba(20, 4, 0, 0.12)"}},"mahogany-dark":{"name":"מהגוני","family":"mahogany","isDark":true,"ui":{"bgPrimary":"#241210","bgSecondary":"#321e1a","textPrimary":"#e8d0c0","textSecondary":"#b07060","borderColor":"#402a24","accentColor":"#d06858","hoverBg":"rgba(232, 208, 192, 0.10)","activeBg":"rgba(232, 208, 192, 0.15)"}},"espresso-light":{"name":"אספרסו","family":"espresso","isDark":false,"ui":{"bgPrimary":"#ede0cc","bgSecondary":"#e4d4b8","textPrimary":"#0c0604","textSecondary":"#3e2010","borderColor":"#d4c0a4","accentColor":"#7a4228","hoverBg":"rgba(12, 6, 4, 0.08)","activeBg":"rgba(12, 6, 4, 0.12)"}},"espresso-dark":{"name":"אספרסו","family":"espresso","isDark":true,"ui":{"bgPrimary":"#201810","bgSecondary":"#302418","textPrimary":"#e4c890","textSecondary":"#b08258","borderColor":"#40301e","accentColor":"#d4924a","hoverBg":"rgba(228, 200, 144, 0.10)","activeBg":"rgba(228, 200, 144, 0.15)"}},"ivory-ink-light":{"name":"שנהב ודיו","family":"ivory-ink","isDark":false,"ui":{"bgPrimary":"#ede3d0","bgSecondary":"#e4d8c4","textPrimary":"#0e0400","textSecondary":"#4a2c14","borderColor":"#d4c8b0","accentColor":"#8b5e3c","hoverBg":"rgba(14, 4, 0, 0.08)","activeBg":"rgba(14, 4, 0, 0.12)"}},"ivory-ink-dark":{"name":"שנהב ודיו","family":"ivory-ink","isDark":true,"ui":{"bgPrimary":"#241808","bgSecondary":"#342414","textPrimary":"#e4dcc8","textSecondary":"#b4906a","borderColor":"#44301e","accentColor":"#c8905a","hoverBg":"rgba(228, 220, 200, 0.10)","activeBg":"rgba(228, 220, 200, 0.15)"}},"cinnamon-light":{"name":"קינמון","family":"cinnamon","isDark":false,"ui":{"bgPrimary":"#ecdcd4","bgSecondary":"#e4d0c8","textPrimary":"#1a0c04","textSecondary":"#503830","borderColor":"#d4c0b8","accentColor":"#8c4030","hoverBg":"rgba(26, 12, 4, 0.08)","activeBg":"rgba(26, 12, 4, 0.12)"}},"cinnamon-dark":{"name":"קינמון","family":"cinnamon","isDark":true,"ui":{"bgPrimary":"#281c14","bgSecondary":"#382818","textPrimary":"#e4d0c0","textSecondary":"#b08068","borderColor":"#483020","accentColor":"#d87858","hoverBg":"rgba(228, 208, 192, 0.10)","activeBg":"rgba(228, 208, 192, 0.15)"}},"sienna-light":{"name":"סיינה","family":"sienna","isDark":false,"ui":{"bgPrimary":"#ecddd0","bgSecondary":"#e4d0c4","textPrimary":"#1c0e04","textSecondary":"#4a3020","borderColor":"#d4bcac","accentColor":"#7a4828","hoverBg":"rgba(28, 14, 4, 0.08)","activeBg":"rgba(28, 14, 4, 0.12)"}},"sienna-dark":{"name":"סיינה","family":"sienna","isDark":true,"ui":{"bgPrimary":"#2a1c10","bgSecondary":"#382818","textPrimary":"#e4ccb4","textSecondary":"#a87c58","borderColor":"#483020","accentColor":"#d08048","hoverBg":"rgba(228, 204, 180, 0.10)","activeBg":"rgba(228, 204, 180, 0.15)"}},"paper-light":{"name":"נייר ישן","family":"paper","isDark":false,"ui":{"bgPrimary":"#F0E6DC","bgSecondary":"#E6DCD2","textPrimary":"#2a2018","textSecondary":"#5a4a38","borderColor":"#d0c6bc","accentColor":"#c17817","hoverBg":"rgba(42, 32, 24, 0.08)","activeBg":"rgba(42, 32, 24, 0.12)"}},"paper-dark":{"name":"נייר ישן","family":"paper","isDark":true,"ui":{"bgPrimary":"#3a3028","bgSecondary":"#4a4038","textPrimary":"#dad0c6","textSecondary":"#aa9888","borderColor":"#5a5048","accentColor":"#e8a857","hoverBg":"rgba(218, 208, 198, 0.10)","activeBg":"rgba(218, 208, 198, 0.15)"}},"oxblood-light":{"name":"עור אדום","family":"oxblood","isDark":false,"ui":{"bgPrimary":"#ecddd0","bgSecondary":"#e4d0c0","textPrimary":"#1a0808","textSecondary":"#4a2018","borderColor":"#d4bca8","accentColor":"#8c3a30","hoverBg":"rgba(26, 8, 8, 0.08)","activeBg":"rgba(26, 8, 8, 0.12)"}},"oxblood-dark":{"name":"עור אדום","family":"oxblood","isDark":true,"ui":{"bgPrimary":"#281810","bgSecondary":"#382418","textPrimary":"#e0ccb0","textSecondary":"#b07050","borderColor":"#483020","accentColor":"#c86040","hoverBg":"rgba(224, 204, 176, 0.10)","activeBg":"rgba(224, 204, 176, 0.15)"}},"gray-light":{"name":"גווני אפור","family":"gray","isDark":false,"ui":{"bgPrimary":"#e0e0e0","bgSecondary":"#d5d5d5","textPrimary":"#1a1a1a","textSecondary":"#5a5a5a","borderColor":"#c0c0c0","accentColor":"#1a73e8","hoverBg":"rgba(26, 26, 26, 0.08)","activeBg":"rgba(26, 26, 26, 0.12)"}},"gray-dark":{"name":"גווני אפור","family":"gray","isDark":true,"ui":{"bgPrimary":"#3a3a3a","bgSecondary":"#4a4a4a","textPrimary":"#d0d0d0","textSecondary":"#a0a0a0","borderColor":"#5a5a5a","accentColor":"#8ab4f8","hoverBg":"rgba(208, 208, 208, 0.10)","activeBg":"rgba(208, 208, 208, 0.15)"}},"zenburn-light":{"name":"זנברן","family":"zenburn","isDark":false,"ui":{"bgPrimary":"#e8e5d8","bgSecondary":"#dedad0","textPrimary":"#1a1a10","textSecondary":"#505040","borderColor":"#ccc8bc","accentColor":"#7f9f7f","hoverBg":"rgba(26, 26, 16, 0.08)","activeBg":"rgba(26, 26, 16, 0.12)"}},"zenburn-dark":{"name":"זנברן","family":"zenburn","isDark":true,"ui":{"bgPrimary":"#4f4f4f","bgSecondary":"#5f5f5f","textPrimary":"#c3bf9f","textSecondary":"#8f8f8f","borderColor":"#6f6f6f","accentColor":"#f0dfaf","hoverBg":"rgba(195, 191, 159, 0.10)","activeBg":"rgba(195, 191, 159, 0.15)"}},"copper-light":{"name":"נחושת","family":"copper","isDark":false,"ui":{"bgPrimary":"#edd8c4","bgSecondary":"#e4ccb8","textPrimary":"#180400","textSecondary":"#502820","borderColor":"#d4bcac","accentColor":"#9a4020","hoverBg":"rgba(24, 4, 0, 0.08)","activeBg":"rgba(24, 4, 0, 0.12)"}},"copper-dark":{"name":"נחושת","family":"copper","isDark":true,"ui":{"bgPrimary":"#261210","bgSecondary":"#341e18","textPrimary":"#e4c8b0","textSecondary":"#b06848","borderColor":"#422a20","accentColor":"#d07048","hoverBg":"rgba(228, 200, 176, 0.10)","activeBg":"rgba(228, 200, 176, 0.15)"}},"taupe-light":{"name":"טאופ","family":"taupe","isDark":false,"ui":{"bgPrimary":"#e6e0d8","bgSecondary":"#dcd6ce","textPrimary":"#201c18","textSecondary":"#585048","borderColor":"#ccc8c0","accentColor":"#706050","hoverBg":"rgba(32, 28, 24, 0.08)","activeBg":"rgba(32, 28, 24, 0.12)"}},"taupe-dark":{"name":"טאופ","family":"taupe","isDark":true,"ui":{"bgPrimary":"#2c2824","bgSecondary":"#38342e","textPrimary":"#dcd4c8","textSecondary":"#a09888","borderColor":"#44403a","accentColor":"#c8b898","hoverBg":"rgba(220, 212, 200, 0.10)","activeBg":"rgba(220, 212, 200, 0.15)"}},"caramel-light":{"name":"קרמל","family":"caramel","isDark":false,"ui":{"bgPrimary":"#f0ecb8","bgSecondary":"#e8e4ac","textPrimary":"#180e08","textSecondary":"#4a3820","borderColor":"#d8d098","accentColor":"#8a6820","hoverBg":"rgba(24, 14, 8, 0.08)","activeBg":"rgba(24, 14, 8, 0.12)"}},"caramel-dark":{"name":"קרמל","family":"caramel","isDark":true,"ui":{"bgPrimary":"#302410","bgSecondary":"#3e3018","textPrimary":"#ece4b0","textSecondary":"#b09050","borderColor":"#4c3c20","accentColor":"#e0c050","hoverBg":"rgba(236, 228, 176, 0.10)","activeBg":"rgba(236, 228, 176, 0.15)"}},"khaki-light":{"name":"חאקי","family":"khaki","isDark":false,"ui":{"bgPrimary":"#ece8c8","bgSecondary":"#e4e0b8","textPrimary":"#1a1800","textSecondary":"#504820","borderColor":"#d4d0a8","accentColor":"#7a7020","hoverBg":"rgba(26, 24, 0, 0.08)","activeBg":"rgba(26, 24, 0, 0.12)"}},"khaki-dark":{"name":"חאקי","family":"khaki","isDark":true,"ui":{"bgPrimary":"#2c2c14","bgSecondary":"#3a3820","textPrimary":"#e4e0b8","textSecondary":"#a8a058","borderColor":"#48462c","accentColor":"#d8cc70","hoverBg":"rgba(228, 224, 184, 0.10)","activeBg":"rgba(228, 224, 184, 0.15)"}},"earthy-minimal-light":{"name":"אדמה מינימלית","family":"earthy-minimal","isDark":false,"ui":{"bgPrimary":"#ece6d8","bgSecondary":"#e0d8c8","textPrimary":"#2a2420","textSecondary":"#5a5048","borderColor":"#ccc4b4","accentColor":"#5a8070","hoverBg":"rgba(42, 36, 32, 0.08)","activeBg":"rgba(42, 36, 32, 0.12)"}},"earthy-minimal-dark":{"name":"אדמה מינימלית","family":"earthy-minimal","isDark":true,"ui":{"bgPrimary":"#2e2824","bgSecondary":"#3c3630","textPrimary":"#ddd6c8","textSecondary":"#a09888","borderColor":"#4a4440","accentColor":"#7ab09a","hoverBg":"rgba(221, 214, 200, 0.10)","activeBg":"rgba(221, 214, 200, 0.15)"}},"walnut-light":{"name":"אגוז","family":"walnut","isDark":false,"ui":{"bgPrimary":"#e8e0d0","bgSecondary":"#dfd8c4","textPrimary":"#0e0a04","textSecondary":"#4a4030","borderColor":"#ccc4b0","accentColor":"#7a6040","hoverBg":"rgba(14, 10, 4, 0.08)","activeBg":"rgba(14, 10, 4, 0.12)"}},"walnut-dark":{"name":"אגוז","family":"walnut","isDark":true,"ui":{"bgPrimary":"#26241a","bgSecondary":"#343020","textPrimary":"#ccbc98","textSecondary":"#90785c","borderColor":"#403c28","accentColor":"#c8a868","hoverBg":"rgba(204, 188, 152, 0.10)","activeBg":"rgba(204, 188, 152, 0.15)"}},"adobe-light":{"name":"אדובי","family":"adobe","isDark":false,"ui":{"bgPrimary":"#ecdccc","bgSecondary":"#e4d0bc","textPrimary":"#1e0c00","textSecondary":"#5a3418","borderColor":"#d4bcac","accentColor":"#a04820","hoverBg":"rgba(30, 12, 0, 0.08)","activeBg":"rgba(30, 12, 0, 0.12)"}},"adobe-dark":{"name":"אדובי","family":"adobe","isDark":true,"ui":{"bgPrimary":"#2c1a10","bgSecondary":"#3c2418","textPrimary":"#e8d4b8","textSecondary":"#b08458","borderColor":"#4c3020","accentColor":"#d48050","hoverBg":"rgba(232, 212, 184, 0.10)","activeBg":"rgba(232, 212, 184, 0.15)"}},"hazel-light":{"name":"אגוז לוז","family":"hazel","isDark":false,"ui":{"bgPrimary":"#e8dece","bgSecondary":"#ded4c4","textPrimary":"#1a1008","textSecondary":"#4c4030","borderColor":"#ccc4b0","accentColor":"#7a6040","hoverBg":"rgba(26, 16, 8, 0.08)","activeBg":"rgba(26, 16, 8, 0.12)"}},"hazel-dark":{"name":"אגוז לוז","family":"hazel","isDark":true,"ui":{"bgPrimary":"#2e2418","bgSecondary":"#3c3020","textPrimary":"#ddd4c0","textSecondary":"#a09070","borderColor":"#4a3e2c","accentColor":"#c8a870","hoverBg":"rgba(221, 212, 192, 0.10)","activeBg":"rgba(221, 212, 192, 0.15)"}},"champagne-light":{"name":"שמפניה","family":"champagne","isDark":false,"ui":{"bgPrimary":"#e8e0d0","bgSecondary":"#dfd6c4","textPrimary":"#1c1810","textSecondary":"#4a4038","borderColor":"#ccc4b0","accentColor":"#8a7040","hoverBg":"rgba(28, 24, 16, 0.08)","activeBg":"rgba(28, 24, 16, 0.12)"}},"champagne-dark":{"name":"שמפניה","family":"champagne","isDark":true,"ui":{"bgPrimary":"#282418","bgSecondary":"#343020","textPrimary":"#e0d4bc","textSecondary":"#b09860","borderColor":"#403c28","accentColor":"#d4b870","hoverBg":"rgba(224, 212, 188, 0.10)","activeBg":"rgba(224, 212, 188, 0.15)"}},"sand-light":{"name":"חול","family":"sand","isDark":false,"ui":{"bgPrimary":"#f0e0ca","bgSecondary":"#e8d4bc","textPrimary":"#181818","textSecondary":"#504840","borderColor":"#d8c8b0","accentColor":"#90683a","hoverBg":"rgba(24, 24, 24, 0.08)","activeBg":"rgba(24, 24, 24, 0.12)"}},"sand-dark":{"name":"חול","family":"sand","isDark":true,"ui":{"bgPrimary":"#2c2818","bgSecondary":"#383420","textPrimary":"#e4d8b8","textSecondary":"#a89870","borderColor":"#44402c","accentColor":"#d4a860","hoverBg":"rgba(228, 216, 184, 0.10)","activeBg":"rgba(228, 216, 184, 0.15)"}},"meadow-light":{"name":"אחו","family":"meadow","isDark":false,"ui":{"bgPrimary":"#e8dece","bgSecondary":"#ddd4c4","textPrimary":"#121808","textSecondary":"#3a4828","borderColor":"#c8c4b0","accentColor":"#5a7840","hoverBg":"rgba(18, 24, 8, 0.08)","activeBg":"rgba(18, 24, 8, 0.12)"}},"meadow-dark":{"name":"אחו","family":"meadow","isDark":true,"ui":{"bgPrimary":"#222818","bgSecondary":"#303820","textPrimary":"#dcd0b8","textSecondary":"#908860","borderColor":"#3e4830","accentColor":"#90c060","hoverBg":"rgba(220, 208, 184, 0.10)","activeBg":"rgba(220, 208, 184, 0.15)"}},"sepia-light":{"name":"עתיק","family":"sepia","isDark":false,"ui":{"bgPrimary":"#e8e0cc","bgSecondary":"#ddd5c0","textPrimary":"#4a3828","textSecondary":"#7a6345","borderColor":"#c8b898","accentColor":"#8b6914","hoverBg":"rgba(74, 56, 40, 0.08)","activeBg":"rgba(74, 56, 40, 0.12)"}},"sepia-dark":{"name":"עתיק","family":"sepia","isDark":true,"ui":{"bgPrimary":"#4a3f2f","bgSecondary":"#5a4f3f","textPrimary":"#d8cca4","textSecondary":"#a89878","borderColor":"#6a5f4f","accentColor":"#d4a574","hoverBg":"rgba(216, 204, 164, 0.10)","activeBg":"rgba(216, 204, 164, 0.15)"}},"gruvbox-light":{"name":"גרובוקס","family":"gruvbox","isDark":false,"ui":{"bgPrimary":"#f2e890","bgSecondary":"#e8dc84","textPrimary":"#1d2021","textSecondary":"#504945","borderColor":"#d0c878","accentColor":"#af3a03","hoverBg":"rgba(29, 32, 33, 0.08)","activeBg":"rgba(29, 32, 33, 0.12)"}},"gruvbox-dark":{"name":"גרובוקס","family":"gruvbox","isDark":true,"ui":{"bgPrimary":"#32302f","bgSecondary":"#3c3836","textPrimary":"#d5c4a1","textSecondary":"#928374","borderColor":"#504945","accentColor":"#d79921","hoverBg":"rgba(213, 196, 161, 0.10)","activeBg":"rgba(213, 196, 161, 0.15)"}},"parchment-light":{"name":"קלף","family":"parchment","isDark":false,"ui":{"bgPrimary":"#eedad8","bgSecondary":"#e4cebc","textPrimary":"#1c0a00","textSecondary":"#49271b","borderColor":"#d4b89c","accentColor":"#9f624f","hoverBg":"rgba(28, 10, 0, 0.08)","activeBg":"rgba(28, 10, 0, 0.12)"}},"parchment-dark":{"name":"קלף","family":"parchment","isDark":true,"ui":{"bgPrimary":"#2a1c10","bgSecondary":"#382818","textPrimary":"#e0ccaa","textSecondary":"#b08458","borderColor":"#483820","accentColor":"#d4956a","hoverBg":"rgba(224, 204, 170, 0.10)","activeBg":"rgba(224, 204, 170, 0.15)"}}};
 let state = null;
 let bookFilter = 'all';
 let bottomTab = 'bookmarks';
 let currentDateIso = null;
 let searchTimer = null;
+let updatePollTimer = null;
 
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2200);
+  setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function hexRgba(hex, alpha) {
+  const m = String(hex || "").replace("#", "");
+  if (m.length !== 6) return null;
+  const r = parseInt(m.slice(0,2), 16), g = parseInt(m.slice(2,4), 16), b = parseInt(m.slice(4,6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function applyKitveiTheme(s) {
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = s.theme === 'Dark' ? true : (s.theme === 'Light' ? false : (sysDark || !!s.darkMode));
+  let family = 'default';
+  const pick = (s.themePreset && s.themePreset !== '__auto__') ? s.themePreset : (s.syncedThemePreset || 'default-light');
+  if (pick) family = pick.replace(/-(light|dark)$/i, '');
+  const key = `${family}-${isDark ? 'dark' : 'light'}`;
+  const preset = KITVEI_THEMES[key] || KITVEI_THEMES[isDark ? 'default-dark' : 'default-light'];
+  const root = document.documentElement;
+  root.classList.toggle('dark', isDark);
+  if (preset && preset.ui) {
+    const u = preset.ui;
+    root.style.setProperty('--bg-primary', u.bgPrimary);
+    root.style.setProperty('--bg-secondary', u.bgSecondary);
+    if (u.bgTertiary) root.style.setProperty('--bg-tertiary', u.bgTertiary);
+    root.style.setProperty('--text-primary', u.textPrimary);
+    root.style.setProperty('--text-secondary', u.textSecondary);
+    root.style.setProperty('--border-color', u.borderColor);
+    root.style.setProperty('--hover-bg', u.hoverBg);
+    root.style.setProperty('--active-bg', u.activeBg);
+    const acc = u.accentColor || s.accentColor || (isDark ? '#a57bff' : '#7333ff');
+    root.style.setProperty('--accent-color', acc);
+    root.style.setProperty('--accent-bg', hexRgba(acc, isDark ? 0.16 : 0.11) || 'rgba(115,51,255,0.11)');
+    root.style.setProperty('--accent-border', hexRgba(acc, isDark ? 0.38 : 0.34) || 'rgba(115,51,255,0.34)');
+  }
 }
 
 async function openTarget(target, label) {
@@ -437,12 +554,14 @@ async function openTarget(target, label) {
 
 async function appCmd(cmd) {
   try {
-    await fetch('/api/app?cmd=' + encodeURIComponent(cmd));
+    const res = await fetch('/api/app?cmd=' + encodeURIComponent(cmd));
+    const j = await res.json();
+    if (cmd === 'typing' && j.ok) toast('פותח הקלדה עיוורת בחלון ייעודי');
   } catch {}
 }
 
 function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  return String(s ?? '').replace(/[&<>"\x27]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
 
 async function loadDashboard() {
@@ -452,17 +571,84 @@ async function loadDashboard() {
   renderAll();
 }
 
+function renderUpdateBanner(upd) {
+  if (!upd) return;
+  const topBtn = document.getElementById('btnUpdateTop');
+  const topTxt = document.getElementById('btnUpdateTopText');
+  const curEl = document.getElementById('updCurVer');
+  const txtEl = document.getElementById('updStatusText');
+  const doBtn = document.getElementById('btnDoUpd');
+
+  if (curEl) curEl.textContent = 'v' + (upd.currentVersion || '—');
+  const busy = upd.state === 'downloading' || upd.state === 'installing';
+  if (topBtn) {
+    topBtn.style.display = (upd.hasUpdate || busy) ? 'inline-flex' : 'none';
+    topTxt.textContent = busy ? (upd.note || 'מעדכן...') : (upd.latestVersion ? `עדכן ל־v${upd.latestVersion}` : 'עדכון זמין');
+  }
+  if (txtEl) {
+    if (upd.state === 'checking') txtEl.textContent = 'בודק גרסאות ב־GitHub...';
+    else if (busy) txtEl.textContent = upd.note || 'מוריד ומתקין עדכון...';
+    else if (upd.hasUpdate) txtEl.textContent = `גרסה חדשה v${upd.latestVersion} זמינה להתקנה ישירה.`;
+    else if (upd.state === 'failed') txtEl.textContent = 'שגיאה בבדיקה: ' + (upd.note || 'לא ידועה');
+    else if (upd.state === 'up_to_date') txtEl.textContent = 'מותקנת הגרסה העדכנית ביותר.';
+    else txtEl.textContent = 'לחץ "בדוק עדכונים" לבדיקה מול GitHub.';
+  }
+  if (doBtn) {
+    doBtn.style.display = (upd.hasUpdate && !busy) ? 'inline-flex' : 'none';
+    if (upd.latestVersion) doBtn.textContent = `עדכן ל־v${upd.latestVersion}`;
+  }
+  if (busy && !updatePollTimer) {
+    updatePollTimer = setInterval(pollUpdateStatus, 1200);
+  } else if (!busy && updatePollTimer) {
+    clearInterval(updatePollTimer); updatePollTimer = null;
+  }
+}
+
+async function pollUpdateStatus() {
+  try {
+    const res = await fetch('/api/update');
+    const upd = await res.json();
+    if (state) state.update = upd;
+    renderUpdateBanner(upd);
+  } catch {}
+}
+
+async function forceCheckUpdate() {
+  document.getElementById('updStatusText').textContent = 'בודק גרסאות ב־GitHub...';
+  try {
+    const res = await fetch('/api/update?force=1');
+    const upd = await res.json();
+    if (state) state.update = upd;
+    renderUpdateBanner(upd);
+    toast(upd.hasUpdate ? `נמצאה גרסה חדשה: v${upd.latestVersion}` : 'אתה בגרסה העדכנית ביותר');
+  } catch { toast('בדיקת העדכונים נכשלה'); }
+}
+
+async function installUpdateNow() {
+  try {
+    const res = await fetch('/api/update/install');
+    const upd = await res.json();
+    if (state) state.update = upd;
+    renderUpdateBanner(upd);
+    toast('מוריד ומתקין עדכון... הלוח יתרענן אוטומטית');
+  } catch { toast('שגיאה בהפעלת העדכון'); }
+}
+
+function installUpdateFromTop() {
+  openSettings();
+  installUpdateNow();
+}
+
 function renderAll() {
   if (!state) return;
   const s = state.settings;
-  document.documentElement.classList.toggle('dark', !!s.darkMode);
-  if (s.accentColor) document.documentElement.style.setProperty('--accent', s.accentColor);
+  applyKitveiTheme(s);
+  renderUpdateBanner(state.update);
 
   document.getElementById('btnTyping').style.display = state.stats.hasTypingTutor ? '' : 'none';
   document.getElementById('subtitleInfo').textContent =
     `${(state.stats.totalBooksInCatalog || 0).toLocaleString()} ספרים במאגר · ${state.city.name}`;
 
-  // Hero tiles
   const t = state.today;
   document.getElementById('heroDow').textContent = t.hebrewDayOfWeek || 'לוח עברי';
   document.getElementById('heroHebDate').textContent = t.hebrewDate || '—';
@@ -491,10 +677,8 @@ function renderAll() {
   const rambamItem = (state.dailyLearning || []).find(x => x.cycleKey === 'rambam-1');
   document.getElementById('heroRambamShort').textContent = rambamItem ? rambamItem.location : '';
 
-  document.getElementById('heroSyncMain').textContent =
-    `${state.stats.standaloneBooks} תוכנה · ${state.stats.wordBooks} וורד`;
-  document.getElementById('heroSyncSub').textContent =
-    `${state.stats.sharedBooks} משותפים · ${state.stats.wordDocs} מסמכי Word`;
+  document.getElementById('heroSyncMain').textContent = `${state.stats.standaloneBooks} תוכנה · ${state.stats.wordBooks} וורד`;
+  document.getElementById('heroSyncSub').textContent = `${state.stats.sharedBooks} משותפים · ${state.stats.wordDocs} מסמכי Word`;
 
   renderRecentBooks();
   renderWordPanel();
@@ -510,143 +694,74 @@ function renderRecentBooks() {
   else if (bookFilter === 'app') items = items.filter(x => x.hasApp);
   else if (bookFilter === 'word') items = items.filter(x => x.hasWord);
   else if (bookFilter === 'pinned') items = items.filter(x => x.pinned);
-
-  if (!items.length) {
-    list.innerHTML = '<div class="empty">לא נמצאו ספרים אחרונים בסינון זה.</div>';
-    return;
-  }
-
+  if (!items.length) { list.innerHTML = '<div class="empty">לא נמצאו ספרים אחרונים בסינון זה.</div>'; return; }
   list.innerHTML = items.map(b => {
     const cls = b.hasApp && b.hasWord ? 'badge-both' : (b.hasWord ? 'badge-word' : 'badge-app');
     const pin = b.pinned ? '📌 ' : '';
     const lineMeta = b.lineIndex > 0 ? `שורה ${b.lineIndex}` : (b.categoryPath || b.localFileName || b.route);
-    return `
-      <div class="row-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)})'>
-        <div class="row-main">
-          <div class="row-title">${pin}${escapeHtml(b.title)}</div>
-          <div class="row-meta">${escapeHtml(lineMeta || 'כתבי הקודש')}</div>
-        </div>
-        <span class="badge ${cls}">${escapeHtml(b.sourceBadge)}</span>
-      </div>`;
+    return `<div class="row-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)})'>
+      <div class="row-main"><div class="row-title">${pin}${escapeHtml(b.title)}</div><div class="row-meta">${escapeHtml(lineMeta || 'כתבי הקודש')}</div></div>
+      <span class="badge ${cls}">${escapeHtml(b.sourceBadge)}</span></div>`;
   }).join('');
 }
 
 function renderWordPanel() {
   const w = state.word;
-  const badge = document.getElementById('vstoStatusBadge');
-  badge.textContent = w.hasVstoAddin ? 'תוסף VSTO מחובר' : (w.installed ? 'Word מותקן' : 'לא זוהה Word');
-
+  document.getElementById('vstoStatusBadge').textContent = w.hasVstoAddin ? 'תוסף VSTO מחובר' : (w.installed ? 'Word מותקן' : 'לא זוהה Word');
   document.getElementById('ribbonTools').innerHTML = (w.ribbonTools || []).map(t =>
     `<span class="ribbon-chip ${t.visible ? '' : 'off'}" title="${escapeHtml(t.description)}">${escapeHtml(t.hebrewTitle)}</span>`
   ).join('');
-
   const docs = w.recentDocs || [];
   const list = document.getElementById('wordDocsList');
-  if (!docs.length) {
-    list.innerHTML = '<div class="empty">אין מסמכי Word אחרונים ב־MRU.</div>';
-    return;
-  }
-  list.innerHTML = docs.map(d => `
-    <div class="row-item" onclick='openTarget(${JSON.stringify(d.filePath)}, ${JSON.stringify(d.fileName)})'>
-      <div class="row-main">
-        <div class="row-title">${d.pinned ? '📌 ' : ''}${escapeHtml(d.fileName)}</div>
-        <div class="row-meta">${escapeHtml(d.directoryName)}${d.lastAccessedText ? ' · ' + escapeHtml(d.lastAccessedText) : ''}</div>
-      </div>
-      <span class="badge ${d.existsOnDisk ? 'badge-word' : 'badge-warn'}">${d.existsOnDisk ? 'Word' : 'לא בדיסק'}</span>
-    </div>`).join('');
+  if (!docs.length) { list.innerHTML = '<div class="empty">אין מסמכי Word אחרונים ב־MRU.</div>'; return; }
+  list.innerHTML = docs.map(d => `<div class="row-item" onclick='openTarget(${JSON.stringify(d.filePath)}, ${JSON.stringify(d.fileName)})'>
+    <div class="row-main"><div class="row-title">${d.pinned ? '📌 ' : ''}${escapeHtml(d.fileName)}</div>
+    <div class="row-meta">${escapeHtml(d.directoryName)}${d.lastAccessedText ? ' · ' + escapeHtml(d.lastAccessedText) : ''}</div></div>
+    <span class="badge ${d.existsOnDisk ? 'badge-word' : 'badge-warn'}">${d.existsOnDisk ? 'Word' : 'לא בדיסק'}</span></div>`).join('');
 }
 
 function renderDailyLearning() {
   const items = state.dailyLearning || [];
-  const hasAnyLog = items.some(x => x.timesLearned > 0);
-  document.getElementById('dlLogHint').textContent = hasAnyLog ? 'מסונכרן עם יומן לימוד יומי' : '';
+  document.getElementById('dlLogHint').textContent = items.some(x => x.timesLearned > 0) ? 'מסונכרן עם יומן לימוד יומי' : '';
   document.getElementById('dailyLearningGrid').innerHTML = items.map(item => `
     <div class="learn-card" onclick='openTarget(${JSON.stringify(item.deepLink)}, ${JSON.stringify(item.label + ": " + item.location)})'>
-      <div class="learn-label">
-        <span>${escapeHtml(item.label)}</span>
-        ${item.timesLearned > 0 ? `<span class="badge badge-ok">✓ ×${item.timesLearned}</span>` : ''}
-      </div>
+      <div class="learn-label"><span>${escapeHtml(item.label)}</span>${item.timesLearned > 0 ? '<span style="color:var(--status-success);font-weight:700">✓ נלמד</span>' : ''}</div>
       <div class="learn-loc">${escapeHtml(item.location)}</div>
     </div>`).join('');
 }
 
 function renderZmanim() {
-  const t = state.today;
-  const sb = document.getElementById('shabbatBanner');
-  if (t.candleLighting || t.havdalah) {
-    sb.style.display = 'flex';
-    const parts = [];
-    if (t.candleLighting) parts.push(`🕯️ הדלקת נרות: <b>${t.candleLighting}</b>`);
-    if (t.havdalah) parts.push(`✨ צאת שבת / חג: <b>${t.havdalah}</b>`);
-    sb.innerHTML = `<div class="row-main" style="font-size:13px">${parts.join(' &nbsp;·&nbsp; ')}</div>`;
-  } else {
-    sb.style.display = 'none';
-  }
-
-  document.getElementById('zmanimList').innerHTML = (state.zmanim || []).map(z => `
-    <div class="zman-row ${z.isNext ? 'next' : (z.passed ? 'passed' : '')}">
-      <span>${escapeHtml(z.title)}</span>
-      <span class="zman-time">${escapeHtml(z.timeText)}</span>
-    </div>`).join('');
+  document.getElementById('zmanimList').innerHTML = (state.zmanim || []).map(z =>
+    `<div class="zman-row ${z.passed ? 'passed' : ''} ${z.isNext ? 'next' : ''}"><span>${escapeHtml(z.title)}</span><span class="zman-time">${escapeHtml(z.timeText)}</span></div>`
+  ).join('');
 }
 
 function renderBottomPanel() {
-  const box = document.getElementById('bottomContent');
+  const box = document.getElementById('bottomPanelList');
   if (bottomTab === 'bookmarks') {
-    const bms = state.annotations?.bookmarks || [];
-    const notes = state.annotations?.notes || [];
     const all = [
-      ...bms.map(b => ({ ...b, kindLabel: 'סימניה' })),
-      ...notes.map(n => ({ ...n, kindLabel: 'הערה' })),
-    ];
-    if (!all.length) {
-      box.innerHTML = '<div class="empty">אין עדיין סימניות או הערות שמורות ב־user_settings.db.</div>';
-      return;
-    }
-    box.innerHTML = all.map(a => `
-      <div class="row-item" onclick='openTarget(${JSON.stringify(a.deepLink)}, ${JSON.stringify(a.bookTitle)})'>
-        <div class="row-main">
-          <div class="row-title">${escapeHtml(a.bookTitle)} · ${escapeHtml(a.titleOrQuote)}</div>
-          ${a.noteText ? `<div class="row-meta">${escapeHtml(a.noteText)}</div>` : ''}
-        </div>
-        <span class="badge badge-app">${a.kindLabel}</span>
-      </div>`).join('');
+      ...(state.annotations?.bookmarks || []).map(x => ({ ...x, kindLabel: 'סימניה' })),
+      ...(state.annotations?.notes || []).map(x => ({ ...x, kindLabel: 'הערה' }))
+    ].sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
+    box.innerHTML = all.length ? all.map(a => `<div class="row-item" onclick='openTarget(${JSON.stringify(a.deepLink)}, ${JSON.stringify(a.bookTitle)})'>
+      <div class="row-main"><div class="row-title">${escapeHtml(a.bookTitle)} · ${escapeHtml(a.titleOrQuote)}</div>${a.noteText ? `<div class="row-meta">${escapeHtml(a.noteText)}</div>` : ''}</div>
+      <span class="badge badge-app">${a.kindLabel}</span></div>`).join('') : '<div class="empty">אין סימניות או הערות שמורות עדיין.</div>';
   } else if (bottomTab === 'tabs') {
     const tabs = state.openTabs || [];
-    box.innerHTML = tabs.length ? tabs.map(t => `
-      <div class="row-item" onclick='openTarget(${JSON.stringify(t.deepLink)}, ${JSON.stringify(t.title)})'>
-        <div class="row-main"><div class="row-title">${escapeHtml(t.title)}</div></div>
-        <span class="badge badge-app">${escapeHtml(t.sourceBadge)}</span>
-      </div>`).join('') : '<div class="empty">אין טאבים פתוחים שמורים כרגע.</div>';
+    box.innerHTML = tabs.length ? tabs.map(t => `<div class="row-item" onclick='openTarget(${JSON.stringify(t.deepLink)}, ${JSON.stringify(t.title)})'>
+      <div class="row-main"><div class="row-title">${escapeHtml(t.title)}</div></div><span class="badge badge-app">${escapeHtml(t.sourceBadge)}</span></div>`).join('') : '<div class="empty">אין טאבים פתוחים שמורים כרגע.</div>';
   } else if (bottomTab === 'hb') {
     const hb = state.hbHistory || [];
-    box.innerHTML = hb.length ? hb.map(h => `
-      <div class="row-item" onclick='openTarget(${JSON.stringify(h.filePath || (h.id ? "https://www.hebrewbooks.org/" + h.id : "kitveihakodeshapp://book/" + encodeURIComponent(h.title || "")))}, ${JSON.stringify(h.title)})'>
-        <div class="row-main">
-          <div class="row-title">${escapeHtml(h.title)}</div>
-          <div class="row-meta">${escapeHtml(h.author || '')} ${escapeHtml(h.id ? '#' + h.id : '')}</div>
-        </div>
-        <span class="badge badge-app">${escapeHtml(h.sourceBadge)}</span>
-      </div>`).join('') : '<div class="empty">אין היסטוריית HebrewBooks עדיין.</div>';
+    box.innerHTML = hb.length ? hb.map(h => `<div class="row-item" onclick='openTarget(${JSON.stringify(h.filePath || (h.id ? "https://www.hebrewbooks.org/" + h.id : "kitveihakodeshapp://book/" + encodeURIComponent(h.title || "")))}, ${JSON.stringify(h.title)})'>
+      <div class="row-main"><div class="row-title">${escapeHtml(h.title)}</div><div class="row-meta">${escapeHtml(h.author || '')} ${escapeHtml(h.id ? '#' + h.id : '')}</div></div><span class="badge badge-app">${escapeHtml(h.sourceBadge)}</span></div>`).join('') : '<div class="empty">אין היסטוריית HebrewBooks עדיין.</div>';
   } else if (bottomTab === 'searches') {
     const sr = state.recentSearches || [];
-    box.innerHTML = sr.length ? sr.map(s => `
-      <div class="row-item" onclick='document.getElementById("bookSearch").value=${JSON.stringify(s.query)};triggerSearch(${JSON.stringify(s.query)})'>
-        <div class="row-main">
-          <div class="row-title">${escapeHtml(s.query)}</div>
-          <div class="row-meta">${s.kind === 'fts' ? 'חיפוש טקסט מלא' : 'חיפוש בתוך ספר'}</div>
-        </div>
-        <span class="badge badge-app">${escapeHtml(s.sourceBadge)}</span>
-      </div>`).join('') : '<div class="empty">אין חיפושים אחרונים.</div>';
+    box.innerHTML = sr.length ? sr.map(s => `<div class="row-item" onclick='document.getElementById("bookSearch").value=${JSON.stringify(s.query)};triggerSearch(${JSON.stringify(s.query)})'>
+      <div class="row-main"><div class="row-title">${escapeHtml(s.query)}</div><div class="row-meta">${s.kind === 'fts' ? 'חיפוש טקסט מלא' : 'חיפוש בתוך ספר'}</div></div><span class="badge badge-app">${escapeHtml(s.sourceBadge)}</span></div>`).join('') : '<div class="empty">אין חיפושים אחרונים.</div>';
   } else if (bottomTab === 'diag') {
-    box.innerHTML = (state.diagnostics || []).map(d => `
-      <div class="row-item">
-        <div class="row-main">
-          <div class="row-title">${escapeHtml(d.hebrewLabel)}</div>
-          <div class="row-meta">${escapeHtml(d.details || '')}${d.path ? ' · ' + escapeHtml(d.path) : ''}</div>
-        </div>
-        <span class="badge ${d.health === 'Ok' ? 'badge-ok' : 'badge-warn'}">${d.health === 'Ok' ? 'מחובר' : 'לא נמצא'}</span>
-      </div>`).join('');
+    box.innerHTML = (state.diagnostics || []).map(d => `<div class="row-item"><div class="row-main"><div class="row-title">${escapeHtml(d.hebrewLabel)}</div>
+      <div class="row-meta">${escapeHtml(d.details || '')}${d.path ? ' · ' + escapeHtml(d.path) : ''}</div></div>
+      <span class="badge ${d.health === 'Ok' ? 'badge-ok' : 'badge-warn'}">${d.health === 'Ok' ? 'מחובר' : 'לא נמצא'}</span></div>`).join('');
   }
 }
 
@@ -657,7 +772,6 @@ function shiftDate(delta) {
   document.getElementById('btnTodayDate').classList.remove('active');
   loadDashboard();
 }
-
 function resetDate() {
   currentDateIso = null;
   document.getElementById('btnTodayDate').classList.add('active');
@@ -668,12 +782,10 @@ function openSettings() {
   if (!state) return;
   const sel = document.getElementById('selCity');
   sel.innerHTML = '<option value="__auto__">אוטומטי (לפי כתבי הקודש)</option>' +
-    (state.cities || []).map(g =>
-      `<optgroup label="${escapeHtml(g.country)}">` +
-      g.names.map(n => `<option value="${escapeHtml(n)}" ${n === state.settings.cityName ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') +
-      '</optgroup>'
-    ).join('');
+    (state.cities || []).map(g => `<optgroup label="${escapeHtml(g.country)}">` +
+      g.names.map(n => `<option value="${escapeHtml(n)}" ${n === state.settings.cityName ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') + '</optgroup>').join('');
   document.getElementById('selTheme').value = state.settings.theme || 'FollowBoard';
+  document.getElementById('selThemePreset').value = state.settings.themePreset || '__auto__';
   document.getElementById('chk12h').checked = !!state.settings.twelveHourClock;
   document.getElementById('chkSyncApp').checked = !!state.settings.syncStandaloneBooks;
   document.getElementById('chkSyncWordBooks').checked = !!state.settings.syncWordKitveiBooks;
@@ -682,20 +794,19 @@ function openSettings() {
   if (diagEl) {
     diagEl.innerHTML = (state.diagnostics || []).map(d => {
       const ok = d.health === "Ok";
-      return `<div style="padding:5px 8px;border-radius:8px;background:var(--chip-bg);display:flex;justify-content:space-between;gap:8px"><span>${ok ? "✓" : "✕"} <b>${escapeHtml(d.hebrewLabel)}</b></span><span style="color:var(--fg-muted)">${escapeHtml(d.details || "")}</span></div>`;
+      return `<div style="padding:5px 8px;border-radius:7px;background:var(--item-bg);display:flex;justify-content:space-between;gap:8px"><span>${ok ? "✓" : "✕"} <b>${escapeHtml(d.hebrewLabel)}</b></span><span style="color:var(--text-secondary)">${escapeHtml(d.details || "")}</span></div>`;
     }).join("");
   }
+  renderUpdateBanner(state.update);
   document.getElementById('settingsModal').classList.add('open');
 }
-
-function closeSettings() {
-  document.getElementById('settingsModal').classList.remove('open');
-}
+function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
 async function saveSettings() {
   const qs = new URLSearchParams({
     city: document.getElementById('selCity').value,
     theme: document.getElementById('selTheme').value,
+    themePreset: document.getElementById('selThemePreset').value,
     twelveHour: String(document.getElementById('chk12h').checked),
     syncStandalone: String(document.getElementById('chkSyncApp').checked),
     syncWordBooks: String(document.getElementById('chkSyncWordBooks').checked),
@@ -708,23 +819,16 @@ async function saveSettings() {
 }
 
 async function triggerSearch(q) {
+  const wrap = document.getElementById('searchWrap');
   const box = document.getElementById('searchResults');
-  if (!q || q.trim().length < 2) {
-    box.classList.remove('open');
-    return;
-  }
+  if (!q || q.trim().length < 2) { wrap.classList.remove('open'); return; }
   const res = await fetch('/api/search?q=' + encodeURIComponent(q.trim()));
   const data = await res.json();
   const items = data.items || [];
-  box.innerHTML = items.length ? items.map(b => `
-    <div class="search-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)});document.getElementById("searchResults").classList.remove("open")'>
-      <div style="min-width:0">
-        <div style="font-weight:700;font-size:13.5px">${escapeHtml(b.title)}</div>
-        <div style="font-size:11.5px;color:var(--fg-muted)">${escapeHtml(b.categoryPath || '')}</div>
-      </div>
-      <span class="badge badge-app">${escapeHtml(b.sourceTag)}</span>
-    </div>`).join('') : '<div class="empty">לא נמצאו ספרים מתאימים.</div>';
-  box.classList.add('open');
+  box.innerHTML = items.length ? items.map(b => `<div class="search-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)});document.getElementById("searchWrap").classList.remove("open")'>
+    <div style="min-width:0"><div style="font-weight:700;font-size:13px">${escapeHtml(b.title)}</div><div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(b.categoryPath || '')}</div></div>
+    <span class="badge badge-app">${escapeHtml(b.sourceTag)}</span></div>`).join('') : '<div class="empty">לא נמצאו ספרים מתאימים.</div>';
+  wrap.classList.add('open');
 }
 
 document.getElementById('bookSearch').addEventListener('input', e => {
@@ -732,20 +836,15 @@ document.getElementById('bookSearch').addEventListener('input', e => {
   const val = e.target.value;
   searchTimer = setTimeout(() => triggerSearch(val), 180);
 });
-document.addEventListener('click', e => {
-  if (!e.target.closest('.search-wrap'))
-    document.getElementById('searchResults').classList.remove('open');
-});
+document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) document.getElementById('searchWrap').classList.remove('open'); });
 document.getElementById('bookFilters').addEventListener('click', e => {
-  const btn = e.target.closest('[data-filter]');
-  if (!btn) return;
+  const btn = e.target.closest('[data-filter]'); if (!btn) return;
   bookFilter = btn.dataset.filter;
   document.querySelectorAll('#bookFilters .pill').forEach(p => p.classList.toggle('active', p === btn));
   renderRecentBooks();
 });
 document.getElementById('bottomTabs').addEventListener('click', e => {
-  const btn = e.target.closest('[data-tab]');
-  if (!btn) return;
+  const btn = e.target.closest('[data-tab]'); if (!btn) return;
   bottomTab = btn.dataset.tab;
   document.querySelectorAll('#bottomTabs .pill').forEach(p => p.classList.toggle('active', p === btn));
   renderBottomPanel();

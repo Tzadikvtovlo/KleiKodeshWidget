@@ -22,6 +22,7 @@ public sealed class WidgetAppSettings
     public string? DailyLearningFolderOverride { get; set; }
     public LinkOpenMode LinkMode { get; set; } = LinkOpenMode.ProviderLaunch;
     public ThemeMode Theme { get; set; } = ThemeMode.FollowBoard;
+    public string? ThemePresetOverride { get; set; }
     public string? AccentColor { get; set; }
     public string? CityOverride { get; set; }
     public List<string>? ZmanimOverride { get; set; }

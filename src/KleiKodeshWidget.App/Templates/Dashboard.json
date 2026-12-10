@@ -9,18 +9,100 @@
       "columns": [
         {
           "type": "Column",
-          "width": "stretch",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${hebrewDate}", "weight": "Bolder", "size": "Medium" },
-            { "type": "TextBlock", "text": "${parasha} · דף יומי: ${dafBavli}", "size": "Small", "isSubtle": true, "spacing": "None" }
+            {
+              "type": "Image",
+              "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
+              "width": "22px",
+              "height": "22px",
+              "altText": "כלי קודש"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${hebrewDate}",
+              "weight": "Bolder",
+              "size": "Medium"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${parasha} · דף יומי: ${dafBavli}",
+              "size": "Small",
+              "isSubtle": true,
+              "spacing": "None"
+            }
           ]
         },
         {
           "type": "Column",
           "width": "auto",
+          "verticalContentAlignment": "Center",
           "items": [
-            { "type": "TextBlock", "text": "${nextZmanTitle}", "size": "Small", "isSubtle": true, "horizontalAlignment": "Right" },
-            { "type": "TextBlock", "text": "${nextZmanTime}", "weight": "Bolder", "color": "Accent", "spacing": "None", "horizontalAlignment": "Right" }
+            {
+              "type": "TextBlock",
+              "text": "${nextZmanTitle}",
+              "size": "Small",
+              "isSubtle": true,
+              "horizontalAlignment": "Right"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${nextZmanTime}",
+              "weight": "Bolder",
+              "color": "Accent",
+              "spacing": "None",
+              "horizontalAlignment": "Right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${hasUpdate}",
+      "style": "accent",
+      "spacing": "Small",
+      "selectAction": {
+        "type": "Action.Execute",
+        "verb": "update"
+      },
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "עדכון זמין לכלי קודש (${latestVersion})",
+                  "weight": "Bolder",
+                  "size": "Small"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "לחץ לעדכון",
+                  "weight": "Bolder",
+                  "size": "Small",
+                  "color": "Accent"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -30,19 +112,53 @@
       "$when": "${hasBooks}",
       "spacing": "Small",
       "items": [
-        { "type": "TextBlock", "text": "לימוד אחרון (תוכנה + וורד)", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        {
+          "type": "TextBlock",
+          "text": "לימוד אחרון (תוכנה + וורד)",
+          "size": "Small",
+          "weight": "Bolder",
+          "color": "Accent"
+        },
         {
           "type": "Container",
           "$data": "${books}",
           "style": "emphasis",
           "spacing": "Small",
-          "selectAction": { "type": "Action.Execute", "verb": "open", "data": { "target": "${deepLink}" } },
+          "selectAction": {
+            "type": "Action.Execute",
+            "verb": "open",
+            "data": {
+              "target": "${deepLink}"
+            }
+          },
           "items": [
             {
               "type": "ColumnSet",
               "columns": [
-                { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "${pinned}${title}", "weight": "Bolder", "wrap": false }] },
-                { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "${sourceBadge}", "size": "Small", "isSubtle": true }] }
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${pinned}${title}",
+                      "weight": "Bolder",
+                      "wrap": false
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${sourceBadge}",
+                      "size": "Small",
+                      "isSubtle": true
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -51,8 +167,34 @@
     }
   ],
   "actions": [
-    { "type": "Action.Execute", "title": "כתבי הקודש", "verb": "open", "data": { "target": "kitveihakodeshapp://open" } },
-    { "type": "Action.Execute", "title": "Word", "verb": "open", "data": { "target": "word" } },
-    { "type": "Action.Execute", "title": "הגדרות", "verb": "settings" }
+    {
+      "type": "Action.Execute",
+      "title": "כתבי הקודש",
+      "verb": "open",
+      "data": {
+        "target": "kitveihakodeshapp://open"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Word",
+      "verb": "open",
+      "data": {
+        "target": "word"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "הקלדה עיוורת",
+      "verb": "open",
+      "data": {
+        "target": "typing"
+      }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "הגדרות",
+      "verb": "settings"
+    }
   ]
 }
