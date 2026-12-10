@@ -133,8 +133,10 @@ jobs:
             "/DMsixPath=$((Resolve-Path "artifacts/$msixName").Path)" `
             "/DMsixName=$msixName" `
             "/DCerPath=$((Resolve-Path 'artifacts/KleiKodeshDev.cer').Path)" `
+            "/DCertScript=$((Resolve-Path 'packaging/install-cert.ps1').Path)" `
             "/DPolicyScript=$((Resolve-Path 'packaging/patch-policy.ps1').Path)" `
             "/DRuntimeScript=$((Resolve-Path 'packaging/install-runtime.ps1').Path)" `
+            "/DAppScript=$((Resolve-Path 'packaging/install-app.ps1').Path)" `
             "/DIconPath=$((Resolve-Path 'src/KleiKodeshWidget.App/Assets/app.ico').Path)" `
             "/DOutputDir=$((Resolve-Path 'artifacts').Path)"
           if ($LASTEXITCODE) { throw 'Inno Setup compilation failed' }
