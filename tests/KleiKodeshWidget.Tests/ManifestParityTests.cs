@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Xml.Linq;
 using KleiKodeshWidget.App.Provider;
+using KleiKodeshWidget.App.Services;
 using Xunit;
 
 namespace KleiKodeshWidget.Tests;
@@ -46,6 +47,28 @@ public sealed class ManifestParityTests
             Assert.True(File.Exists(tplPath), $"Missing template {tplPath}");
             using var parsed = JsonDocument.Parse(File.ReadAllText(tplPath));
             Assert.Equal("AdaptiveCard", parsed.RootElement.GetProperty("type").GetString());
+        }
+    }
+
+    [Fact]
+    public void UpdateService_Parses_And_Compares_Sequential_SemVer_Cleanly()
+    {
+        Assert.Equal("1.0.0", UpdateService.NormalizeVersionTag("v1.0.0"));
+        Assert.Equal("1.0.0", UpdateService.NormalizeVersionTag("1.0.0.0"));
+        Assert.Equal("1.2.10", UpdateService.NormalizeVersionTag("v1.2.10.0"));
+
+        Assert.True(UpdateService.IsNewerVersion("1.0.1", "1.0.0"));
+        Assert.True(UpdateService.IsNewerVersion("1.0.10", "1.0.2"));
+        Assert.True(UpdateService.IsNewerVersion("1.1.0", "1.0.9"));
+        Assert.True(UpdateService.IsNewerVersion("2.0.0", "1.9.9"));
+        Assert.False(UpdateService.IsNewerVersion("1.0.0", "1.0.0"));
+        Assert.False(UpdateService.IsNewerVersion("1.0.1", "1.0.2"));
+
+        var versionFile = Path.Combine(FindRepoRoot(), "VERSION");
+        if (File.Exists(versionFile))
+        {
+            var raw = File.ReadAllText(versionFile).Trim();
+            Assert.Matches(@"^\d+\.\d+\.\d+$", raw);
         }
     }
 }
