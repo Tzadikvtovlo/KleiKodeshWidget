@@ -23,13 +23,13 @@
     --control-bg: color-mix(in srgb, var(--text-primary) 5%, transparent);
     --control-bg-hover: color-mix(in srgb, var(--text-primary) 10%, transparent);
     --item-bg: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
-    --status-success: #10b981;
+    --badge-muted-bg: var(--control-bg);
     --status-warning: #d98200;
     --status-danger: #e53e3e;
     --word-color: #185ABD;
     --word-bg: rgba(24, 90, 189, 0.11);
-    --both-color: #0f766e;
-    --both-bg: rgba(15, 118, 110, 0.12);
+    --both-color: var(--accent-color);
+    --both-bg: var(--accent-bg);
     --header-font: 'Heebo', 'Segoe UI Variable', 'Segoe UI', Tahoma, sans-serif;
     --radius: 10px;
   }
@@ -49,13 +49,13 @@
     --control-bg: color-mix(in srgb, var(--text-primary) 8%, transparent);
     --control-bg-hover: color-mix(in srgb, var(--text-primary) 14%, transparent);
     --item-bg: color-mix(in srgb, var(--text-primary) 5.5%, transparent);
-    --status-success: #34d399;
+    --badge-muted-bg: var(--control-bg);
     --status-warning: #f0a500;
     --status-danger: #f26d6d;
     --word-color: #60cdff;
     --word-bg: rgba(96, 205, 255, 0.14);
-    --both-color: #5eead4;
-    --both-bg: rgba(94, 234, 212, 0.14);
+    --both-color: var(--accent-color);
+    --both-bg: var(--accent-bg);
   }
   * { box-sizing: border-box; scrollbar-color: color-mix(in srgb, var(--text-secondary) 30%, transparent) transparent; scrollbar-width: thin; }
   body {
@@ -79,13 +79,19 @@
   .brand-icon { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .brand-svg { width: 34px; height: 34px; display: block; }
   .ico-svg { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+  .ico-accent { color: var(--accent-color); }
+  .ico-inline { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
   .brand-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
   .brand-sub { font-size: 11.5px; color: var(--text-secondary); }
 
   /* Kitvei TopSearchBar Pill + Merged Dropdown */
   .search-wrap { position: relative; flex: 1 1 280px; min-width: 220px; }
+  .search-icon { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--text-secondary); pointer-events: none; opacity: 0.72; }
+  .search-clear { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; display: none; align-items: center; justify-content: center; border-radius: 50%; padding: 0; }
+  .search-clear:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .search-input::-webkit-search-cancel-button { display: none; }
   .search-input {
-    width: 100%; height: 32px; padding: 0 14px; border-radius: 999px;
+    width: 100%; height: 32px; padding: 0 32px 0 30px; border-radius: 999px;
     border: 1px solid transparent; background: var(--hover-bg);
     font-size: 13px; color: var(--text-primary); outline: none;
     transition: background 120ms, border-color 120ms;
@@ -176,8 +182,8 @@
   .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
   .badge-app { background: var(--accent-bg); color: var(--accent-color); }
   .badge-word { background: var(--word-bg); color: var(--word-color); }
-  .badge-both { background: var(--both-bg); color: var(--both-color); }
-  .badge-ok { background: color-mix(in srgb, var(--status-success) 14%, transparent); color: var(--status-success); }
+  .badge-both { background: var(--accent-bg); color: var(--accent-color); border: 1px solid var(--accent-border); }
+  .badge-ok { background: var(--accent-bg); color: var(--accent-color); }
   .badge-warn { background: color-mix(in srgb, var(--status-warning) 16%, transparent); color: var(--status-warning); }
   .badge-danger { background: color-mix(in srgb, var(--status-danger) 16%, transparent); color: var(--status-danger); }
 
@@ -270,7 +276,9 @@
     </div>
 
     <div class="search-wrap" id="searchWrap">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.73 14.436a6.5 6.5 0 1 1 .707-.707l3.416 3.418a.5.5 0 0 1-.637.764l-.07-.057zm-.71-.71q.385-.32.707-.706a5.5 5.5 0 1 0-.707.707"/></svg>
       <input id="bookSearch" class="search-input" type="search" placeholder="חיפוש מהיר בספריית כתבי הקודש (משנה ברורה, רמב״ם, שבת)..." autocomplete="off" />
+      <button type="button" class="search-clear" id="btnClearSearch" title="נקה" onclick="clearSearchBox()"><svg class="ico-svg" style="width:14px;height:14px" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="m4.089 4.216l.057-.07a.5.5 0 0 1 .638-.057l.07.057L10 9.293l5.146-5.147a.5.5 0 0 1 .638-.057l.07.057a.5.5 0 0 1 .057.638l-.057.07L10.707 10l5.147 5.146a.5.5 0 0 1 .057.638l-.057.07a.5.5 0 0 1-.638.057l-.07-.057L10 10.707l-5.146 5.147a.5.5 0 0 1-.638.057l-.07-.057a.5.5 0 0 1-.057-.638l.057-.07L9.293 10L4.146 4.854a.5.5 0 0 1-.057-.638l.057-.07z"/></svg></button>
       <div id="searchResults" class="search-results"></div>
     </div>
 
@@ -283,11 +291,11 @@
   <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
 </svg>
 <span>פתח כתבי הקודש</span></button>
-      <button class="btn" onclick="appCmd('word')"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#185ABD"/><path d="M6.8 8h2l1.3 5.2L11.5 8h1.8l1.4 5.2L16 8h2l-2.3 8h-1.8l-1.4-5.1L11.1 16H9.3L6.8 8Z" fill="#fff"/></svg><span>Word</span></button>
-      <button class="btn" id="btnTyping" style="display:none" onclick="appCmd('typing')"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h2m2 0h2m2 0h4M6 13.5h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>הקלדה עיוורת</span></button>
-      <button class="btn btn-update" id="btnUpdateTop" style="display:none" onclick="installUpdateFromTop()"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="btnUpdateTopText">עדכון זמין</span></button>
-      <button class="btn" onclick="openSettings()" title="הגדרות ועדכונים"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6"/></svg><span>הגדרות</span></button>
-      <button class="btn" onclick="loadDashboard()" title="רענן"><svg class="ico-svg" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 1 0-2.3 5.65M20 4v7h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>רענן</span></button>
+      <button class="btn" onclick="appCmd('word')"><svg class="ico-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="url(#wc1)" d="m10 2l2 4l4 2v8.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16.5v-13A1.5 1.5 0 0 1 5.5 2z"/><path fill="url(#wc2)" fill-opacity=".5" d="m10 2l2 4l4 2v8.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16.5v-13A1.5 1.5 0 0 1 5.5 2z"/><path fill="url(#wc3)" d="M10.01 6.5V2l6 6h-4.5a1.5 1.5 0 0 1-1.5-1.5"/><path fill="url(#wc4)" fill-opacity=".9" d="M6.5 10a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1z"/><defs><linearGradient id="wc1" x1="12.4" x2="13.782" y1="2" y2="15.479" gradientUnits="userSpaceOnUse"><stop stop-color="#6ce0ff"/><stop offset="1" stop-color="#4894fe"/></linearGradient><linearGradient id="wc3" x1="13" x2="11.5" y1="4.5" y2="7" gradientUnits="userSpaceOnUse"><stop stop-color="#9ff0f9"/><stop offset="1" stop-color="#b3e0ff"/></linearGradient><linearGradient id="wc4" x1="14" x2="9.403" y1="17" y2="6.509" gradientUnits="userSpaceOnUse"><stop stop-color="#9deaff"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="wc2" cx="0" cy="0" r="1" gradientTransform="rotate(131.781 7.69 4.942)scale(9.75567 5.7303)" gradientUnits="userSpaceOnUse"><stop offset=".362" stop-color="#4a43cb"/><stop offset="1" stop-color="#4a43cb" stop-opacity="0"/></radialGradient></defs></svg><span>Word</span></button>
+      <button class="btn" id="btnTyping" style="display:none" onclick="appCmd('typing')"><svg class="ico-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="11" width="40" height="27" rx="5" fill="#7B3BEB"/><g fill="#DDD6FB"><rect x="9" y="16" width="4.8" height="4.8" rx="1.2"/><rect x="15.3" y="16" width="4.8" height="4.8" rx="1.2"/><rect x="21.6" y="16" width="4.8" height="4.8" rx="1.2"/><rect x="34.2" y="16" width="4.8" height="4.8" rx="1.2"/><rect x="9" y="22.6" width="4.8" height="4.8" rx="1.2"/><rect x="15.3" y="22.6" width="4.8" height="4.8" rx="1.2"/><rect x="21.6" y="22.6" width="4.8" height="4.8" rx="1.2"/><rect x="27.9" y="22.6" width="11.1" height="4.8" rx="1.2"/><rect x="15.3" y="29.2" width="17.4" height="4" rx="1.2"/></g><rect x="27.9" y="16" width="4.8" height="4.8" rx="1.2" fill="#5F58C0"/></svg><span>הקלדה עיוורת</span></button>
+      <button class="btn btn-update" id="btnUpdateTop" style="display:none" onclick="installUpdateFromTop()"><svg class="ico-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M15.5 17a.5.5 0 0 1 .09.992L15.5 18h-11a.5.5 0 0 1-.09-.992L4.5 17zM10 2.002a.5.5 0 0 1 .492.41l.008.09l-.004 11.794l3.645-3.648a.5.5 0 0 1 .638-.059l.07.058a.5.5 0 0 1 .058.638l-.058.07l-4.492 4.5a.5.5 0 0 1-.255.136l-.106.01a.5.5 0 0 1-.395-.195l-4.457-4.451a.5.5 0 0 1 .637-.766l.07.058l3.645 3.641L9.5 2.502a.5.5 0 0 1 .5-.5"/></svg><span id="btnUpdateTopText">עדכון זמין</span></button>
+      <button class="btn" onclick="openSettings()" title="הגדרות ועדכונים"><svg class="ico-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M1.911 7.383a8.5 8.5 0 0 1 1.78-3.08a.5.5 0 0 1 .54-.135l1.918.686a1 1 0 0 0 1.32-.762l.366-2.006a.5.5 0 0 1 .388-.4a8.5 8.5 0 0 1 3.554 0a.5.5 0 0 1 .388.4l.366 2.006a1 1 0 0 0 1.32.762l1.919-.686a.5.5 0 0 1 .54.136a8.5 8.5 0 0 1 1.78 3.079a.5.5 0 0 1-.153.535l-1.555 1.32a1 1 0 0 0 0 1.524l1.555 1.32a.5.5 0 0 1 .152.535a8.5 8.5 0 0 1-1.78 3.08a.5.5 0 0 1-.54.135l-1.918-.686a1 1 0 0 0-1.32.762l-.366 2.007a.5.5 0 0 1-.388.399a8.5 8.5 0 0 1-3.554 0a.5.5 0 0 1-.388-.4l-.366-2.006a1 1 0 0 0-1.32-.762l-1.918.686a.5.5 0 0 1-.54-.136a8.5 8.5 0 0 1-1.78-3.079a.5.5 0 0 1 .152-.535l1.555-1.32a1 1 0 0 0 0-1.524l-1.555-1.32a.5.5 0 0 1-.152-.535m1.06-.006l1.294 1.098a2 2 0 0 1 0 3.05l-1.293 1.098c.292.782.713 1.51 1.244 2.152l1.596-.57q.155-.055.315-.085a2 2 0 0 1 2.326 1.609l.304 1.669a7.6 7.6 0 0 0 2.486 0l.304-1.67a1.998 1.998 0 0 1 2.641-1.524l1.596.571a7.5 7.5 0 0 0 1.245-2.152l-1.294-1.098a1.998 1.998 0 0 1 0-3.05l1.294-1.098a7.5 7.5 0 0 0-1.245-2.152l-1.596.57a2 2 0 0 1-2.64-1.524l-.305-1.669a7.6 7.6 0 0 0-2.486 0l-.304 1.669a2 2 0 0 1-2.64 1.525l-1.597-.571a7.5 7.5 0 0 0-1.244 2.152M7.502 10a2.5 2.5 0 1 1 5 0a2.5 2.5 0 0 1-5 0m1 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 0 0-3 0"/></svg><span>הגדרות</span></button>
+      <button class="btn" onclick="loadDashboard()" title="רענן"><svg class="ico-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M4 10a6 6 0 0 1 10.472-4H12.5a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.601a7 7 0 1 0 1.98 4.361a.5.5 0 1 0-.998.076Q16 9.766 16 10a6 6 0 0 1-12 0"/></svg><span>רענן</span></button>
     </div>
   </header>
 
@@ -317,68 +325,7 @@
   <section class="grid">
     <article class="card col-7">
       <div class="card-head">
-        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="48" height="48">
-  <!-- Kitvei Hakodesh logo as vectors (same shapes and colours as kitvei-logo.png),
-       so it stays sharp at icon sizes. -->
-  <path d="M400 165 C340 135 250 100 165 95 C125 95 100 125 100 160 L100 615 C185 625 270 655 350 692 C368 698 385 700 400 700 Z" fill="#DDD6FB"/>
-  <path d="M400 165 C460 135 550 100 635 95 C675 95 700 125 700 160 L700 615 C615 625 530 655 450 692 C432 698 415 700 400 700 Z" fill="#7B3BEB"/>
-  <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
-</svg>
-<div class="card-title">ספרים אחרונים · תוכנה ותוסף וורד</div></div>
-        <div class="pill-row" id="bookFilters">
-          <button class="pill active" data-filter="all">הכל</button>
-          <button class="pill" data-filter="both">משותף</button>
-          <button class="pill" data-filter="app">כתבי הקודש</button>
-          <button class="pill" data-filter="word">תוסף וורד</button>
-          <button class="pill" data-filter="pinned">נעוצים</button>
-        </div>
-      </div>
-      <div class="list" id="recentBooksList"></div>
-    </article>
-
-    <article class="card col-5">
-      <div class="card-head">
-        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="256" height="256">
-  <!-- Klei Kodesh logo: toolbox with a wrench and a quill, redrawn from the old 500px
-       KleiKodesh_Main.png. Box and wrench are exact shapes; the quill is smooth fitted curves
-       (slim feathered side, fuller plain side). -->
-  <defs>
-    <!-- Same gradient as the app sidebar icons: lighter top-left, darker bottom-right,
-         one gradient across box, handle and quill outline -->
-    <linearGradient id="kk" gradientUnits="userSpaceOnUse" x1="433" y1="415" x2="67" y2="61">
-      <stop offset="0" stop-color="#6E31F2"/>
-      <stop offset="1" stop-color="#947EFF"/>
-    </linearGradient>
-    <mask id="slots"><rect width="500" height="500" fill="#fff"/><path fill="#000" d="M60 231H91.5A6.5 6.5 0 0 1 91.5 244H60ZM440 231H394.5A6.5 6.5 0 0 0 394.5 244H440Z"/></mask>
-    <mask id="jaws"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/><g fill="#000"><g transform="translate(0 0) rotate(-2.2)"><rect x="-55.2" y="-19.4" width="46.3" height="38.9"/><circle cx="-8.9" r="19.5"/></g><g transform="translate(239.8 0) rotate(-2.1)"><rect x="8.9" y="-19.4" width="46.3" height="38.9"/><circle cx="8.9" r="19.5"/></g></g></mask>
-    <clipPath id="inBox"><rect x="75" y="123" width="350" height="284" rx="22"/></clipPath>
-    <clipPath id="edge"><path d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM100 380H215V470H100Z"/></clipPath>
-    <path id="quill" d="M157.8,426.9c24.7,-11.7 46.2,-55.2 60.5,-79c24.6,-41.2 52.1,-80 85,-115c12.7,-13.6 25.7,-28.7 41,-39.4c-8.7,16.6 -24.2,31 -35.8,45.6c-20.8,25.5 -40.1,52.1 -58.6,79l-20.6,30.5c-2.4,3.7 -7,9.7 -7.5,13.5c10,-9.7 18.1,-23.4 26,-34.7c23.8,-12.1 65.9,-31.6 78.8,-57.2l-26.9,2.7c29.8,-11.3 60.8,-37.4 74.6,-65.9l-26.5,1.5c10,-3.2 37.3,-30.9 45.1,-52.1c2.3,-6.3 5.6,-14.7 5,-20.6c-13.7,3.7 -35.4,14.3 -48.8,23.1c-42.8,27.7 -79.2,69 -102.8,114.1c-9.6,18.4 -13.1,39.4 -24.5,56.9l-43.4,61.3c-7.4,10.6 -15.9,24.2 -20.4,35.9z"/>
-  </defs>
-  <path fill="url(#kk)" mask="url(#slots)" d="M97 115H403A30 30 0 0 1 433 145V385A30 30 0 0 1 403 415H97A30 30 0 0 1 67 385V145A30 30 0 0 1 97 115ZM189 61H312A25 25 0 0 1 337 86V118H311V92A6 6 0 0 0 305 86H195A6 6 0 0 0 189 92V118H164V86A25 25 0 0 1 189 61Z"/>
-  <g clip-path="url(#inBox)"><g fill="#FFFFFF" transform="translate(141.2 192.9) rotate(44.5)" mask="url(#jaws)">
-    <circle r="45.2"/><circle cx="239.8" r="45.2"/><rect y="-21.9" width="239.8" height="43.9"/>
-  </g></g>
-  <use href="#quill" fill="none" stroke="url(#kk)" stroke-width="18" stroke-linejoin="round" clip-path="url(#edge)"/>
-  <use href="#quill" fill="#FFFFFF"/>
-</svg>
-<div class="card-title">וורד וכלי קודש (תוסף VSTO)</div></div>
-        <span class="badge badge-word" id="vstoStatusBadge">בודק...</span>
-      </div>
-      <div class="ribbon-grid" id="ribbonTools"></div>
-      <div class="list" id="wordDocsList" style="max-height:240px"></div>
-    </article>
-
-    <article class="card col-7">
-      <div class="card-head">
-        <div class="card-title-wrap"><svg class="ico-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="48" height="48">
-  <!-- Kitvei Hakodesh logo as vectors (same shapes and colours as kitvei-logo.png),
-       so it stays sharp at icon sizes. -->
-  <path d="M400 165 C340 135 250 100 165 95 C125 95 100 125 100 160 L100 615 C185 625 270 655 350 692 C368 698 385 700 400 700 Z" fill="#DDD6FB"/>
-  <path d="M400 165 C460 135 550 100 635 95 C675 95 700 125 700 160 L700 615 C615 625 530 655 450 692 C432 698 415 700 400 700 Z" fill="#7B3BEB"/>
-  <path d="M250 110 L350 140 L350 375 L300 335 L250 360 Z" fill="#5F58C0"/>
-</svg>
-<div class="card-title">שיעורים יומיים · פתיחה ישירה בכתבי הקודש</div></div>
+        <div class="card-title-wrap"><svg class="ico-svg ico-accent" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 11a1 1 0 1 0 0-2a1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0a1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2a1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0a1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2a1 1 0 0 0 0 2m4-5.5A2.5 2.5 0 0 0 14.5 3h-9A2.5 2.5 0 0 0 3 5.5v9A2.5 2.5 0 0 0 5.5 17h9a2.5 2.5 0 0 0 2.5-2.5zM4 7h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 14.5zm1.5-3h9A1.5 1.5 0 0 1 16 5.5V6H4v-.5A1.5 1.5 0 0 1 5.5 4"/></svg><div class="card-title">שיעורים יומיים · פתיחה ישירה בכתבי הקודש</div></div>
         <span class="tile-sub" id="dlLogHint"></span>
       </div>
       <div class="learn-grid" id="dailyLearningGrid"></div>
@@ -386,7 +333,7 @@
 
     <article class="card col-5">
       <div class="card-head">
-        <div class="card-title">זמני היום · <span id="zmanCityTitle">ירושלים</span></div>
+        <div class="card-title-wrap"><svg class="ico-svg ico-accent" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 1 0 16a8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14a7 7 0 0 0 0-14m-.5 2a.5.5 0 0 1 .492.41L10 5.5V10h2.5a.5.5 0 0 1 .09.992L12.5 11h-3a.5.5 0 0 1-.492-.41L9 10.5v-5a.5.5 0 0 1 .5-.5"/></svg><div class="card-title">זמני היום · <span id="zmanCityTitle">ירושלים</span></div></div>
         <div class="pill-row">
           <button class="pill" onclick="shiftDate(-1)">אתמול</button>
           <button class="pill active" id="btnTodayDate" onclick="resetDate()">היום</button>
@@ -398,7 +345,7 @@
 
     <article class="card col-12">
       <div class="card-head">
-        <div class="card-title">סימניות, הערות, HebrewBooks וחיפושים מסונכרנים</div>
+        <div class="card-title-wrap"><svg class="ico-svg ico-accent" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M6.268 3A2 2 0 0 1 8 2h4.5A3.5 3.5 0 0 1 16 5.5v10a.5.5 0 0 1-.777.416L15 15.768V5.5A2.5 2.5 0 0 0 12.5 3zM6 4a2 2 0 0 0-2 2v11.5a.5.5 0 0 0 .777.416L9 15.101l4.223 2.815A.5.5 0 0 0 14 17.5V6a2 2 0 0 0-2-2zM5 6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v10.566l-3.723-2.482a.5.5 0 0 0-.554 0L5 16.566z"/></svg><div class="card-title">סימניות, הערות, HebrewBooks וחיפושים מסונכרנים</div></div>
         <div class="pill-row" id="bottomTabs">
           <button class="pill active" data-tab="bookmarks">סימניות והערות</button>
           <button class="pill" data-tab="tabs">לשוניות פתוחות</button>
@@ -440,7 +387,7 @@
   <use href="#quill" fill="#FFFFFF"/>
 </svg>
 <div class="card-title">הגדרות · כלי קודש ווידג׳טים</div></div>
-      <button class="btn" onclick="closeSettings()">סגור</button>
+      <button class="btn" onclick="closeSettings()"><svg class="ico-svg" style="width:14px;height:14px" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="m4.089 4.216l.057-.07a.5.5 0 0 1 .638-.057l.07.057L10 9.293l5.146-5.147a.5.5 0 0 1 .638-.057l.07.057a.5.5 0 0 1 .057.638l-.057.07L10.707 10l5.147 5.146a.5.5 0 0 1 .057.638l-.057.07a.5.5 0 0 1-.638.057l-.07-.057L10 10.707l-5.146 5.147a.5.5 0 0 1-.638.057l-.07-.057a.5.5 0 0 1-.057-.638l.057-.07L9.293 10L4.146 4.854a.5.5 0 0 1-.057-.638l.057-.07z"/></svg><span>סגור</span></button>
     </div>
     <div class="form-row"><span>עיר לזמני היום</span><select id="selCity" class="select-box"></select></div>
     <div class="form-row">
@@ -503,6 +450,16 @@ let currentDateIso = null;
 let searchTimer = null;
 let updatePollTimer = null;
 
+const SVG_PIN_16 = '<svg class="ico-inline" style="color:var(--accent-color);margin-left:4px" viewBox="0 0 16 16" fill="none"><path fill="currentColor" d="M10.059 2.445a1.5 1.5 0 0 0-2.386.354l-2.02 3.79l-2.811.937a.5.5 0 0 0-.196.828L4.793 10.5l-2.647 2.647L2 14l.854-.146L5.5 11.207l2.146 2.147a.5.5 0 0 0 .828-.196l.937-2.81l3.779-2.024a1.5 1.5 0 0 0 .354-2.38zm-1.504.824a.5.5 0 0 1 .796-.118l3.485 3.498a.5.5 0 0 1-.118.794L8.764 9.559a.5.5 0 0 0-.238.283l-.744 2.233l-3.856-3.856l2.232-.744a.5.5 0 0 0 .283-.24z"/></svg>';
+const SVG_OK_16 = '<svg class="ico-inline" style="color:var(--accent-color);margin-left:3px" viewBox="0 0 16 16" fill="none"><path fill="currentColor" d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.854 5.854a.5.5 0 0 0-.708-.708L7.25 9.043L5.854 7.646a.5.5 0 1 0-.708.708l1.75 1.75a.5.5 0 0 0 .708 0z"/></svg>';
+const SVG_NO_16 = '<svg class="ico-inline" style="color:var(--text-secondary);margin-left:3px" viewBox="0 0 16 16" fill="none"><path fill="currentColor" d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1M6.354 5.646a.5.5 0 1 0-.708.708L7.293 8L5.646 9.646a.5.5 0 0 0 .708.708L8 8.707l1.646 1.647a.5.5 0 0 0 .708-.708L8.707 8l1.647-1.646a.5.5 0 0 0-.708-.708L8 7.293z"/></svg>';
+function clearSearchBox() {
+  const el = document.getElementById("bookSearch");
+  if (el) { el.value = ""; el.focus(); }
+  const clr = document.getElementById("btnClearSearch");
+  if (clr) clr.style.display = "none";
+  document.getElementById("searchWrap")?.classList.remove("open");
+}
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -697,7 +654,7 @@ function renderRecentBooks() {
   if (!items.length) { list.innerHTML = '<div class="empty">לא נמצאו ספרים אחרונים בסינון זה.</div>'; return; }
   list.innerHTML = items.map(b => {
     const cls = b.hasApp && b.hasWord ? 'badge-both' : (b.hasWord ? 'badge-word' : 'badge-app');
-    const pin = b.pinned ? '📌 ' : '';
+    const pin = b.pinned ? SVG_PIN_16 : '';
     const lineMeta = b.lineIndex > 0 ? `שורה ${b.lineIndex}` : (b.categoryPath || b.localFileName || b.route);
     return `<div class="row-item" onclick='openTarget(${JSON.stringify(b.deepLink)}, ${JSON.stringify(b.title)})'>
       <div class="row-main"><div class="row-title">${pin}${escapeHtml(b.title)}</div><div class="row-meta">${escapeHtml(lineMeta || 'כתבי הקודש')}</div></div>
@@ -715,7 +672,7 @@ function renderWordPanel() {
   const list = document.getElementById('wordDocsList');
   if (!docs.length) { list.innerHTML = '<div class="empty">אין מסמכי Word אחרונים ב־MRU.</div>'; return; }
   list.innerHTML = docs.map(d => `<div class="row-item" onclick='openTarget(${JSON.stringify(d.filePath)}, ${JSON.stringify(d.fileName)})'>
-    <div class="row-main"><div class="row-title">${d.pinned ? '📌 ' : ''}${escapeHtml(d.fileName)}</div>
+    <div class="row-main"><div class="row-title">${d.pinned ? SVG_PIN_16 : ''}${escapeHtml(d.fileName)}</div>
     <div class="row-meta">${escapeHtml(d.directoryName)}${d.lastAccessedText ? ' · ' + escapeHtml(d.lastAccessedText) : ''}</div></div>
     <span class="badge ${d.existsOnDisk ? 'badge-word' : 'badge-warn'}">${d.existsOnDisk ? 'Word' : 'לא בדיסק'}</span></div>`).join('');
 }
@@ -725,7 +682,7 @@ function renderDailyLearning() {
   document.getElementById('dlLogHint').textContent = items.some(x => x.timesLearned > 0) ? 'מסונכרן עם יומן לימוד יומי' : '';
   document.getElementById('dailyLearningGrid').innerHTML = items.map(item => `
     <div class="learn-card" onclick='openTarget(${JSON.stringify(item.deepLink)}, ${JSON.stringify(item.label + ": " + item.location)})'>
-      <div class="learn-label"><span>${escapeHtml(item.label)}</span>${item.timesLearned > 0 ? '<span style="color:var(--status-success);font-weight:700">✓ נלמד</span>' : ''}</div>
+      <div class="learn-label"><span>${escapeHtml(item.label)}</span>${item.timesLearned > 0 ? '<span style="color:var(--accent-color);font-weight:600;display:inline-flex;align-items:center">${SVG_OK_16}נלמד</span>' : ''}</div>
       <div class="learn-loc">${escapeHtml(item.location)}</div>
     </div>`).join('');
 }
@@ -794,7 +751,7 @@ function openSettings() {
   if (diagEl) {
     diagEl.innerHTML = (state.diagnostics || []).map(d => {
       const ok = d.health === "Ok";
-      return `<div style="padding:5px 8px;border-radius:7px;background:var(--item-bg);display:flex;justify-content:space-between;gap:8px"><span>${ok ? "✓" : "✕"} <b>${escapeHtml(d.hebrewLabel)}</b></span><span style="color:var(--text-secondary)">${escapeHtml(d.details || "")}</span></div>`;
+      return `<div style="padding:5px 8px;border-radius:7px;background:var(--item-bg);display:flex;justify-content:space-between;gap:8px"><span style="display:inline-flex;align-items:center">${ok ? SVG_OK_16 : SVG_NO_16}<b>${escapeHtml(d.hebrewLabel)}</b></span><span style="color:var(--text-secondary)">${escapeHtml(d.details || "")}</span></div>`;
     }).join("");
   }
   renderUpdateBanner(state.update);
@@ -832,6 +789,7 @@ async function triggerSearch(q) {
 }
 
 document.getElementById('bookSearch').addEventListener('input', e => {
+  const clr = document.getElementById('btnClearSearch'); if (clr) clr.style.display = e.target.value ? 'inline-flex' : 'none';
   clearTimeout(searchTimer);
   const val = e.target.value;
   searchTimer = setTimeout(() => triggerSearch(val), 180);
