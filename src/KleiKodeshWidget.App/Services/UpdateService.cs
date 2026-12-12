@@ -183,10 +183,7 @@ public static class UpdateService
 
     private static async Task RunInstallAsync()
     {
-        var workDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "KleiKodeshWidget",
-            "update");
+        var workDir = Path.Combine(Path.GetTempPath(), "KleiKodeshWidgetUpdate");
         Directory.CreateDirectory(workDir);
         var lockPath = Path.Combine(workDir, "update.lock");
         FileStream? lockStream = null;
@@ -280,6 +277,10 @@ public static class UpdateService
                 $"$err = '{errFile.Replace("'", "''")}'",
                 "try {",
                 "    Start-Sleep -Milliseconds 400",
+                "    if (!(Test-Path $msix)) {",
+                "        $alt = Get-ChildItem "$env:LOCALAPPDATA\Packages\KleiKodesh.Widget*\LocalCache\Local" -Recurse -Filter 'KleiKodeshWidget-update.msix' -ErrorAction SilentlyContinue | Select-Object -First 1",
+                "        if ($alt) { $msix = $alt.FullName }",
+                "    }",
                 "    Get-Process -Name 'KleiKodeshWidget' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
                 "    Add-AppxPackage -Path $msix -ForceApplicationShutdown -ForceUpdateFromAnyVersion -ErrorAction Stop",
                 "    Get-Process -Name 'Widgets', 'WidgetBoard', 'WidgetService' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
@@ -292,9 +293,10 @@ public static class UpdateService
                 $"    schtasks.exe /delete /tn {ScheduledTaskName} /f 2>&1 | Out-Null",
                 "}",
             };
-            File.WriteAllText(ps1Path, string.Join("\r\n", scriptLines), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+            File.WriteAllText(ps1Path, string.Join("
+", scriptLines), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
 
-            var tr = $"conhost.exe --headless powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{ps1Path}\"";
+            var tr = $"conhost.exe --headless powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{ps1Path}"";
             bool created = RunSchtasks("/create", "/tn", ScheduledTaskName, "/sc", "once", "/st", "00:00", "/f", "/tr", tr);
             bool started = created && RunSchtasks("/run", "/tn", ScheduledTaskName);
             if (!started)
