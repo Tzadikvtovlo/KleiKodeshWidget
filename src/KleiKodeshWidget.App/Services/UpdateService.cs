@@ -396,7 +396,7 @@ public static class UpdateService
             var clean = NormalizeVersionTag(info.Split('+')[0]);
             if (!string.IsNullOrWhiteSpace(clean)) return clean;
         }
-        return Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2026.1.0";
+        return Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
     }
 
     public static string NormalizeVersionTag(string? raw)
