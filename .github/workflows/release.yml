@@ -3,7 +3,26 @@ name: Build & Release
 on:
   push:
     branches: [main, master]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump type (when explicit version is empty)'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      version:
+        description: 'Explicit SemVer version (e.g. 1.0.1, optional)'
+        type: string
+        default: ''
+      draft:
+        description: 'Save release as draft only'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -13,8 +32,11 @@ jobs:
     runs-on: windows-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+      released: ${{ steps.version.outputs.should_release }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
@@ -27,23 +49,120 @@ jobs:
       - name: Run tests
         run: dotnet test KleiKodeshWidget.sln -c Release --no-restore -p:Platform=x64 --logger "console;verbosity=minimal"
 
-      - name: Generate version
+      - name: Resolve sequential SemVer version
         id: version
         shell: pwsh
         run: |
-          $d = (Get-Date).ToString('yyyy.MMdd.HHmm', [cultureinfo]::InvariantCulture)
+          $eventName = '${{ github.event_name }}'
+          $ref = '${{ github.ref }}'
           $sha = "${{ github.sha }}".Substring(0, 7)
-          $tag = "v$d"
-          "version=$d" >> $env:GITHUB_OUTPUT
-          "tag=$tag"   >> $env:GITHUB_OUTPUT
-          "sha=$sha"   >> $env:GITHUB_OUTPUT
+
+          function Parse-SemVer([string]$raw) {
+            $clean = $raw.Trim().TrimStart('v', 'V')
+            if ($clean -match '^(\d+)\.(\d+)\.(\d+)$') {
+              return [pscustomobject]@{
+                Major = [int]$Matches[1]
+                Minor = [int]$Matches[2]
+                Patch = [int]$Matches[3]
+                Text  = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
+              }
+            }
+            return $null
+          }
+
+          function Compare-SemVer($a, $b) {
+            if ($a.Major -ne $b.Major) { return $a.Major.CompareTo($b.Major) }
+            if ($a.Minor -ne $b.Minor) { return $a.Minor.CompareTo($b.Minor) }
+            return $a.Patch.CompareTo($b.Patch)
+          }
+
+          git fetch --tags --force | Out-Null
+
+          $existingTags = @(
+            git tag -l 'v[0-9]*.[0-9]*.[0-9]*' |
+            ForEach-Object { ($_ -replace '\r', '').Trim() } |
+            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' -and $_ -notmatch '^v20\d{2}\.\d{4}\.\d{4}$' }
+          )
+
+          $highestTag = $null
+          foreach ($t in $existingTags) {
+            $sv = Parse-SemVer $t
+            if ($sv -and $sv.Major -lt 2000 -and (-not $highestTag -or (Compare-SemVer $sv $highestTag) -gt 0)) {
+              $highestTag = $sv
+            }
+          }
+
+          $fileVersion = $null
+          if (Test-Path 'VERSION') {
+            $fileVersion = Parse-SemVer (Get-Content 'VERSION' -Raw)
+            if (-not $fileVersion) { throw "VERSION file must contain Major.Minor.Patch (e.g. 1.0.0)." }
+          }
+
+          $shouldRelease = $false
+          $targetVersion = ''
+          $isDraft = '${{ inputs.draft }}' -eq 'true'
+
+          if ($ref -match '^refs/tags/(v\d+\.\d+\.\d+)$') {
+            $sv = Parse-SemVer $Matches[1]
+            $targetVersion = $sv.Text
+            $shouldRelease = $true
+          }
+          elseif ($eventName -eq 'workflow_dispatch') {
+            $explicit = '${{ inputs.version }}'.Trim()
+            if ($explicit) {
+              $sv = Parse-SemVer $explicit
+              if (-not $sv) { throw "Invalid explicit SemVer '$explicit'. Expected Major.Minor.Patch (e.g. 1.0.1)." }
+              $targetVersion = $sv.Text
+            }
+            else {
+              $base = $highestTag
+              if ($fileVersion -and (-not $base -or (Compare-SemVer $fileVersion $base) -gt 0)) {
+                $base = $fileVersion
+              }
+              if (-not $base) {
+                $targetVersion = '1.0.0'
+              }
+              elseif ($existingTags -notcontains "v$($base.Text)") {
+                $targetVersion = $base.Text
+              }
+              else {
+                $bump = '${{ inputs.bump }}'
+                switch ($bump) {
+                  'major' { $targetVersion = "$($base.Major + 1).0.0" }
+                  'minor' { $targetVersion = "$($base.Major).$($base.Minor + 1).0" }
+                  default { $targetVersion = "$($base.Major).$($base.Minor).$($base.Patch + 1)" }
+                }
+              }
+            }
+            $shouldRelease = $true
+          }
+          else {
+            if ($fileVersion -and ($existingTags -notcontains "v$($fileVersion.Text)")) {
+              $targetVersion = $fileVersion.Text
+              $shouldRelease = $true
+            }
+            else {
+              $targetVersion = if ($fileVersion) { $fileVersion.Text } else { '' }
+              $shouldRelease = $false
+              Write-Host "No unreleased VERSION bump detected (current: '$targetVersion'). Tests passed; skipping release creation."
+            }
+          }
+
+          Write-Host "should_release=$shouldRelease version=$targetVersion tag=v$targetVersion draft=$isDraft"
+          "should_release=$($shouldRelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          "version=$targetVersion" >> $env:GITHUB_OUTPUT
+          "tag=v$targetVersion" >> $env:GITHUB_OUTPUT
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "is_draft=$($isDraft.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 
       - name: Publish app
+        if: steps.version.outputs.should_release == 'true'
         run: >
           dotnet publish src/KleiKodeshWidget.App/KleiKodeshWidget.App.csproj
           -c Release -r win-x64 -o artifacts/layout --nologo -p:Version=${{ steps.version.outputs.version }}
 
       - name: Copy packaging assets into layout
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           $layout = 'artifacts/layout'
@@ -61,6 +180,7 @@ jobs:
           Copy-Item 'THIRD-PARTY-NOTICES.md' (Join-Path $layout 'THIRD-PARTY-NOTICES.md') -Force
 
       - name: Write AppxManifest
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           $parts = '${{ steps.version.outputs.version }}'.Split('.')
@@ -70,6 +190,7 @@ jobs:
           Set-Content 'artifacts/layout/AppxManifest.xml' $manifest -Encoding UTF8
 
       - name: Generate resources.pri (makepri)
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           $kits = @(Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin" -Directory -ErrorAction SilentlyContinue |
@@ -85,6 +206,7 @@ jobs:
           & "$kits/makepri.exe" new /pr $layout /cf $cfg /mn "$layout/AppxManifest.xml" /of "$layout/resources.pri" /o | Out-Null
 
       - name: Clean layout
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           $layout = 'artifacts/layout'
@@ -96,6 +218,7 @@ jobs:
             Remove-Item -Recurse -Force
 
       - name: Prepare code-signing certificate
+        if: steps.version.outputs.should_release == 'true'
         id: cert
         shell: pwsh
         env:
@@ -121,6 +244,7 @@ jobs:
           Export-Certificate -Cert $cert -FilePath artifacts/KleiKodeshDev.cer -Force | Out-Null
 
       - name: Build MSIX (makeappx + signtool)
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           $kits = @(Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin" -Directory -ErrorAction SilentlyContinue |
@@ -136,6 +260,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'signtool failed' }
 
       - name: Build installer EXE (Inno Setup)
+        if: steps.version.outputs.should_release == 'true'
         shell: pwsh
         run: |
           Get-ChildItem packaging -Filter *.ps1 | ForEach-Object { [IO.File]::WriteAllText($_.FullName, [IO.File]::ReadAllText($_.FullName), [Text.UTF8Encoding]::new($true)) }
@@ -155,13 +280,30 @@ jobs:
             "/DOutputDir=$((Resolve-Path 'artifacts').Path)"
           if ($LASTEXITCODE) { throw 'Inno Setup compilation failed' }
 
+      - name: Mark legacy timestamp releases as drafts
+        if: steps.version.outputs.should_release == 'true' && steps.version.outputs.is_draft != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $legacy = gh release list --limit 100 --json tagName,isDraft |
+            ConvertFrom-Json |
+            Where-Object { -not $_.isDraft -and $_.tagName -match '^v20\d{2}\.\d{4}\.\d{4}$' }
+          foreach ($rel in $legacy) {
+            Write-Host "Converting legacy release $($rel.tagName) to draft..."
+            gh release edit $rel.tagName --draft
+          }
+
       - name: Create GitHub Release
+        if: steps.version.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: "כלי קודש ווידג׳טים ${{ steps.version.outputs.version }} (${{ steps.version.outputs.sha }})"
+          name: "כלי קודש ווידג׳טים ${{ steps.version.outputs.tag }}"
+          draft: ${{ steps.version.outputs.is_draft == 'true' }}
+          make_latest: ${{ steps.version.outputs.is_draft == 'true' && 'false' || 'true' }}
           body: |
-            בנייה אוטומטית מקומיט ${{ github.sha }}.
+            גרסה ${{ steps.version.outputs.tag }} (קומיט ${{ steps.version.outputs.sha }}).
 
             **התקנה מומלצת (קליק אחד):** הורד והרץ את קובץ ההתקנה `KleiKodeshWidget-${{ steps.version.outputs.version }}-x64-setup.exe` (מתקין אוטומטית את תעודת החתימה, פותח תמיכה בכרטיסיות בלוח הווידג׳טים, מוודא ש־Windows App Runtime 1.8 קיים ומרענן את הלוח).
             **התקנה ידנית של MSIX:** אם ברצונך להתקין ישירות את קובץ ה־`.msix`, התקן תחילה את קובץ התעודה `KleiKodeshDev.cer` אל **מחשב מקומי ← אנשים מהימנים** (`LocalMachine\TrustedPeople`), ורק לאחר מכן הרץ את ה־MSIX.
