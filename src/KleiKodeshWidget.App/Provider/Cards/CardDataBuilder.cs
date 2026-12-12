@@ -55,6 +55,7 @@ public sealed class CardDataBuilder
         var snap = _dataService.ReadSnapshot(settings);
         UpdateService.EnsureBackgroundCheck();
         var upd = UpdateService.GetStatus();
+
         var cityName = widgetState.CityOverride ?? snap.Preferences.CityName;
         var city = _calendar.FindCity(cityName) ?? _calendar.FindCity("ירושלים") ?? _calendar.Cities[0];
         var now = DateTimeOffset.Now;
@@ -94,7 +95,7 @@ public sealed class CardDataBuilder
             title = b.Title,
             meta = b.LineIndex > 0 ? $"שורה {b.LineIndex} · {b.SourceBadge}" : b.SourceBadge,
             sourceBadge = b.SourceBadge,
-            pinned = b.Pinned ? "📌 " : "",
+            pinned = b.Pinned ? "★ " : "",
             deepLink = b.DeepLink,
         }).ToList();
 
@@ -112,7 +113,7 @@ public sealed class CardDataBuilder
         {
             title = z.Title,
             time = z.Time?.ToString(settings.TwelveHourClock ? "h:mm tt" : "HH:mm", CultureInfo.InvariantCulture) ?? (z.DisplayText ?? "--:--"),
-            isNext = nextZman is not null && z.Id == nextZman.Id ? "◀ " : "",
+            isNext = nextZman is not null && z.Id == nextZman.Id ? "◂ " : "",
         }).ToList();
 
         var learningItems = daily.Take(maxItems + 1).Select(l => new
