@@ -370,9 +370,10 @@
   <use href="#quill_card" fill="none" stroke="url(#kk_card)" stroke-width="18" stroke-linejoin="round" clip-path="url(#edge_card)"/>
   <use href="#quill_card" fill="#FFFFFF"/>
 </svg>
-<div class="card-title">וורד וכלי קודש (תוסף VSTO)</div></div>
+<div class="card-title">וורד וכלי קודש</div></div>
         <span class="badge badge-word" id="vstoStatusBadge">בודק...</span>
       </div>
+      <div class="tile-sub" style="margin-bottom:8px">קיצורים לסרט הכלים של כלי קודש ב־Word ומסמכי Word האחרונים שלך</div>
       <div class="ribbon-grid" id="ribbonTools"></div>
       <div class="list" id="wordDocsList" style="max-height:240px"></div>
     </article>
@@ -714,7 +715,7 @@ function renderRecentBooks() {
   list.innerHTML = items.map(b => {
     const cls = b.hasApp && b.hasWord ? 'badge-both' : (b.hasWord ? 'badge-word' : 'badge-app');
     const pin = b.pinned ? SVG_PIN_16 : '';
-    const lineMeta = b.lineIndex > 0 ? `שורה ${b.lineIndex}` : (b.categoryPath || b.localFileName || b.route);
+    const lineMeta = b.tocPath || b.categoryPath || b.localFileName || (b.lineIndex > 0 ? 'המיקום האחרון' : 'כתבי הקודש');
     return `<div class="row-item" onclick="${regClick(() => openTarget(b.deepLink, b.title))}">
       <div class="row-main"><div class="row-title">${pin}${escapeHtml(b.title)}</div><div class="row-meta">${escapeHtml(lineMeta || 'כתבי הקודש')}</div></div>
       <span class="badge ${cls}">${escapeHtml(b.sourceBadge)}</span></div>`;
@@ -723,7 +724,7 @@ function renderRecentBooks() {
 
 function renderWordPanel() {
   const w = state.word;
-  document.getElementById('vstoStatusBadge').textContent = w.hasVstoAddin ? 'תוסף VSTO מחובר' : (w.installed ? 'Word מותקן' : 'לא זוהה Word');
+  document.getElementById('vstoStatusBadge').textContent = w.hasVstoAddin ? 'תוסף Word מחובר' : (w.installed ? 'Word מותקן' : 'לא זוהה Word');
   document.getElementById('ribbonTools').innerHTML = (w.ribbonTools || []).map(t =>
     `<span class="ribbon-chip ${t.visible ? '' : 'off'}" title="${escapeHtml(t.description)}">${escapeHtml(t.hebrewTitle)}</span>`
   ).join('');
