@@ -1,42 +1,41 @@
-using KleiKodeshWidget.App.Services;
-using System.IO;
 using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using KleiKodeshWidget.App.Services;
 using KleiKodeshWidget.Calendar;
-using KleiKodeshWidget.Calendar.Hebrew;
-using KleiKodeshWidget.Core.Contracts;
 using KleiKodeshWidget.Core.Models;
 using KleiKodeshWidget.Core.Services;
 
 namespace KleiKodeshWidget.App.Provider.Cards;
 
-public sealed record WidgetState
-{
-    public string Filter { get; init; } = "all"; // all | app | word | both
-    public string? CityOverride { get; init; }
-}
+public sealed record WidgetState(string? CityOverride = null, string Filter = "all");
 
 public sealed class CardDataBuilder
 {
     private readonly SettingsStore _settingsStore = new();
     private readonly KleiKodeshDataService _dataService = new();
     private readonly CalendarService _calendar = new();
-    private readonly ConcurrentDictionary<string, string> _templateCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, string> _templateCache = new(StringComparer.Ordinal);
 
     public WidgetState ParseState(string? customState)
     {
         if (string.IsNullOrWhiteSpace(customState)) return new WidgetState();
-        try { return JsonSerializer.Deserialize<WidgetState>(customState) ?? new WidgetState(); }
-        catch { return new WidgetState(); }
+        try
+        {
+            return JsonSerializer.Deserialize<WidgetState>(customState) ?? new WidgetState();
+        }
+        catch
+        {
+            return new WidgetState();
+        }
     }
 
     public string SerializeState(WidgetState state) => JsonSerializer.Serialize(state);
 
     public string LoadTemplate(string definitionId, bool customizing = false)
     {
-        string key = customizing ? "Customize" : definitionId;
+        var key = customizing ? "Customize" : definitionId;
         return _templateCache.GetOrAdd(key, name =>
         {
             var baseDir = AppContext.BaseDirectory;
@@ -45,9 +44,38 @@ public sealed class CardDataBuilder
             var fallback = Path.Combine(baseDir, "Templates", "Dashboard.json");
             return File.Exists(fallback)
                 ? File.ReadAllText(fallback)
-                : """{"type":"AdaptiveCard","version":"1.5","body":[{"type":"TextBlock","text":"כלי קודש · כתבי הקודש"}]}""";
+                : """{"type":"AdaptiveCard","version":"1.6","body":[{"type":"TextBlock","text":"כלי קודש · כתבי הקודש"}]}""";
         });
     }
+
+    public static string ToLockScreenUri(string? target)
+    {
+        if (string.IsNullOrWhiteSpace(target))
+            return "kitveihakodeshapp://open";
+        if (target.StartsWith("kitveihakodeshapp://", StringComparison.OrdinalIgnoreCase) ||
+            target.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            target.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            target.StartsWith("kleikodesh-widget://", StringComparison.OrdinalIgnoreCase))
+        {
+            return target;
+        }
+        if (target.Equals("settings", StringComparison.OrdinalIgnoreCase))
+            return "kleikodesh-widget://settings";
+        return $"kleikodesh-widget://open?target={Uri.EscapeDataString(target)}";
+    }
+
+    private static object BuildExecuteOpenAction(string target) => new
+    {
+        type = "Action.Execute",
+        verb = "open",
+        data = new { target },
+    };
+
+    private static object BuildOpenUrlAction(string? target) => new
+    {
+        type = "Action.OpenUrl",
+        url = ToLockScreenUri(target),
+    };
 
     public string BuildDataJson(string definitionId, string size, WidgetState widgetState, bool customizing = false)
     {
@@ -97,6 +125,8 @@ public sealed class CardDataBuilder
             sourceBadge = b.SourceBadge,
             pinned = b.Pinned ? "★ " : "",
             deepLink = b.DeepLink,
+            action = BuildExecuteOpenAction(b.DeepLink),
+            urlAction = BuildOpenUrlAction(b.DeepLink),
         }).ToList();
 
         var wordDocs = snap.WordRecentDocs.Take(maxItems).Select(d => new
@@ -106,6 +136,8 @@ public sealed class CardDataBuilder
                 ? $"{d.DirectoryName} · {d.LastAccessed.ToLocalTime():dd/MM HH:mm}"
                 : d.DirectoryName,
             path = d.FilePath,
+            action = BuildExecuteOpenAction(d.FilePath),
+            urlAction = BuildOpenUrlAction(d.FilePath),
         }).ToList();
 
         var nextZman = zmanim.FirstOrDefault(z => z.Time is not null && z.Time.Value > now);
@@ -122,6 +154,8 @@ public sealed class CardDataBuilder
             location = l.Location,
             done = l.TimesLearned > 0 ? "✓ " : "",
             deepLink = l.DeepLink,
+            action = BuildExecuteOpenAction(l.DeepLink),
+            urlAction = BuildOpenUrlAction(l.DeepLink),
         }).ToList();
 
         var annotations = snap.Bookmarks.Concat(snap.Notes)
@@ -132,7 +166,16 @@ public sealed class CardDataBuilder
                 title = $"{a.BookTitle} · {a.TitleOrQuote}",
                 meta = string.IsNullOrWhiteSpace(a.NoteText) ? (a.Kind == "bookmark" ? "סימניה" : "הערה") : a.NoteText!,
                 deepLink = a.DeepLink,
+                action = BuildExecuteOpenAction(a.DeepLink),
+                urlAction = BuildOpenUrlAction(a.DeepLink),
             }).ToList();
+
+        var defaultTarget = definitionId switch
+        {
+            "Zmanim" or "HebrewCalendar" or "DailyLearning" => "kitveihakodeshapp://calendar",
+            "WordAddin" => "word",
+            _ => "kitveihakodeshapp://open",
+        };
 
         var root = new
         {
@@ -168,6 +211,8 @@ public sealed class CardDataBuilder
             latestVersion = upd.LatestVersion ?? "",
             currentVersion = upd.CurrentVersion,
             syncedStats = $"{snap.RecentBooks.Count} ספרים · {snap.WordRecentDocs.Count} מסמכי Word",
+            action = BuildExecuteOpenAction(defaultTarget),
+            urlAction = BuildOpenUrlAction(defaultTarget),
         };
 
         return JsonSerializer.Serialize(root);
@@ -178,7 +223,6 @@ public sealed class CardDataBuilder
         enterCustomizing = false;
         var settings = _settingsStore.Load();
         var snap = _dataService.ReadSnapshot(settings);
-
         JsonNode? node = null;
         if (!string.IsNullOrWhiteSpace(dataJson))
         {
