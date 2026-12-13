@@ -66,12 +66,12 @@ public sealed class KleiKodeshDataService
             .Take(15)
             .ToList();
 
-        var (mainDb, extraDbs, hbFolder, darkMode, accentColor) = ReadKitveiRegistry(settings);
-        var allDbs = new List<string>();
-        if (!string.IsNullOrWhiteSpace(mainDb)) allDbs.Add(mainDb);
-        allDbs.AddRange(extraDbs);
+        var (mainDb, slottedExtraDbs, extraDbs, hbFolder, darkMode, accentColor) = ReadKitveiRegistry(settings);
 
-        var catalog = new SeforimCatalogService(allDbs);
+        var catalog = new SeforimCatalogService(mainDb, slottedExtraDbs, extraDbs);
+        mergedRecent = EnrichBookLocations(mergedRecent, catalog);
+        openTabs = EnrichBookLocations(openTabs, catalog);
+
         int totalBooks = catalog.GetTotalBookCount();
         diagnostics.Add(new SourceDiagnostic(
             "SeforimDb",
@@ -97,7 +97,7 @@ public sealed class KleiKodeshDataService
             "Microsoft Word וכלי קודש",
             wordExe is not null || hasVsto ? DataHealth.Ok : DataHealth.NotFound,
             vstoPath ?? wordExe,
-            $"{wordDocs.Count} מסמכים אחרונים · {(hasVsto ? "תוסף כלי קודש מותקן" : "ללא VSTO")}"));
+            $"{wordDocs.Count} מסמכים אחרונים · {(hasVsto ? "תוסף כלי קודש ב־Word מותקן" : "ללא תוסף Word")}"));
 
         var cityName = !string.IsNullOrWhiteSpace(settings.CityOverride)
             ? settings.CityOverride!
@@ -130,7 +130,7 @@ public sealed class KleiKodeshDataService
                 ThemePreset = standaloneProf.ThemePreset ?? wordProf.ThemePreset,
                 HebrewBooksFolder = hbFolder,
                 MainDbPath = mainDb,
-                AdditionalDbPaths = extraDbs,
+                AdditionalDbPaths = catalog.DatabasePaths.Where(p => !string.Equals(p, mainDb, StringComparison.OrdinalIgnoreCase)).ToList(),
                 DailyLearningLogPath = dlCsv,
             },
             TotalBooksInCatalog = totalBooks,
@@ -140,11 +140,35 @@ public sealed class KleiKodeshDataService
 
     public SeforimCatalogService CreateCatalogService(WidgetAppSettings settings)
     {
-        var (mainDb, extraDbs, _, _, _) = ReadKitveiRegistry(settings);
-        var list = new List<string>();
-        if (!string.IsNullOrWhiteSpace(mainDb)) list.Add(mainDb);
-        list.AddRange(extraDbs);
-        return new SeforimCatalogService(list);
+        var (mainDb, slottedExtraDbs, extraDbs, _, _, _) = ReadKitveiRegistry(settings);
+        return new SeforimCatalogService(mainDb, slottedExtraDbs, extraDbs);
+    }
+
+    private static List<SyncedBookEntry> EnrichBookLocations(
+        List<SyncedBookEntry> entries,
+        SeforimCatalogService catalog)
+    {
+        var needsResolution = entries
+            .Where(b => b.BookId is int bid && bid > 0 &&
+                string.IsNullOrWhiteSpace(SeforimCatalogService.CleanExistingTocPath(b.TocPath, b.Title)))
+            .Select(b => (b.BookId!.Value, b.LineIndex ?? 0, (string?)b.Title))
+            .ToList();
+
+        var resolved = needsResolution.Count > 0
+            ? catalog.ResolveBookLocationLabels(needsResolution)
+            : new Dictionary<(int BookId, int LineIndex), string>();
+
+        return entries.Select(b =>
+        {
+            var cleaned = SeforimCatalogService.CleanExistingTocPath(b.TocPath, b.Title);
+            if (!string.IsNullOrWhiteSpace(cleaned))
+                return cleaned == b.TocPath ? b : b with { TocPath = cleaned };
+
+            if (b.BookId is int bid && bid > 0 && resolved.TryGetValue((bid, b.LineIndex ?? 0), out var loc))
+                return b with { TocPath = loc };
+
+            return b;
+        }).ToList();
     }
 
     private static string? ResolveInstallRoot(string? overridePath)
@@ -161,9 +185,10 @@ public sealed class KleiKodeshDataService
         return candidates.FirstOrDefault(Directory.Exists);
     }
 
-    private static (string? MainDb, List<string> ExtraDbs, string? HbFolder, bool DarkMode, string? Accent) ReadKitveiRegistry(WidgetAppSettings settings)
+    private static (string? MainDb, Dictionary<int, string> SlottedExtraDbs, List<string> ExtraDbs, string? HbFolder, bool DarkMode, string? Accent) ReadKitveiRegistry(WidgetAppSettings settings)
     {
         string? mainDb = settings.LibraryDbOverride;
+        var slottedExtra = new Dictionary<int, string>();
         var extra = new List<string>();
         string? hbFolder = null;
         bool darkMode = false;
@@ -187,6 +212,28 @@ public sealed class KleiKodeshDataService
                 }
             }
 
+            using var libKey = Registry.CurrentUser.OpenSubKey(@"Software\VB and VBA Program Settings\KitveiHakodesh\Library");
+            var rawLibs = libKey?.GetValue("AdditionalLibraries")?.ToString();
+            if (!string.IsNullOrWhiteSpace(rawLibs))
+            {
+                foreach (var line in rawLibs.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var cols = line.Split('\t');
+                    if (cols.Length >= 3 && int.TryParse(cols[0].Trim(), out int slot) && slot > 0)
+                    {
+                        var path = cols[2].Trim();
+                        if (!string.IsNullOrWhiteSpace(path))
+                            slottedExtra[slot] = path;
+                    }
+                    else if (cols.Length == 2 && int.TryParse(cols[0].Trim(), out int slot2) && slot2 > 0)
+                    {
+                        var path = cols[1].Trim();
+                        if (!string.IsNullOrWhiteSpace(path))
+                            slottedExtra[slot2] = path;
+                    }
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(mainDb))
             {
                 var common = @"C:\ProgramData\otzaria\books\seforim.db";
@@ -205,7 +252,7 @@ public sealed class KleiKodeshDataService
         }
         catch { }
 
-        return (mainDb, extra, hbFolder, darkMode, accent);
+        return (mainDb, slottedExtra, extra, hbFolder, darkMode, accent);
     }
 
     private static string? ResolveUserSettingsDb(string? overridePath, string? mainDbPath)
