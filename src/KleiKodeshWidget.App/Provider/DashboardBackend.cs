@@ -195,6 +195,7 @@ public sealed class DashboardBackend
                 b.Title,
                 b.BookId,
                 b.Route,
+                b.TocPath,
                 b.CategoryPath,
                 b.LocalFileName,
                 b.LineIndex,
