@@ -1,49 +1,55 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "לימוד יומי",
-              "weight": "Bolder",
-              "size": "Medium"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "לימוד יומי",
+                  "weight": "Bolder",
+                  "size": "Medium"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "${hebrewDate}",
-              "size": "Small",
-              "isSubtle": true
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${hebrewDate}",
+                  "size": "Small",
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}"
+                }
+              ]
             }
           ]
         }
@@ -52,15 +58,9 @@
     {
       "type": "Container",
       "$data": "${learning}",
-      "style": "emphasis",
+      "separator": true,
       "spacing": "Small",
-      "selectAction": {
-        "type": "Action.Execute",
-        "verb": "open",
-        "data": {
-          "target": "${deepLink}"
-        }
-      },
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
       "items": [
         {
           "type": "ColumnSet",
@@ -73,7 +73,7 @@
                   "type": "TextBlock",
                   "text": "${done}${label}",
                   "size": "Small",
-                  "isSubtle": true
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}"
                 }
               ]
             },
@@ -101,12 +101,20 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://calendar"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "לוח שנה בכתבי הקודש",
+      "url": "kitveihakodeshapp://calendar",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
       "title": "רענן",
-      "verb": "refresh"
+      "verb": "refresh",
+      "$when": "${$host.isUserContextAuthenticated != false}"
     }
   ]
 }

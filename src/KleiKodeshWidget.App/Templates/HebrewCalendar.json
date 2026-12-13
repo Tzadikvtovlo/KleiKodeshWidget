@@ -1,89 +1,167 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
-            {
-              "type": "TextBlock",
-              "text": "${dow}",
-              "size": "Small",
-              "color": "Accent",
-              "weight": "Bolder"
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
             },
             {
-              "type": "TextBlock",
-              "text": "${hebrewDate}",
-              "size": "Large",
-              "weight": "Bolder",
-              "spacing": "None",
-              "wrap": true
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${dow}",
+                  "size": "Small",
+                  "color": "${if($host.isUserContextAuthenticated == false, 'default', 'accent')}",
+                  "weight": "Bolder"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${hebrewDate}",
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "spacing": "None",
+                  "wrap": true
+                }
+              ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "type": "TextBlock",
-      "text": "${gregorianDate}",
-      "size": "Small",
-      "isSubtle": true,
-      "spacing": "None"
-    },
-    {
-      "type": "FactSet",
-      "spacing": "Medium",
-      "facts": [
-        {
-          "title": "פרשה:",
-          "value": "${parasha}",
-          "$when": "${parasha != ''}"
         },
         {
-          "title": "מועד:",
-          "value": "${holiday}",
-          "$when": "${holiday != ''}"
+          "type": "TextBlock",
+          "text": "${gregorianDate}",
+          "size": "Small",
+          "isSubtle": "${$host.isUserContextAuthenticated != false}",
+          "spacing": "None"
         },
         {
-          "title": "עומר:",
-          "value": "${omer}",
-          "$when": "${omer != ''}"
-        },
-        {
-          "title": "דף יומי:",
-          "value": "${dafBavli}"
-        },
-        {
-          "title": "הדלקת נרות:",
-          "value": "${candleLighting}",
-          "$when": "${candleLighting != ''}"
-        },
-        {
-          "title": "צאת שבת:",
-          "value": "${havdalah}",
-          "$when": "${havdalah != ''}"
+          "type": "Container",
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "$when": "${parasha != ''}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "פרשה:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${parasha}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            },
+            {
+              "type": "ColumnSet",
+              "$when": "${holiday != ''}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "מועד:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${holiday}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            },
+            {
+              "type": "ColumnSet",
+              "$when": "${omer != ''}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "עומר:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${omer}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            },
+            {
+              "type": "ColumnSet",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "דף יומי:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${dafBavli}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            },
+            {
+              "type": "ColumnSet",
+              "$when": "${candleLighting != ''}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "הדלקת נרות:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${candleLighting}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            },
+            {
+              "type": "ColumnSet",
+              "$when": "${havdalah != ''}",
+              "spacing": "Small",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "items": [{ "type": "TextBlock", "text": "צאת שבת:", "size": "Small", "isSubtle": "${$host.isUserContextAuthenticated != false}" }]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [{ "type": "TextBlock", "text": "${havdalah}", "weight": "Bolder", "wrap": false }]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -95,7 +173,14 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://daily-learning/daf-yomi"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "דף יומי בכתבי הקודש",
+      "url": "kitveihakodeshapp://daily-learning/daf-yomi",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
@@ -103,7 +188,14 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://calendar"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "לוח השנה",
+      "url": "kitveihakodeshapp://calendar",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     }
   ]
 }

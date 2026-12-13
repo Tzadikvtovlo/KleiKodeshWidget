@@ -1,50 +1,56 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "וורד וכלי קודש",
-              "weight": "Bolder",
-              "size": "Medium"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "וורד וכלי קודש",
+                  "weight": "Bolder",
+                  "size": "Medium"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "${hasVsto}",
-              "size": "Small",
-              "color": "Accent",
-              "weight": "Bolder"
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${hasVsto}",
+                  "size": "Small",
+                  "color": "${if($host.isUserContextAuthenticated == false, 'default', 'accent')}",
+                  "weight": "Bolder"
+                }
+              ]
             }
           ]
         }
@@ -58,15 +64,9 @@
         {
           "type": "Container",
           "$data": "${wordDocs}",
-          "style": "emphasis",
+          "separator": true,
           "spacing": "Small",
-          "selectAction": {
-            "type": "Action.Execute",
-            "verb": "open",
-            "data": {
-              "target": "${path}"
-            }
-          },
+          "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
           "items": [
             {
               "type": "TextBlock",
@@ -78,7 +78,7 @@
               "type": "TextBlock",
               "text": "${meta}",
               "size": "Small",
-              "isSubtle": true,
+              "isSubtle": "${$host.isUserContextAuthenticated != false}",
               "spacing": "None",
               "wrap": false
             }
@@ -90,7 +90,7 @@
       "type": "TextBlock",
       "$when": "${!hasWordDocs}",
       "text": "לא נמצאו מסמכי Word אחרונים.",
-      "isSubtle": true,
+      "isSubtle": "${$host.isUserContextAuthenticated != false}",
       "spacing": "Medium"
     }
   ],
@@ -101,7 +101,14 @@
       "verb": "open",
       "data": {
         "target": "word"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "פתח Word",
+      "url": "kleikodesh-widget://open?target=word",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
@@ -109,7 +116,14 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://open"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "כתבי הקודש",
+      "url": "kitveihakodeshapp://open",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     }
   ]
 }

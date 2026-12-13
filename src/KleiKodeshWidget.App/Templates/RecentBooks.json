@@ -1,50 +1,56 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "ספרים אחרונים · כלי קודש",
-              "weight": "Bolder",
-              "size": "Medium",
-              "wrap": false
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "ספרים אחרונים · כלי קודש",
+                  "weight": "Bolder",
+                  "size": "Medium",
+                  "wrap": false
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "${syncedStats}",
-              "size": "Small",
-              "isSubtle": true
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${syncedStats}",
+                  "size": "Small",
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}"
+                }
+              ]
             }
           ]
         }
@@ -52,7 +58,7 @@
     },
     {
       "type": "Container",
-      "$when": "${!isSmall}",
+      "$when": "${!isSmall && $host.isUserContextAuthenticated != false}",
       "spacing": "Small",
       "items": [
         {
@@ -102,45 +108,24 @@
         {
           "type": "Container",
           "$data": "${books}",
-          "style": "emphasis",
+          "separator": true,
           "spacing": "Small",
-          "selectAction": {
-            "type": "Action.Execute",
-            "verb": "open",
-            "data": {
-              "target": "${deepLink}"
-            }
-          },
+          "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
           "items": [
             {
-              "type": "ColumnSet",
-              "columns": [
-                {
-                  "type": "Column",
-                  "width": "stretch",
-                  "items": [
-                    {
-                      "type": "TextBlock",
-                      "text": "${pinned}${title}",
-                      "weight": "Bolder",
-                      "size": "Default",
-                      "wrap": false
-                    }
-                  ]
-                },
-                {
-                  "type": "Column",
-                  "width": "auto",
-                  "items": [
-                    {
-                      "type": "TextBlock",
-                      "text": "${meta}",
-                      "size": "Small",
-                      "isSubtle": true
-                    }
-                  ]
-                }
-              ]
+              "type": "TextBlock",
+              "text": "${pinned}${title}",
+              "weight": "Bolder",
+              "size": "Default",
+              "wrap": false
+            },
+            {
+              "type": "TextBlock",
+              "text": "${meta}",
+              "size": "Small",
+              "spacing": "None",
+              "wrap": false,
+              "isSubtle": "${$host.isUserContextAuthenticated != false}"
             }
           ]
         }
@@ -150,7 +135,7 @@
       "type": "TextBlock",
       "$when": "${!hasBooks}",
       "text": "לא נמצאו ספרים אחרונים בסינון זה.",
-      "isSubtle": true,
+      "isSubtle": "${$host.isUserContextAuthenticated != false}",
       "spacing": "Medium"
     }
   ],
@@ -161,12 +146,20 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://open"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "פתח כתבי הקודש",
+      "url": "kitveihakodeshapp://open",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
       "title": "רענן",
-      "verb": "refresh"
+      "verb": "refresh",
+      "$when": "${$host.isUserContextAuthenticated != false}"
     }
   ]
 }

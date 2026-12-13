@@ -1,36 +1,42 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "סימניות והערות · כתבי הקודש",
-              "weight": "Bolder",
-              "size": "Medium"
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "סימניות והערות · כתבי הקודש",
+                  "weight": "Bolder",
+                  "size": "Medium"
+                }
+              ]
             }
           ]
         }
@@ -44,15 +50,9 @@
         {
           "type": "Container",
           "$data": "${annotations}",
-          "style": "emphasis",
+          "separator": true,
           "spacing": "Small",
-          "selectAction": {
-            "type": "Action.Execute",
-            "verb": "open",
-            "data": {
-              "target": "${deepLink}"
-            }
-          },
+          "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
           "items": [
             {
               "type": "TextBlock",
@@ -64,7 +64,7 @@
               "type": "TextBlock",
               "text": "${meta}",
               "size": "Small",
-              "isSubtle": true,
+              "isSubtle": "${$host.isUserContextAuthenticated != false}",
               "spacing": "None",
               "wrap": true
             }
@@ -76,7 +76,7 @@
       "type": "TextBlock",
       "$when": "${!hasAnnotations}",
       "text": "הוסף סימניות והערות בכתבי הקודש או בתוסף וורד והן יופיעו כאן.",
-      "isSubtle": true,
+      "isSubtle": "${$host.isUserContextAuthenticated != false}",
       "wrap": true,
       "spacing": "Medium"
     }
@@ -88,7 +88,14 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://open"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "פתח כתבי הקודש",
+      "url": "kitveihakodeshapp://open",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     }
   ]
 }

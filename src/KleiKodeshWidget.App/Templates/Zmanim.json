@@ -1,49 +1,55 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_Kitvei.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "זמני היום · ${city}",
-              "weight": "Bolder",
-              "size": "Medium"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "זמני היום · ${city}",
+                  "weight": "Bolder",
+                  "size": "Medium"
+                }
+              ]
+            },
             {
-              "type": "TextBlock",
-              "text": "${hebrewDate}",
-              "size": "Small",
-              "isSubtle": true
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${hebrewDate}",
+                  "size": "Small",
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}"
+                }
+              ]
             }
           ]
         }
@@ -51,8 +57,9 @@
     },
     {
       "type": "Container",
-      "style": "accent",
+      "separator": true,
       "spacing": "Small",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
       "items": [
         {
           "type": "ColumnSet",
@@ -76,7 +83,7 @@
                   "type": "TextBlock",
                   "text": "${nextZmanTime}",
                   "weight": "Bolder",
-                  "color": "Accent"
+                  "color": "${if($host.isUserContextAuthenticated == false, 'default', 'accent')}"
                 }
               ]
             }
@@ -88,6 +95,7 @@
       "type": "Container",
       "$data": "${zmanim}",
       "spacing": "Small",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
       "items": [
         {
           "type": "ColumnSet",
@@ -127,12 +135,26 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://calendar"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "פתח לוח מלא",
+      "url": "kitveihakodeshapp://calendar",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
       "title": "הגדרות",
-      "verb": "settings"
+      "verb": "settings",
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "הגדרות",
+      "url": "kleikodesh-widget://settings",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     }
   ]
 }

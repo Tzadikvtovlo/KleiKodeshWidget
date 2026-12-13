@@ -1,65 +1,71 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.5",
+  "version": "1.6",
   "rtl": true,
   "body": [
     {
-      "type": "ColumnSet",
-      "columns": [
+      "type": "Container",
+      "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
+      "items": [
         {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
+          "type": "ColumnSet",
+          "columns": [
             {
-              "type": "Image",
-              "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
-              "width": "22px",
-              "height": "22px",
-              "altText": "כלי קודש"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "stretch",
-          "verticalContentAlignment": "Center",
-          "items": [
-            {
-              "type": "TextBlock",
-              "text": "${hebrewDate}",
-              "weight": "Bolder",
-              "size": "Medium"
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "ms-appx:///ProviderAssets/Icon_KleiKodesh.png",
+                  "width": "22px",
+                  "height": "22px",
+                  "altText": "כלי קודש"
+                }
+              ]
             },
             {
-              "type": "TextBlock",
-              "text": "${parasha} · דף יומי: ${dafBavli}",
-              "size": "Small",
-              "isSubtle": true,
-              "spacing": "None"
-            }
-          ]
-        },
-        {
-          "type": "Column",
-          "width": "auto",
-          "verticalContentAlignment": "Center",
-          "items": [
-            {
-              "type": "TextBlock",
-              "text": "${nextZmanTitle}",
-              "size": "Small",
-              "isSubtle": true,
-              "horizontalAlignment": "Right"
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${hebrewDate}",
+                  "weight": "Bolder",
+                  "size": "Medium"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${parasha} · דף יומי: ${dafBavli}",
+                  "size": "Small",
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}",
+                  "spacing": "None"
+                }
+              ]
             },
             {
-              "type": "TextBlock",
-              "text": "${nextZmanTime}",
-              "weight": "Bolder",
-              "color": "Accent",
-              "spacing": "None",
-              "horizontalAlignment": "Right"
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${nextZmanTitle}",
+                  "size": "Small",
+                  "isSubtle": "${$host.isUserContextAuthenticated != false}",
+                  "horizontalAlignment": "Right"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${nextZmanTime}",
+                  "weight": "Bolder",
+                  "color": "${if($host.isUserContextAuthenticated == false, 'default', 'accent')}",
+                  "spacing": "None",
+                  "horizontalAlignment": "Right"
+                }
+              ]
             }
           ]
         }
@@ -67,8 +73,8 @@
     },
     {
       "type": "Container",
-      "$when": "${hasUpdate}",
-      "style": "accent",
+      "$when": "${hasUpdate && $host.isUserContextAuthenticated != false}",
+      "separator": true,
       "spacing": "Small",
       "selectAction": {
         "type": "Action.Execute",
@@ -117,49 +123,28 @@
           "text": "לימוד אחרון (תוכנה + וורד)",
           "size": "Small",
           "weight": "Bolder",
-          "color": "Accent"
+          "color": "${if($host.isUserContextAuthenticated == false, 'default', 'accent')}"
         },
         {
           "type": "Container",
           "$data": "${books}",
-          "style": "emphasis",
+          "separator": true,
           "spacing": "Small",
-          "selectAction": {
-            "type": "Action.Execute",
-            "verb": "open",
-            "data": {
-              "target": "${deepLink}"
-            }
-          },
+          "selectAction": "${if($host.isUserContextAuthenticated == false || action == null, urlAction, action)}",
           "items": [
             {
-              "type": "ColumnSet",
-              "columns": [
-                {
-                  "type": "Column",
-                  "width": "stretch",
-                  "items": [
-                    {
-                      "type": "TextBlock",
-                      "text": "${pinned}${title}",
-                      "weight": "Bolder",
-                      "wrap": false
-                    }
-                  ]
-                },
-                {
-                  "type": "Column",
-                  "width": "auto",
-                  "items": [
-                    {
-                      "type": "TextBlock",
-                      "text": "${sourceBadge}",
-                      "size": "Small",
-                      "isSubtle": true
-                    }
-                  ]
-                }
-              ]
+              "type": "TextBlock",
+              "text": "${pinned}${title}",
+              "weight": "Bolder",
+              "wrap": false
+            },
+            {
+              "type": "TextBlock",
+              "text": "${meta}",
+              "size": "Small",
+              "spacing": "None",
+              "wrap": false,
+              "isSubtle": "${$host.isUserContextAuthenticated != false}"
             }
           ]
         }
@@ -173,7 +158,14 @@
       "verb": "open",
       "data": {
         "target": "kitveihakodeshapp://open"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "כתבי הקודש",
+      "url": "kitveihakodeshapp://open",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
@@ -181,7 +173,14 @@
       "verb": "open",
       "data": {
         "target": "word"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Word",
+      "url": "kleikodesh-widget://open?target=word",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
@@ -189,12 +188,26 @@
       "verb": "open",
       "data": {
         "target": "typing"
-      }
+      },
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "הקלדה עיוורת",
+      "url": "kleikodesh-widget://open?target=typing",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     },
     {
       "type": "Action.Execute",
       "title": "הגדרות",
-      "verb": "settings"
+      "verb": "settings",
+      "$when": "${$host.isUserContextAuthenticated != false}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "הגדרות",
+      "url": "kleikodesh-widget://settings",
+      "$when": "${$host.isUserContextAuthenticated == false}"
     }
   ]
 }
