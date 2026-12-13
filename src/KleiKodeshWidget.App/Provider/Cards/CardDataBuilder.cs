@@ -7,9 +7,17 @@ using KleiKodeshWidget.Calendar;
 using KleiKodeshWidget.Core.Models;
 using KleiKodeshWidget.Core.Services;
 
+using System.IO;
+using KleiKodeshWidget.Calendar.Hebrew;
+using KleiKodeshWidget.Core.Contracts;
+
 namespace KleiKodeshWidget.App.Provider.Cards;
 
-public sealed record WidgetState(string? CityOverride = null, string Filter = "all");
+public sealed record WidgetState
+{
+    public string Filter { get; init; } = "all";
+    public string? CityOverride { get; init; }
+}
 
 public sealed class CardDataBuilder
 {
