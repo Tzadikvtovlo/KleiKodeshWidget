@@ -93,7 +93,7 @@ public sealed class CardDataBuilder
         }).Take(maxItems).Select(b => new
         {
             title = b.Title,
-            meta = b.LineIndex > 0 ? $"שורה {b.LineIndex} · {b.SourceBadge}" : b.SourceBadge,
+            meta = !string.IsNullOrWhiteSpace(b.TocPath) ? $"{b.TocPath} · {b.SourceBadge}" : (!string.IsNullOrWhiteSpace(b.CategoryPath) ? $"{b.CategoryPath} · {b.SourceBadge}" : b.SourceBadge),
             sourceBadge = b.SourceBadge,
             pinned = b.Pinned ? "★ " : "",
             deepLink = b.DeepLink,
@@ -158,7 +158,7 @@ public sealed class CardDataBuilder
             hasBooks = booksFiltered.Count > 0,
             wordDocs,
             hasWordDocs = wordDocs.Count > 0,
-            hasVsto = snap.HasWordVstoAddin ? "תוסף VSTO פעיל" : "Word",
+            hasVsto = snap.HasWordVstoAddin ? "תוסף Word פעיל" : "Word",
             zmanim = zmanRows,
             learning = learningItems,
             annotations,
