@@ -4,6 +4,8 @@
 AppName=כלי קודש · ווידג׳טים ולוח
 AppVersion={#AppVersion}
 AppPublisher=KleiKodesh Community
+ArchitecturesAllowed=x64
+ArchitecturesInstallIn64BitMode=x64
 DefaultDirName={tmp}\KleiKodeshWidgetInstall
 CreateAppDir=no
 Uninstallable=no
@@ -36,7 +38,7 @@ Filename: "powershell.exe"; \
   StatusMsg: "מייבא תעודת חתימה..."; \
   Flags: runhidden
 
-; 2. Enable third-party Feed tabs in Windows 11 Widgets Board (region policy)
+; 2. Enable third-party Feed tabs in Windows 11 Widgets Board (64-bit System32 region policy)
 Filename: "powershell.exe"; \
   Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{commonappdata}\KleiKodeshWidget\Setup\patch-policy.ps1"""; \
   StatusMsg: "פותח תמיכה בכרטיסיות ווידג׳טים באזור..."; \
