@@ -23,3 +23,8 @@
 
 3. **קובץ התקנה מאוחד (`setup.exe`)**
    - מייבא את תעודת החתימה, מתקין את Windows App Runtime 1.8 ואת חבילת ה־MSIX, ופותח אוטומטית את תמיכת המדיניות האזורית (`IntegratedServicesRegionPolicySet.json` עם גיבוי `.orig`) להצגת כרטיסיית הפיד של כלי קודש בישראל.
+
+## קרדיטים ותודות
+
+- **השראה וארכיטקטורה — [Otzaria Widget (`Otzaria/otzaria_widget`)](https://github.com/Otzaria/otzaria_widget) מאת [@Y-PLONI](https://github.com/Y-PLONI):** הפרויקט הזה נוצר בהשראת פרויקט הווידג׳טים של אוצריא והיוצר שלו, שממנו נלקחו ההשראה, הרעיון והמבנה הבסיסי של ספק הווידג׳טים ל־Windows 11.
+- **תוכנת כלי קודש — [KleiKodeshProject](https://github.com/YairDaniel11/KleiKodeshProject) (מאת [@YairDaniel11](https://github.com/YairDaniel11) · [אתר כלי קודש](https://kleikodesh.github.io)):** תודה רבה ליוצרי **כלי קודש** ו**כתבי הקודש** על התוכנה והתוסף הנפלאים ללימוד ולעורך התורני, שעליהם מבוססים הדשבורד והווידג׳טים במאגר זה.
